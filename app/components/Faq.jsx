@@ -1,10 +1,13 @@
 import Image from "next/image";
 import Reveal from "./Reveal";
 import linen from "../assets/textures/linen-grid.png";
+import Button from "./Button";
+import FaqItem from "./FaqItem";
 
 // FAQ, laid out like Soul Coast Creative's (measured at 1366px): centred
-// heading, one 581px column of questions, a thin plus on the right and a rule
-// under each. Answers come from Muse Method's service guides.
+// heading, one column of questions, a thin plus on the right and a rule
+// under each. Answers slide open (see FaqItem). Answers come from Muse
+// Method's service guides.
 
 const faqs = [
   {
@@ -41,25 +44,12 @@ const faqs = [
   },
 ];
 
-const Plus = () => (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 33 33"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.5"
-    className="size-[33px] shrink-0 transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none"
-  >
-    <path d="M16.5 3v27M3 16.5h27" />
-  </svg>
-);
-
 const Faq = () => {
   return (
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative isolate scroll-mt-20 overflow-hidden bg-light px-6 py-24 text-dark md:py-section"
+      className="relative isolate scroll-mt-20 overflow-hidden bg-light px-6 py-24 text-dark section-shadow md:py-section"
     >
       {/* Linen texture under a cream wash */}
       <div
@@ -86,20 +76,14 @@ const Faq = () => {
         </h2>
       </Reveal>
 
-      <div className="mx-auto mt-10 max-w-[581px] md:mt-14">
+      <div className="mx-auto mt-10 max-w-[960px] md:mt-14">
         {faqs.map((item) => (
-          <details key={item.q} className="group border-b border-dark/70">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-8 pt-9 pb-5 [&::-webkit-details-marker]:hidden">
-              <span className="font-hairline text-[24px] font-light leading-[1.05] md:text-[30px]">
-                {item.q}
-              </span>
-              <Plus />
-            </summary>
-            <p className="max-w-[32rem] pb-8 font-body text-[16px] font-normal leading-[1.75] text-dark">
-              {item.a}
-            </p>
-          </details>
+          <FaqItem key={item.q} question={item.q} answer={item.a} />
         ))}
+      </div>
+
+      <div className="mt-14 text-center md:mt-16">
+        <Button href="/#inquire">Let&apos;s talk it through</Button>
       </div>
     </section>
   );

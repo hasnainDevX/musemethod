@@ -1,84 +1,178 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import logo from "../assets/brand/logo.png";
+import logoMark from "../assets/brand/logo-mark.png";
 
 // Site navigation: logo and caps links on desktop. On phones a two-line
-// button opens a menu laid out like Soul Coast Creative's (measured at
-// 440x956): a very dark oxblood panel 85.5% of the screen tall, a thin 55px
-// close X, six centred serif links 80px apart that alternate roman and
-// italic, 246px cream hairlines between them, and the name in italic running
-// just past both edges at the bottom.
+// button opens a full-screen menu laid out like Soul Coast Creative's
+// (measured at 440x956): a very dark oxblood panel, a thin 55px close X, six
+// centred serif links 80px apart that alternate roman and italic, 246px
+// cream hairlines between them, and the name in italic running just past
+// both edges at the bottom.
 //
-// `links` is the desktop row; `menu` is the phone menu (it adds FAQ).
+// Two looks, same links on every page:
+// - "overlay" (default): cream links over a hero photo or video.
+// - "bar": for pages with no hero photo, a solid white bar that stays at the
+//   top as you scroll, like The Frosted Touch's (measured at 1366px): 57px
+//   tall, a soft shadow under it, a 1200px row, and the last link as a
+//   filled 30px button. Put it outside <main> so it stays pinned through the
+//   footer.
 
-const SiteNav = ({ links, menu, className = "" }) => {
+// The same links on every page. Section links carry the full path
+// ("/#about") so they also work from the services page.
+const LINKS = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "FAQ", href: "/#faq", phoneOnly: true },
+  { label: "Inquire", href: "/#inquire" },
+];
+
+// Desktop links: a hairline draws in under a link on hover or keyboard
+// focus, and stays under the page you are on.
+const UNDERLINE =
+  "relative py-1 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.2,0.6,0.2,1)] hover:after:scale-x-100 focus-visible:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none";
+
+// Next's Link does nothing when the address already ends in the same #hash
+// (click About, scroll back up, click About again). For a link to the page
+// you are on, scroll there directly instead.
+const scrollOnPage = (e, href) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  const [path, hash] = href.split("#");
+  if (path !== window.location.pathname) return;
+  e.preventDefault();
+  const target = hash && document.getElementById(hash);
+  if (target) target.scrollIntoView();
+  else window.scrollTo({ top: 0 });
+  window.history.pushState(null, "", hash ? `#${hash}` : path);
+};
+
+const SiteNav = ({ variant = "overlay", className = "" }) => {
+  const bar = variant === "bar";
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  // True while the menu plays its closing animation, before it unmounts
+  const [closing, setClosing] = useState(false);
   const openButton = useRef(null);
   const closeButton = useRef(null);
+  const closeTimer = useRef(null);
 
-  // While open: no page scroll behind it, Esc closes, focus moves into it
-  // and goes back to the menu button when it closes.
+  // Close the menu: it lifts away over 350ms (at once with reduced motion),
+  // then unmounts. `refocus` puts focus back on the menu button.
+  const closeMenu = useCallback((refocus) => {
+    const finish = () => {
+      setOpen(false);
+      setClosing(false);
+      if (refocus) openButton.current?.focus({ preventScroll: true });
+    };
+    clearTimeout(closeTimer.current);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish();
+      return;
+    }
+    setClosing(true);
+    closeTimer.current = setTimeout(finish, 350);
+  }, []);
+
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
+
+  // While open: no page scroll behind it, focus moves into it, and Esc
+  // closes it and puts focus back on the menu button.
   useEffect(() => {
     if (!open) return;
-    const button = openButton.current;
     document.body.style.overflow = "hidden";
     closeButton.current?.focus();
     const onKey = (e) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") closeMenu(true);
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
-      button?.focus();
     };
-  }, [open]);
+  }, [open, closeMenu]);
 
   return (
     <nav
       aria-label="Main"
-      className={`flex w-full items-center justify-between px-8 py-6 md:px-14 ${className}`}
+      className={
+        bar
+          ? `sticky top-0 z-40 w-full bg-white text-dark shadow-[0_3px_5px_rgb(0_0_0_/_0.5)] ${className}`
+          : `w-full ${className}`
+      }
     >
-      <Link href="/" aria-label="Muse Method home">
-        <Image
-          src={logo}
-          alt="Muse Method"
-          width={100}
-          height={100}
-          priority
-          className="h-20 w-20 object-contain"
-        />
-      </Link>
-
-      <div className="hidden items-center gap-12 font-body text-xs tracking-wider text-light md:flex">
-        {links.map((link) => (
-          <Link
-            key={link.label}
-            href={link.href}
-            aria-current={link.current ? "page" : undefined}
-          >
-            {link.label}
-          </Link>
-        ))}
-      </div>
-
-      {/* Phone menu button: two thin lines */}
-      <button
-        ref={openButton}
-        type="button"
-        aria-label="Open menu"
-        aria-expanded={open}
-        aria-controls="site-menu"
-        onClick={() => setOpen(true)}
-        className="flex h-11 w-14 flex-col items-stretch justify-center gap-[11px] md:hidden"
+      <div
+        className={
+          bar
+            ? "mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:h-[57px] md:pr-[38px] md:pl-[45px]"
+            : "flex items-center justify-between px-8 py-6 md:px-14"
+        }
       >
-        <span className="h-[1.5px] bg-light" />
-        <span className="h-[1.5px] bg-light" />
-      </button>
+        <Link
+          href="/"
+          aria-label="Muse Method home"
+          onClick={(e) => scrollOnPage(e, "/")}
+        >
+          {bar ? (
+            // Cropped copy of the logo, so the mark fills the slim bar
+            <Image
+              src={logoMark}
+              alt="Muse Method"
+              priority
+              className="h-10 w-auto md:h-[38px]"
+            />
+          ) : (
+            <Image
+              src={logo}
+              alt="Muse Method"
+              width={100}
+              height={100}
+              priority
+              className="h-20 w-20 object-contain"
+            />
+          )}
+        </Link>
+
+        <div
+          className={`hidden items-center gap-12 font-body text-xs uppercase tracking-wider md:flex ${bar ? "text-dark" : "text-light"}`}
+        >
+          {LINKS.filter((link) => !link.phoneOnly).map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              aria-current={link.href === pathname ? "page" : undefined}
+              onClick={(e) => scrollOnPage(e, link.href)}
+              className={
+                bar && link.label === "Inquire"
+                  ? "inline-flex h-[30px] items-center bg-deep px-6 text-light transition-colors duration-300 hover:bg-dark motion-reduce:transition-none"
+                  : UNDERLINE
+              }
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
+
+        {/* Phone menu button: two thin lines */}
+        <button
+          ref={openButton}
+          type="button"
+          aria-label="Open menu"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpen(true)}
+          className="flex h-11 w-14 flex-col items-stretch justify-center gap-[11px] md:hidden"
+        >
+          <span className={`h-[1.5px] ${bar ? "bg-dark" : "bg-light"}`} />
+          <span className={`h-[1.5px] ${bar ? "bg-dark" : "bg-light"}`} />
+        </button>
+      </div>
 
       {open &&
         createPortal(
@@ -87,13 +181,17 @@ const SiteNav = ({ links, menu, className = "" }) => {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-x-0 top-0 z-50 flex h-[85.5svh] min-h-[620px] flex-col items-center overflow-hidden bg-[color-mix(in_srgb,var(--color-deep)_56%,black)] text-light motion-safe:animate-[menu-in_450ms_cubic-bezier(0.2,0.6,0.2,1)] md:hidden"
+            className={`fixed inset-0 z-50 flex flex-col items-center overflow-x-hidden overflow-y-auto bg-[color-mix(in_srgb,var(--color-deep)_56%,black)] text-light md:hidden ${
+              closing
+                ? "motion-safe:animate-[menu-out_350ms_cubic-bezier(0.4,0,0.6,1)_forwards]"
+                : "motion-safe:animate-[menu-in_450ms_cubic-bezier(0.2,0.6,0.2,1)]"
+            }`}
           >
             <button
               ref={closeButton}
               type="button"
               aria-label="Close menu"
-              onClick={() => setOpen(false)}
+              onClick={() => closeMenu(true)}
               className="absolute top-[max(8.4svh,40px)] right-10 size-[55px]"
             >
               <svg
@@ -108,12 +206,20 @@ const SiteNav = ({ links, menu, className = "" }) => {
               </svg>
             </button>
 
-            <ul className="mt-[max(21.4svh,120px)] w-[246px]">
-              {menu.map((link, i) => (
-                <li key={link.label} className="border-t border-light first:border-t-0">
+            <ul className="mt-[max(21.4svh,120px)] w-[246px] shrink-0">
+              {LINKS.map((link, i) => (
+                <li
+                  key={link.label}
+                  className="border-t border-light first:border-t-0 motion-safe:animate-[menu-item-in_600ms_cubic-bezier(0.2,0.6,0.2,1)_both]"
+                  style={{ animationDelay: `${150 + i * 60}ms` }}
+                >
                   <Link
                     href={link.href}
-                    onClick={() => setOpen(false)}
+                    aria-current={link.href === pathname ? "page" : undefined}
+                    onClick={(e) => {
+                      closeMenu(false);
+                      scrollOnPage(e, link.href);
+                    }}
                     className={`flex h-[min(8.4svh,80px)] min-h-[60px] items-center justify-center font-display text-[34px] font-normal leading-none tracking-[-0.02em] ${i % 2 ? "italic" : ""}`}
                   >
                     {link.label}
@@ -124,7 +230,7 @@ const SiteNav = ({ links, menu, className = "" }) => {
 
             <p
               aria-hidden="true"
-              className="mt-auto mb-[3.9svh] whitespace-nowrap font-display text-[19.5vw] font-normal italic leading-none tracking-[-0.03em]"
+              className="mt-auto shrink-0 whitespace-nowrap pt-10 pb-[5svh] font-display text-[19.5vw] font-normal italic leading-none tracking-[-0.03em] motion-safe:animate-[menu-item-in_800ms_cubic-bezier(0.2,0.6,0.2,1)_500ms_both]"
             >
               Muse Method
             </p>

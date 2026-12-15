@@ -4,6 +4,7 @@ import RotatingWord from "./RotatingWord";
 import photoBack from "../assets/team/amija-portrait.jpg";
 import photoFront from "../assets/team/amija-laptop.jpg";
 import limestone from "../assets/textures/limestone.png";
+import Button from "./Button";
 
 // "Why it matters", modelled on septembersocialmedia.com (measured at 1366px):
 // - the whole section in ONE colour (oxblood on cream); gold only on the swash
@@ -42,7 +43,7 @@ const Swash = ({ id, className }) => (
 
 const WhyItMatters = () => {
   return (
-    <section className="relative isolate overflow-hidden bg-white text-deep">
+    <section className="relative isolate overflow-hidden bg-white text-deep section-shadow">
       {/* Background: limestone texture under a cream overlay (the overlay's
           opacity sets how much texture shows) */}
       <div
@@ -125,6 +126,9 @@ const WhyItMatters = () => {
                 showing up feels easier and true to your brand.
               </p>
             </div>
+            <Button href="/services" className="mt-10">
+              See what&apos;s possible
+            </Button>
           </Reveal>
         </div>
 

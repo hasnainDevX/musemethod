@@ -7,7 +7,7 @@ import amberCutout from "../assets/cutouts/amber-bracelet-clip.png";
 // (measured at 1366px, scaled with the viewport): giant two-line headline, a
 // video tucked under its last line (clear of the "g"), a paragraph and button.
 // Taken off the homepage on 2026-12-15 because the About section already
-// introduces Muse Method. Kept for the services page: not rendered anywhere yet.
+// introduces Muse Method; now on the services page, after Client Love.
 
 const SocialMediaManagement = () => {
   return (
@@ -58,8 +58,8 @@ const SocialMediaManagement = () => {
             offers while you run the business. Packages start at $425 a
             month.
           </p>
-          <Button href="#inquire" className="mt-8">
-            Book a free discovery call
+          <Button href="/#inquire" className="mt-8">
+            See where your brand could go
           </Button>
         </Reveal>
       </div>

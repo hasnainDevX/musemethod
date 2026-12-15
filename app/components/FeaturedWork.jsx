@@ -8,6 +8,7 @@ import hairA from "../assets/work/palo-santo-shampoo.jpg";
 import hairB from "../assets/work/pink-tube-claw-clip.jpg";
 import bodyA from "../assets/work/body-lotion-flower.jpg";
 import bodyB from "../assets/work/amber-flatlay.jpg";
+import Button from "./Button";
 
 // Featured Work, laid out like Soul Coast Creative's portfolio grid (measured
 // at 1366px): four 275 x 346 cards, mono label and serif title centred under
@@ -28,7 +29,7 @@ const FeaturedWork = () => {
     <section
       id="portfolio"
       aria-labelledby="work-heading"
-      className="scroll-mt-20 bg-white px-6 py-24 text-dark lg:px-[64px] lg:py-section"
+      className="relative scroll-mt-20 bg-white px-6 py-24 text-dark section-shadow lg:px-[64px] lg:py-section"
     >
       <Reveal>
         <h2
@@ -74,6 +75,12 @@ const FeaturedWork = () => {
           </Reveal>
         ))}
       </ul>
+
+      <Reveal className="mt-16 text-center lg:mt-20">
+        <Button href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
+          See the stories we&apos;ve shot
+        </Button>
+      </Reveal>
     </section>
   );
 };

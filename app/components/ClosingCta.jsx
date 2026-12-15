@@ -25,7 +25,7 @@ const ClosingCta = () => {
     <section
       id="inquire"
       aria-labelledby="cta-heading"
-      className="relative isolate flex scroll-mt-20 flex-col items-center overflow-hidden py-32 text-light md:py-44"
+      className="relative isolate flex scroll-mt-20 flex-col items-center overflow-hidden py-32 text-light section-shadow md:py-44"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <video
@@ -56,7 +56,7 @@ const ClosingCta = () => {
       </div>
 
       <Button href={EMAIL} tone="dark" className="mt-16 h-[52px] w-[300px]">
-        Book a free discovery call
+        Start your story with us
       </Button>
     </section>
   );

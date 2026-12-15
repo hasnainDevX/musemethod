@@ -30,7 +30,7 @@ const montserrat = Montserrat({
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${bodoniModa.variable} ${newsreader.variable} ${montserrat.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${bodoniModa.variable} ${newsreader.variable} ${montserrat.variable}`}>
       <body>{children}</body>
     </html>
   );

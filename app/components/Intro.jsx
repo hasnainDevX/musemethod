@@ -87,7 +87,7 @@ const Intro = () => {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative isolate scroll-mt-20 overflow-x-clip border-b border-dark bg-white text-dark"
+      className="relative isolate scroll-mt-20 overflow-x-clip border-b border-dark bg-white text-dark section-shadow"
     >
       <GridLines />
       {/* Lunaria-style marquee band */}
@@ -156,7 +156,7 @@ const Intro = () => {
           </div>
 
           <Button href="#inquire" className="mt-9">
-            Begin your inquiry
+            Let&apos;s begin your story
             <span aria-hidden="true">→</span>
           </Button>
         </Reveal>

@@ -56,9 +56,33 @@ body {
   31%, 100% { opacity: 0; }
 }
 
-/* Mobile menu panel dropping in (SiteNav.jsx, motion-safe only) */
+/* Soft shadow along a section's top edge, so it reads as lying over the
+   section before it (first used on About, where it slides over Featured
+   Work). Needs a positioned section (relative) to paint over its neighbour. */
+@utility section-shadow {
+  box-shadow: 0 -24px 48px -16px rgb(0 0 0 / 0.22);
+}
+
+/* In-page links glide to their section. data-scroll-behavior on <html>
+   (layout.js) makes Next jump straight to the top on page changes. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Mobile menu panel dropping in, and lifting away on close (SiteNav.jsx,
+   motion-safe only); its links rise in one after another */
 @keyframes menu-in {
   from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes menu-out {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: translateY(-16px); }
+}
+
+@keyframes menu-item-in {
+  from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: none; }
 }
 

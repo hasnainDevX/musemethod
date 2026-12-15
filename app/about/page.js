@@ -1,0 +1,33 @@
+import AnnouncementBar from "../components/AnnouncementBar";
+import SiteNav from "../components/SiteNav";
+import AboutIntro from "../components/about/AboutIntro";
+import Process from "../components/Process";
+import Testimonials from "../components/Testimonials";
+import Footer from "../components/Footer";
+
+// About page. No hero photo here, so the nav is the solid white bar (see
+// SiteNav). Opens like Occasions by Nicole's about page with "The Strategist
+// Behind the CONTENT", followed by the homepage's process section and
+// client love.
+
+export const metadata = {
+  title: "About | Muse Method",
+  description:
+    "Meet Amija Wento, the strategist behind Muse Method: social media management and content for beauty, fashion and lifestyle brands.",
+};
+
+export default function AboutPage() {
+  return (
+    <>
+      <AnnouncementBar />
+      <SiteNav variant="bar" />
+      {/* --nav-h: the bar's height, so the process scene holds below it */}
+      <main className="flex min-h-screen flex-col [--nav-h:64px] md:[--nav-h:57px]">
+        <AboutIntro />
+        <Process />
+        <Testimonials />
+      </main>
+      <Footer />
+    </>
+  );
+}

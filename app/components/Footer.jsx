@@ -24,8 +24,8 @@ const tiles = [amber, brewBox, creatorKit, necklace, lotion, swimwear, leather, 
 
 const nav = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/#about" },
-  { label: "Work", href: "/#portfolio" },
+  { label: "About", href: "/about" },
+  { label: "Work", href: "/portfolio" },
   { label: "Services", href: "/services" },
   { label: "FAQ", href: "/#faq" },
   { label: "Inquire", href: "/#inquire" },
@@ -118,9 +118,9 @@ const Footer = () => {
         <address className="mx-auto w-[230px] text-center font-body text-[11px] font-light not-italic leading-[18px] text-light-muted md:mt-[13px] md:mr-[15px]">
           Muse Method Agency
           <br />
-          <a href={`mailto:${EMAIL}`} className="hover:text-gold">{EMAIL}</a>
+          <a href={`mailto:${EMAIL}`} className="transition-colors duration-300 hover:text-gold motion-reduce:transition-none">{EMAIL}</a>
           <br />
-          <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="hover:text-gold">{PHONE}</a>
+          <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="transition-colors duration-300 hover:text-gold motion-reduce:transition-none">{PHONE}</a>
         </address>
       </div>
 

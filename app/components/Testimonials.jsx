@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Button from "./Button";
 
 // Testimonials, laid out like Serié Beauty's "Client Love" (measured at
 // 1366px): a 612px window onto a photo fixed to the viewport under a 15% wash,
@@ -111,6 +112,10 @@ const Testimonials = () => {
             <Arrow flip />
           </button>
         </div>
+
+        <Button href="/#inquire" className="mt-6">
+          Start your own story
+        </Button>
       </div>
     </section>
   );

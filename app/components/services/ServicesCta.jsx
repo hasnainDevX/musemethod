@@ -30,7 +30,7 @@ const ServicesCta = () => {
           fits your brand.
         </p>
         <Button href="/#inquire" className="mt-8 min-w-[200px]">
-          Inquire here
+          Begin your brand&apos;s story
         </Button>
       </div>
     </section>
