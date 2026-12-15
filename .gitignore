@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Original full-size photos and videos from the client (web copies live in app/assets and public/videos)
+/source-media
