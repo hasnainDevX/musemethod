@@ -56,6 +56,12 @@ body {
   31%, 100% { opacity: 0; }
 }
 
+/* Mobile menu panel dropping in (SiteNav.jsx, motion-safe only) */
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: none; }
+}
+
 /* Scalloped photo frame: an oxblood band with a scalloped outer edge.
    Put the photo inside; the padding is the band width. --r sets scallop size. */
 .scallop {

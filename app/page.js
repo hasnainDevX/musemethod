@@ -4,6 +4,7 @@ import Marquee from "./components/Marquee";
 import WhyItMatters from "./components/WhyItMatters";
 import Services from "./components/Services";
 import Philosophy from "./components/Philosophy";
+import Process from "./components/Process";
 import FeaturedWork from "./components/FeaturedWork";
 import Intro from "./components/Intro";
 import Testimonials from "./components/Testimonials";
@@ -21,6 +22,7 @@ export default function Home() {
         <Marquee />
         <WhyItMatters />
         <Services />
+        <Process />
         <Philosophy />
         <FeaturedWork />
         <Intro />

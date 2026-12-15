@@ -1,81 +1,129 @@
-// Step-by-step process accordion, taken out of Services when the services list
-// moved to the Occasions by Nicole layout. Not on the page right now: kept so
-// the copy is not lost while nothing is committed. Render <Process /> in
-// app/page.js to bring it back, or delete this file.
+import Image from "next/image";
+import paper from "../assets/textures/paper-fibre.jpeg";
+
+// The process, laid out like Occasions by Nicole's "Love Notes" (measured at
+// 1366x768): warm paper, two giant pale words bleeding off the edges, a clip
+// of Amija where Nicole has a portrait, and oxblood cards with their text
+// centred both ways. The section scrolls in like any other;
+// once it fills the screen it holds still, and the next cards scroll up one at
+// a time and stack in the same spot, each turned a little differently (3°,
+// -2°, 0°, 3°), so the edges of the earlier cards show behind the newest one.
+// When the last card lands, the section scrolls away normally.
+//
+// How: the scene is a screen-tall sticky block at the top of a section four
+// screens tall. Each card sits in its own screen-tall sticky slot, one screen
+// apart, so card 1 arrives with the scene and each later card rises into
+// place one screen of scrolling after the one before.
+//
+// Copy follows Amija's PROCESS highlight on Instagram (draft, for the final
+// copy pass).
 
 const steps = [
   {
-    title: "Discovery Call + Profile Audit",
-    body: "We start with a free discovery call to understand your brand, your audience and your goals, then audit and optimise your profile for search.",
+    lead: "Every service starts with an audit.",
+    body: "It gives us a clear foundation to build a tailored strategy, one that supports both your brand and your business.",
+    label: "01 · The audit",
   },
   {
-    title: "Strategy + Content Calendar",
-    body: "Feed planning and a moodboard, your social media strategy and a monthly content calendar, with scripts and guidance for any reels you film yourself.",
+    lead: "Strategy first, so every post has a reason.",
+    body: "Every content idea and caption grows from an in-depth strategy deck, which keeps your content valuable and consistent.",
+    label: "02 · The strategy",
   },
   {
-    title: "Creation, Captions + Scheduling",
-    body: "Reels edited, carousels designed, captions, copy and hashtags written, then everything scheduled: three posts a week, plus stories.",
+    lead: "Everything in one place, so you are never left guessing.",
+    body: "Every step is intentional and clearly mapped out, and your client portal keeps it all organized from start to finish.",
+    label: "03 · The client portal",
   },
   {
-    title: "Engagement + Monthly Report",
-    body: "Engagement with your target audience each week, then a monthly report with a walk-through call, so you always know what is working and what comes next.",
+    lead: "Reporting shows what is working.",
+    body: "It is the most valuable part of the process: it tells us whether our work is supporting your business, and we adjust the approach to fit what your brand needs.",
+    label: "04 · The monthly report",
   },
 ];
 
-const Chevron = () => (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1"
-    className="size-6 shrink-0 transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none lg:size-[1.9vw]"
-  >
-    <path d="M4 8.5l8 8 8-8" />
-  </svg>
-);
+// Per-card turn, as on Nicole's cards (a little less on phones)
+const TURN = [
+  "rotate-[1.5deg] lg:rotate-3",
+  "-rotate-1 lg:-rotate-2",
+  "rotate-0",
+  "rotate-[1.5deg] lg:rotate-3",
+];
 
 const Process = () => {
   return (
-    <section aria-labelledby="process-heading" className="bg-light text-dark">
-      <div className="px-6 pt-20 lg:pl-[3.9vw] lg:pr-[3vw] lg:pt-group">
-        <p className="font-body text-[12px] font-medium uppercase leading-[1.5] tracking-[0.14em] text-dark-muted">
-          Our step-by-step process
-        </p>
+    <section
+      aria-labelledby="process-heading"
+      className="relative isolate text-light"
+      style={{ height: `${steps.length * 100}svh` }}
+    >
+      {/* The scene behind the cards: arrives with the section, then holds */}
+      <div className="sticky top-0 h-svh overflow-hidden bg-[color-mix(in_srgb,var(--color-light)_91%,var(--color-dark))]">
+        <Image
+          src={paper}
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover opacity-70 mix-blend-multiply"
+        />
+
+        {/* Measured against Nicole's at 1366x768: first word's caps start 9px
+            from the top, second word's 221px above the bottom edge */}
         <h2
           id="process-heading"
-          className="mt-6 font-display text-[34px] font-normal leading-[1.043] lg:mt-[2.56vw] lg:text-[3.1vw]"
+          className="font-hairline font-extralight uppercase leading-[0.8] text-white/85"
         >
-          Posting without <em className="italic">a plan</em> is posting without
-          results
+          <span className="absolute top-[7svh] left-[0.03em] text-[19vw] lg:top-[0.115em] lg:left-[0.07em] lg:text-[18.3vw]">
+            The
+          </span>
+          <span className="absolute top-[calc(7svh+17vw)] left-[9vw] text-[19vw] lg:top-auto lg:bottom-0 lg:left-0 lg:text-[18.3vw]">
+            Process
+          </span>
         </h2>
-        <p className="mt-4 font-body text-[18px] font-light leading-[1.3] lg:mt-2 lg:text-[1.657vw]">
-          That&apos;s why every package starts with your brand, your audience and
-          your goals, then turns them into content that is planned, created and
-          reported on.
-        </p>
+
+        {/* Amija working at her desk, under the cards (desktop only, where
+            Nicole has a portrait). 8s from her desk footage, 720px. */}
+        <div className="absolute inset-x-0 mx-auto hidden h-full max-w-[1366px] lg:block">
+          <div className="absolute top-[55%] left-[16.18%] aspect-[305/419] w-[22.33%] -translate-y-1/2 overflow-hidden bg-dark">
+            <video
+              src="/videos/process-amija-desk-working.mp4"
+              poster="/videos/process-amija-desk-working.jpg"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label="Amija working on her laptop at a sunlit desk"
+              className="absolute inset-0 size-full object-cover"
+            />
+          </div>
+        </div>
       </div>
 
-      <div className="mt-14 lg:mt-16">
+      {/* Cards: one screen-tall sticky slot each, stacking in one place */}
+      <ol className="absolute inset-0">
         {steps.map((step, i) => (
-          <details key={step.title} className="group border-t border-dark">
-            <summary className="flex min-h-[88px] cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 lg:py-0 [&::-webkit-details-marker]:hidden lg:min-h-[7.47vw] lg:pl-[3.7vw] lg:pr-[4.9vw]">
-              <span className="flex flex-wrap items-baseline gap-x-3">
-                <span className="font-body text-[16px] font-light uppercase lg:text-[1.657vw]">
-                  Step {i + 1}
-                </span>
-                <span className="font-display text-[24px] italic leading-[1.2] lg:text-[2.26vw]">
-                  {step.title}
-                </span>
-              </span>
-              <Chevron />
-            </summary>
-            <p className="max-w-[40rem] px-6 pb-8 font-body text-[16px] font-light leading-[1.6] lg:max-w-[46vw] lg:pl-[3.7vw] lg:pb-[2.4vw] lg:text-[1.3vw]">
-              {step.body}
-            </p>
-          </details>
+          <li
+            key={step.label}
+            className="pointer-events-none sticky top-0 h-svh"
+          >
+            <div className="relative mx-auto h-full max-w-[1366px]">
+              <article
+                className={`pointer-events-auto absolute top-[56%] right-5 left-5 flex -translate-y-1/2 flex-col items-center justify-center bg-deep px-7 py-9 text-center lg:top-[48.6%] lg:right-auto lg:left-[65.9%] lg:min-h-[min(25.9vw,354px)] lg:w-[37.26%] lg:-translate-x-1/2 lg:px-[min(4.7vw,64px)] lg:py-[min(2.6vw,36px)] ${TURN[i]}`}
+              >
+                <p className="font-display text-[22px] font-normal leading-[1.3] lg:text-[24px]">
+                  {step.lead}
+                </p>
+                <p className="mt-5 font-body text-[15px] font-normal leading-[1.6]">
+                  {step.body}
+                </p>
+                <p className="mt-7 font-body text-[11px] font-medium uppercase leading-[1.5] tracking-[0.12em] lg:mt-8">
+                  {step.label}
+                </p>
+              </article>
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 };

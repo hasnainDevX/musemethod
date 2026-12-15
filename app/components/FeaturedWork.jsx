@@ -28,7 +28,7 @@ const FeaturedWork = () => {
     <section
       id="portfolio"
       aria-labelledby="work-heading"
-      className="scroll-mt-20 bg-light px-6 py-24 text-dark lg:px-[64px] lg:py-section"
+      className="scroll-mt-20 bg-white px-6 py-24 text-dark lg:px-[64px] lg:py-section"
     >
       <Reveal>
         <h2

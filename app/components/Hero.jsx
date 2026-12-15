@@ -1,8 +1,23 @@
 import React from "react";
-import Image from "next/image";
-import Link from "next/link";
 import Button from "./Button";
-import logo from "../assets/brand/logo.png";
+import SiteNav from "./SiteNav";
+
+const links = [
+  { label: "HOME", href: "#home" },
+  { label: "ABOUT", href: "#about" },
+  { label: "SERVICES", href: "#services" },
+  { label: "PORTFOLIO", href: "#portfolio" },
+  { label: "INQUIRE", href: "#inquire" },
+];
+
+const menu = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Services", href: "/services" },
+  { label: "Portfolio", href: "#portfolio" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Inquire", href: "#inquire" },
+];
 
 const Hero = () => {
   return (
@@ -27,25 +42,8 @@ const Hero = () => {
         id="home"
         className="relative flex h-[calc(100svh-36px)] min-h-[650px] w-full flex-col overflow-hidden"
       >
-        {/* Navigation */}
-        <nav className="absolute top-0 left-0 z-20 flex w-full items-center justify-between px-8 py-6 md:px-14">
-          <Image
-            src={logo}
-            alt="Muse Method"
-            width={100}
-            height={100}
-            priority
-            className="h-20 w-20 object-contain"
-          />
-
-          <div className="hidden items-center gap-12 font-body text-xs tracking-wider text-light md:flex">
-            <Link href="#home">HOME</Link>
-            <Link href="#about">ABOUT</Link>
-            <Link href="#services">SERVICES</Link>
-            <Link href="#portfolio">PORTFOLIO</Link>
-            <Link href="#inquire">INQUIRE</Link>
-          </div>
-        </nav>
+        {/* Navigation (phone menu included) */}
+        <SiteNav links={links} menu={menu} className="absolute top-0 left-0 z-20" />
 
         {/* Center Content */}
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-5 pb-16 text-center">

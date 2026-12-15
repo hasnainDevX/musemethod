@@ -23,12 +23,12 @@ const YEAR = 2026;
 const tiles = [amber, brewBox, creatorKit, necklace, lotion, swimwear, leather, clawClip, shampoo];
 
 const nav = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Work", href: "#portfolio" },
-  { label: "Services", href: "#services" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Inquire", href: "#inquire" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/#about" },
+  { label: "Work", href: "/#portfolio" },
+  { label: "Services", href: "/services" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Inquire", href: "/#inquire" },
 ];
 
 const iconClass = "size-[34px]";

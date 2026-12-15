@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Button from "./Button";
 import Reveal from "./Reveal";
+import GridLines from "./GridLines";
 import portrait from "../assets/team/amija-laptop.jpg";
 
 // About, built from three references:
@@ -86,8 +87,9 @@ const Intro = () => {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="scroll-mt-20 overflow-x-clip border-b border-dark bg-white text-dark"
+      className="relative isolate scroll-mt-20 overflow-x-clip border-b border-dark bg-white text-dark"
     >
+      <GridLines />
       {/* Lunaria-style marquee band */}
       <div aria-hidden="true" className="overflow-hidden bg-deep py-[18px] text-light">
         <div className="flex w-max animate-[marquee_70s_linear_infinite] font-body text-[22px] font-light leading-none motion-reduce:animate-none md:text-[30px]">
