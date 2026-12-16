@@ -111,7 +111,7 @@ const BookingForm = () => {
           preload="metadata"
           className="absolute inset-0 size-full object-cover"
         />
-        <div className="absolute inset-0 bg-dark/35" />
+        <div className="absolute inset-0 bg-black/35" />
       </div>
 
       <div className="relative mx-auto max-w-[704px] bg-light px-7 py-16 md:px-20 md:py-20">

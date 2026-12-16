@@ -1,15 +1,16 @@
 import Link from "next/link";
 
-// The one button style for the whole site (from the hero's "Work with us"):
-// cream box, thin border, small Montserrat caps. Width follows the label
-// unless a className sets it. `tone="dark"` gives a cream border for use on
-// dark photos and oxblood. `tone="fill"` is a solid oxblood box with cream
-// caps, as on Occasions by Nicole's about page. Without an href it is a
+// The one button style for the whole site: a solid brand oxblood box with
+// cream small Montserrat caps, turning dark brown on hover. Width follows
+// the label unless a className sets it. `tone="dark"` adds a cream border
+// for dark photos and oxblood bands (where the oxblood box would vanish),
+// and turns cream on hover. `tone="fill"` is the same as the default. Without an href it is a
 // real <button> (type="button" unless given, e.g. "submit" in a form).
+const DEFAULT = "border-deep bg-deep text-light hover:border-dark hover:bg-dark";
 const TONES = {
-  light: "border-dark bg-light text-dark hover:border-deep hover:bg-deep hover:text-light",
-  dark: "border-light bg-light text-dark hover:border-deep hover:bg-deep hover:text-light",
-  fill: "border-deep bg-deep text-light hover:border-dark hover:bg-dark",
+  light: DEFAULT,
+  fill: DEFAULT,
+  dark: "border-light bg-deep text-light hover:bg-light hover:text-dark",
 };
 
 const Button = ({ href, children, tone = "light", className = "", type = "button", ...rest }) => {

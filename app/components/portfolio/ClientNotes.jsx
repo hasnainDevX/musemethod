@@ -8,9 +8,10 @@ import marble from "../../assets/work/leather-pouch-marble.jpg";
 // 775px and 212px in from the left), their tops about 349px and 297px apart
 // in theirs. The first card starts 168px above the bottom of the title
 // screen. Spaced like the portfolio's client spotlight rather than theirs:
-// the cards no longer overlap each other (112px apart), each is 480px wide
-// with 48-56px inside, the gold hairline frame, and room between the quote,
-// the words and the name. Their script is Bodoni italic here, and their
+// the cards no longer overlap each other (112px apart), each is up to 620px
+// wide with 80-88px inside and the gold hairline frame, and the words sit
+// centred as in the spotlight: the quote held to 400px, the story under it,
+// then the name after a dash. Their script is Bodoni italic here, and their
 // serif is Bodoni too.
 //
 // SAMPLE COPY: the clients and words below are made-up stand-ins so the page
@@ -28,7 +29,7 @@ const notes = [
     quote: "Every post sounds like us now, only clearer.",
     body: "The strategy session alone changed how I talk about my jewellery. The captions are warm, the photos are consistent, and I no longer sit up at night wondering what to post.",
     name: "Aisha B. · Aster Lane Jewellery",
-    place: "lg:ml-[57.4%]",
+    place: "lg:ml-auto lg:mr-[7.4%]",
   },
   {
     quote: "The calmest shoot day I have ever had.",
@@ -40,17 +41,21 @@ const notes = [
 
 const ClientNotes = () => {
   return (
-    <section aria-labelledby="notes-heading" className="relative isolate bg-dark text-dark">
+    <section aria-labelledby="notes-heading" className="relative isolate bg-black text-dark">
       {/* The title screen: holds still while the cards scroll over it.
           --nav-h is the pinned nav bar's height (set on the page) */}
       <div className="sticky top-[var(--nav-h,0px)] h-[calc(100svh_-_var(--nav-h,0px))] overflow-hidden">
-        <Image
-          src={marble}
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover opacity-40"
-        />
+        {/* The photo sits in its own box: next/image's fill needs a
+            relative or absolute parent, not the sticky screen */}
+        <div className="absolute inset-0">
+          <Image
+            src={marble}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover opacity-40"
+          />
+        </div>
         <h2
           id="notes-heading"
           className="absolute inset-x-5 top-1/2 -translate-y-1/2 text-center text-light"
@@ -68,7 +73,7 @@ const ClientNotes = () => {
         {notes.map((note) => (
           <li
             key={note.quote}
-            className={`relative bg-light px-8 py-11 sm:w-[480px] sm:max-lg:mx-auto lg:px-12 lg:py-14 ${note.place}`}
+            className={`relative w-full max-w-[620px] bg-light px-10 py-16 text-center sm:max-lg:mx-auto sm:px-16 lg:px-20 lg:py-[88px] ${note.place}`}
           >
             {/* The brand's one frame: a gold hairline set in from the edge */}
             <span
@@ -77,15 +82,15 @@ const ClientNotes = () => {
             />
             <figure className="relative">
               <blockquote>
-                <p className="type-quote">
+                <p className="mx-auto max-w-[400px] type-quote">
                   &ldquo;{note.quote}&rdquo;
                 </p>
-                <p className="mt-6 type-body">
+                <p className="mt-7 type-body">
                   {note.body}
                 </p>
               </blockquote>
               <figcaption className="mt-8 type-label">
-                {note.name}
+                &ndash; {note.name}
               </figcaption>
             </figure>
           </li>

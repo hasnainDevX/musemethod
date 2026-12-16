@@ -20,7 +20,7 @@ const PortfolioClosing = () => {
           sizes="(min-width: 1352px) 1260px, 100vw"
           className="object-cover"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-dark/35" />
+        <div aria-hidden="true" className="absolute inset-0 bg-black/35" />
 
         <h2
           id="closing-heading"

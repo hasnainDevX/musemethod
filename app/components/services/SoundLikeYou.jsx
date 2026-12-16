@@ -4,31 +4,32 @@ import Reveal from "../Reveal";
 // "Sound like you?", laid out like Just Psalm Agency's sticky-note section
 // (measured at 1366px, in a 1041px frame): the heading on the left, an
 // italic line centred under it, then six notes in three staggered columns.
-// In the brand's look rather than theirs: straight cream cards (no tilt, no
-// pastels), a short gold hairline in place of their ">>", Montserrat lines.
-// An italic aside, a small caption and a centred closing line finish it.
+// In the brand's look rather than theirs: straight oxblood cards (no tilt, no
+// pastels) with the gold hairline frame, a gold italic numeral and cream
+// Montserrat lines. An italic aside, a small caption and a centred closing
+// line finish it.
 // Draft copy, for the final copy pass.
 
 const columns = [
   {
     className: "lg:gap-[49px]",
     notes: [
-      { text: "post when they remember, and know their feed deserves better" },
-      { text: "have beautiful products, but photos that don't show it" },
+      { n: "01", text: "post when they remember, and know their feed deserves better" },
+      { n: "04", text: "have beautiful products, but photos that don't show it" },
     ],
   },
   {
     className: "lg:mt-[53px] lg:gap-[13px]",
     notes: [
-      { text: "are tired of guessing what to post next" },
-      { text: "know Instagram matters but don't have the hours to run it" },
+      { n: "02", text: "are tired of guessing what to post next" },
+      { n: "05", text: "know Instagram matters but don't have the hours to run it" },
     ],
   },
   {
     className: "lg:mt-1 lg:gap-[55px]",
     notes: [
-      { text: "want a feed that feels like their brand, not a template" },
-      { text: "want someone who learns their business before planning content" },
+      { n: "03", text: "want a feed that feels like their brand, not a template" },
+      { n: "06", text: "want someone who learns their business before planning content" },
     ],
   },
 ];
@@ -60,10 +61,19 @@ const SoundLikeYou = () => {
                   as="li"
                   key={note.text}
                   delay={(c + n * 3) * 80}
-                  className="bg-light px-9 pt-9 pb-10"
+                  className="relative bg-deep px-9 pt-8 pb-10 text-light"
                 >
-                  <span aria-hidden="true" className="block h-px w-8 bg-gold" />
-                  <p className="mt-4 type-lead">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-[10px] border border-gold/60"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="relative block type-tagline leading-none text-gold"
+                  >
+                    {note.n}
+                  </span>
+                  <p className="relative mt-6 type-lead">
                     {note.text}
                   </p>
                 </Reveal>

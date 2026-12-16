@@ -1,6 +1,4 @@
-import Image from "next/image";
 import Reveal from "./Reveal";
-import linen from "../assets/textures/linen-grid.png";
 import Button from "./Button";
 import FaqItem from "./FaqItem";
 
@@ -51,20 +49,6 @@ const Faq = () => {
       aria-labelledby="faq-heading"
       className="relative isolate scroll-mt-20 overflow-hidden bg-deep px-6 section-y text-light"
     >
-      {/* Linen texture, faint, over the brand oxblood */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-      >
-        <Image
-          src={linen}
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover opacity-[0.07]"
-        />
-      </div>
-
       <Reveal>
         <h2
           id="faq-heading"

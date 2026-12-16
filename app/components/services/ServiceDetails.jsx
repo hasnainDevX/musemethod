@@ -156,7 +156,7 @@ const ServiceDetails = () => {
               />
             </div>
           </div>
-          <hr className="mx-auto h-px w-[731px] max-w-[calc(100%-48px)] border-0 bg-dark/45" />
+          <hr className="mx-auto h-px w-[731px] max-w-[calc(100%-48px)] border-0 bg-black/45" />
         </article>
       ))}
     </section>

@@ -24,7 +24,7 @@ const ServicesHero = () => {
         aria-hidden="true"
         className="absolute inset-0 -z-10 size-full object-cover"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-dark/45" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/45" />
 
       <SiteNav />
 

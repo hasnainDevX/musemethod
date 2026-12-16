@@ -86,7 +86,7 @@ const Services = () => {
                   text so it reads on any photo */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-dark/20 bg-linear-to-t from-dark/70 via-dark/15 via-45% to-transparent transition-colors duration-700 group-focus-within:bg-dark/35 group-hover:bg-dark/35"
+                className="absolute inset-0 -z-10 bg-black/20 bg-linear-to-t from-black/70 via-black/15 via-45% to-transparent transition-colors duration-700 group-focus-within:bg-black/35 group-hover:bg-black/35"
               />
               {/* On hover a cream hairline frame fades in */}
               <span

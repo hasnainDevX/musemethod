@@ -133,13 +133,13 @@ const ServicesIndex = () => {
                 {/* Closed: a dark wash. Open: shade only along the bottom. */}
                 <div
                   aria-hidden="true"
-                  className={`absolute inset-0 bg-dark/60 transition-opacity duration-700 motion-reduce:transition-none ${
+                  className={`absolute inset-0 bg-black/60 transition-opacity duration-700 motion-reduce:transition-none ${
                     open ? "opacity-0" : "opacity-100 group-hover:opacity-80"
                   }`}
                 />
                 <div
                   aria-hidden="true"
-                  className={`absolute inset-0 bg-linear-to-t from-dark/70 via-black/15 to-transparent transition-opacity duration-700 motion-reduce:transition-none ${
+                  className={`absolute inset-0 bg-linear-to-t from-black/70 via-black/15 to-transparent transition-opacity duration-700 motion-reduce:transition-none ${
                     open ? "opacity-100" : "opacity-0"
                   }`}
                 />

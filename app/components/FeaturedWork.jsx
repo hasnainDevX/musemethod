@@ -34,7 +34,7 @@ const Card = ({ item, sizes, copy = false }) => (
     tabIndex={copy ? -1 : undefined}
     className="group block text-center"
   >
-    <div className="relative aspect-[275/346] overflow-hidden bg-dark/10">
+    <div className="relative aspect-[275/346] overflow-hidden bg-black/10">
       <Image
         src={item.a}
         alt={copy ? "" : `${item.title} product photo by Muse Method`}

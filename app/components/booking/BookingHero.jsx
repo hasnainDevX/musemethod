@@ -27,16 +27,12 @@ const BookingHero = () => {
         aria-hidden="true"
         className="absolute inset-0 -z-10 size-full object-cover"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-dark/55" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/55" />
 
       <SiteNav />
 
       <div className="flex flex-1 flex-col items-center justify-center px-6 pb-24 text-center">
-        <p className="flex items-center gap-4 type-label">
-          <span aria-hidden="true" className="h-px w-8 bg-gold" />
-          Book
-          <span aria-hidden="true" className="h-px w-8 bg-gold" />
-        </p>
+      
         <h1
           id="booking-heading"
           className="mt-6 font-display text-[44px] font-normal uppercase leading-none tracking-[0.02em] md:text-[56px] xl:text-[64px]"

@@ -20,7 +20,7 @@ const WorkCta = () => {
         sizes="100vw"
         className="-z-10 object-cover"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-dark/15" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/15" />
 
       <div className="mx-auto max-w-[760px] border border-dark/60 bg-white panel-pad">
         <h2

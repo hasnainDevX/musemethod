@@ -10,9 +10,10 @@ import pouchBracelet from "../../assets/work/leather-pouch-bracelet.jpg";
 // (a 20px display line spaced 2px, then a 19px serif story in a 541px column
 // ending with their name), and four photos of that client's work scattered
 // around it, unturned and unframed: 181x257 and 183x239 on the left, 193x274
-// on the right, and a 195x274 one low on the right that hangs past the bottom
-// edge over the dark section below. Positions are kept relative to the
-// centre so the photos never run into the text. Below 1280px the photos sit
+// on the right, and a 195x274 one on the right. Theirs hangs past the bottom
+// edge; here every photo stays inside the band so none covers the next
+// section's title. Positions are kept relative to the centre, 48px or more
+// clear of the text. Below 1280px the photos sit
 // two above and two below the words.
 //
 // SAMPLE COPY: the clients and words below are made-up stand-ins so the page
@@ -23,12 +24,12 @@ const above = [
   {
     photo: amber,
     alt: "Sunscreen, lip balm and an amber flower bracelet on a white table",
-    size: "aspect-[181/257] xl:left-[calc(50%_-_451px)] xl:top-[229px] xl:w-[181px]",
+    size: "aspect-[181/257] xl:left-[calc(50%_-_500px)] xl:top-[96px] xl:w-[181px]",
   },
   {
     photo: clawClip,
     alt: "A pink tube and a black claw clip on a tan backdrop",
-    size: "mt-10 aspect-[193/274] xl:mt-0 xl:left-[calc(50%_+_370px)] xl:top-[431px] xl:w-[193px]",
+    size: "mt-10 aspect-[193/274] xl:mt-0 xl:left-[calc(50%_+_370px)] xl:top-[490px] xl:w-[193px]",
   },
 ];
 
@@ -36,12 +37,12 @@ const below = [
   {
     photo: lotion,
     alt: "A bottle of body lotion beside a pink flower",
-    size: "aspect-[183/239] xl:left-[calc(50%_-_553px)] xl:top-[568px] xl:w-[183px]",
+    size: "aspect-[183/239] xl:left-[calc(50%_-_553px)] xl:top-[430px] xl:w-[183px]",
   },
   {
     photo: pouchBracelet,
     alt: "A leather pouch and a beaded bracelet on white marble",
-    size: "mt-10 aspect-[195/274] xl:mt-0 xl:left-[calc(50%_+_192px)] xl:top-[741px] xl:w-[195px]",
+    size: "mt-10 aspect-[195/274] xl:mt-0 xl:left-[calc(50%_+_330px)] xl:top-[150px] xl:w-[195px]",
   },
 ];
 
@@ -59,7 +60,7 @@ const ClientSpotlight = () => {
   return (
     <section
       aria-labelledby="spotlight-heading"
-      className="relative z-10 isolate bg-white px-6 py-24 text-dark xl:h-[770px] xl:p-0"
+      className="relative z-10 isolate bg-white px-6 py-24 text-dark xl:h-[830px] xl:p-0"
     >
       {/* Paper texture under a white wash (the wash sets how much shows) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -73,7 +74,7 @@ const ClientSpotlight = () => {
 
       <Tiles tiles={above} />
 
-      <figure className="mx-auto my-14 max-w-[541px] text-center xl:my-0 xl:pt-[174px]">
+      <figure className="mx-auto my-14 max-w-[541px] text-center xl:my-0 xl:pt-[200px]">
         <blockquote>
           <p className="mx-auto max-w-[399px] type-quote">
             &ldquo;Muse Method gave my brand a voice I didn&rsquo;t know it had.&rdquo;

@@ -1,22 +1,5 @@
 import Button from "./Button";
 
-// The process, laid out like Occasions by Nicole's "Love Notes" (measured at
-// 1366x768): a studio clip (Nicole has warm paper), "The Process" in giant
-// pale letters centred at the top, and cream cards centred below it with
-// their text centred both ways. The section scrolls in like any other;
-// once it fills the screen it holds still, and the next cards scroll up one at
-// a time and stack in the same spot, each turned a little differently (3°,
-// -2°, 0°, 3°), so the edges of the earlier cards show behind the newest one.
-// When the last card lands, the section scrolls away normally.
-//
-// How: the scene is a screen-tall sticky block at the top of a section four
-// screens tall. Each card sits in its own screen-tall sticky slot, one screen
-// apart, so card 1 arrives with the scene and each later card rises into
-// place one screen of scrolling after the one before.
-//
-// Copy follows Amija's PROCESS highlight on Instagram (draft, for the final
-// copy pass).
-
 const steps = [
   {
     lead: "Every service starts with an audit.",
@@ -66,7 +49,7 @@ const Process = () => {
           aria-hidden="true"
           className="absolute inset-0 size-full object-cover"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-dark/55" />
+        <div aria-hidden="true" className="absolute inset-0 bg-black/55" />
 
         {/* Title centred at the top: one line on desktop, two stacked on
             phones */}

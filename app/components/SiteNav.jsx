@@ -19,7 +19,7 @@ import logoMark from "../assets/brand/logo-mark.png";
 // - "overlay" (default): cream links over a hero photo or video.
 // - "bar": for pages with no hero photo, a solid white bar that stays at the
 //   top as you scroll, like The Frosted Touch's (measured at 1366px): 57px
-//   tall, a soft shadow under it, a 1200px row, and the last link as a
+//   tall, a thin rule under it, a 1200px row, and the last link as a
 //   filled 30px button. Put it outside <main> so it stays pinned through the
 //   footer.
 
@@ -103,7 +103,7 @@ const SiteNav = ({ variant = "overlay", className = "" }) => {
       aria-label="Main"
       className={
         bar
-          ? `sticky top-0 z-40 w-full bg-white text-dark shadow-[0_3px_5px_rgb(0_0_0_/_0.5)] ${className}`
+          ? `sticky top-0 z-40 w-full border-b border-dark/15 bg-white text-dark ${className}`
           : `w-full ${className}`
       }
     >
@@ -140,7 +140,7 @@ const SiteNav = ({ variant = "overlay", className = "" }) => {
         </Link>
 
         <div
-          className={`hidden items-center gap-12 font-body text-xs uppercase tracking-wider md:flex ${bar ? "text-dark" : "text-light"}`}
+          className={`hidden items-center gap-12 font-body text-xs uppercase tracking-wider md:flex ${bar ? "text-black" : "text-light"}`}
         >
           {LINKS.filter((link) => !link.phoneOnly).map((link) => (
             <Link
@@ -169,8 +169,8 @@ const SiteNav = ({ variant = "overlay", className = "" }) => {
           onClick={() => setOpen(true)}
           className="flex h-11 w-14 flex-col items-stretch justify-center gap-[11px] md:hidden"
         >
-          <span className={`h-[1.5px] ${bar ? "bg-dark" : "bg-light"}`} />
-          <span className={`h-[1.5px] ${bar ? "bg-dark" : "bg-light"}`} />
+          <span className={`h-[1.5px] ${bar ? "bg-black" : "bg-light"}`} />
+          <span className={`h-[1.5px] ${bar ? "bg-black" : "bg-light"}`} />
         </button>
       </div>
 

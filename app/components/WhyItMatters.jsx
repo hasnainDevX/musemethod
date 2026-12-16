@@ -143,7 +143,7 @@ const WhyItMatters = () => {
               delay={i * 120}
               className={i === 0 ? "reveal-left" : "reveal-right"}
             >
-              <figure className="relative bg-light px-10 py-14 text-center sm:px-14 lg:py-16">
+              <figure className="relative flex h-full items-center justify-center border border-dark bg-light px-10 py-14 text-center sm:px-14 lg:py-16">
                 <span aria-hidden="true" className="pointer-events-none absolute inset-[10px] border border-gold/60" />
                 <blockquote className="relative type-quote text-dark">
                   {text}

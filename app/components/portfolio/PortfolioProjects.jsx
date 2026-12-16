@@ -80,18 +80,22 @@ const PortfolioProjects = () => {
           aria-hidden="true"
           className="relative hidden h-[80vh] overflow-hidden bg-dark lg:sticky lg:self-start lg:top-[calc(var(--nav-h,0px)_+_20px)] lg:block"
         >
-          {projects.map((project, i) => (
-            <Image
-              key={i}
-              src={project.photo}
-              alt=""
-              fill
-              sizes="672px"
-              className={`object-cover transition-opacity duration-700 ease-[cubic-bezier(0.2,0.6,0.2,1)] motion-reduce:transition-none ${
-                i === active ? "opacity-100" : "opacity-0"
-              }`}
-            />
-          ))}
+          {/* next/image's fill needs a relative or absolute parent, so the
+              photos sit in their own box inside the sticky one */}
+          <div className="absolute inset-0">
+            {projects.map((project, i) => (
+              <Image
+                key={i}
+                src={project.photo}
+                alt=""
+                fill
+                sizes="672px"
+                className={`object-cover transition-opacity duration-700 ease-[cubic-bezier(0.2,0.6,0.2,1)] motion-reduce:transition-none ${
+                  i === active ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            ))}
+          </div>
         </div>
 
         <ol className="flex flex-col gap-16 lg:gap-[35vh] lg:pt-[116px]">

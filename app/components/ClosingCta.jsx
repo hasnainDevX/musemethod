@@ -37,7 +37,7 @@ const ClosingCta = () => {
           preload="metadata"
           className="absolute inset-0 size-full object-cover"
         />
-        <div className="absolute inset-0 bg-dark/55" />
+        <div className="absolute inset-0 bg-black/55" />
       </div>
 
       <p className="px-6 text-center type-label">

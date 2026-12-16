@@ -6,7 +6,7 @@
   --color-deep: #3D0F13;        /* deep oxblood */
   --color-gold: #BF914A;        /* accent: thin lines, labels, hover only */
   --color-light: #F2EDE0;       /* cream */
-  --color-black: #000000;       /* logo only */
+  --color-black: #000000;       /* logo, nav links on the white bar, and photo washes (bg-black/NN) */
 
   --color-light-muted: #C9BFAF; /* body text on dark */
   --color-dark-muted: #7A6E5D;  /* body text on cream */
@@ -40,7 +40,7 @@
    - The one frame: a thin hairline inset in a card or around a photo mat
      (gold on cream, cream on photos). No scalloped, stamp or film frames.
    - Type: the type-* utilities below. Client words are type-quote; other italic lines are type-tagline.
-   - Buttons: the shared Button. Text links: type-label with a gold underline.
+   - Buttons: the shared Button, solid oxblood with cream caps (a cream border on dark photos and oxblood bands). Text links: type-label with a gold underline.
    - Bullets: a short gold hairline, not icons or arrows.
    - Spacing: section-y. Textures: subtle paper, linen or stone only. */
 
