@@ -28,7 +28,7 @@ const nav = [
   { label: "Work", href: "/portfolio" },
   { label: "Services", href: "/services" },
   { label: "FAQ", href: "/#faq" },
-  { label: "Inquire", href: "/#inquire" },
+  { label: "Inquire", href: "/booking" },
 ];
 
 const iconClass = "size-[34px]";

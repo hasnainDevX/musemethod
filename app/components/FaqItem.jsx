@@ -24,7 +24,7 @@ const FaqItem = ({ question, answer }) => {
   const id = useId();
 
   return (
-    <div className="border-b border-dark/70">
+    <div className="border-b border-light/35">
       <h3>
         <button
           type="button"
@@ -32,9 +32,9 @@ const FaqItem = ({ question, answer }) => {
           aria-expanded={open}
           aria-controls={`${id}-a`}
           onClick={() => setOpen((o) => !o)}
-          className="flex w-full cursor-pointer items-center justify-between gap-8 pt-9 pb-5 text-left transition-colors duration-300 hover:text-deep motion-reduce:transition-none"
+          className="flex w-full cursor-pointer items-center justify-between gap-8 pt-9 pb-5 text-left transition-colors duration-300 hover:text-gold motion-reduce:transition-none"
         >
-          <span className="font-hairline text-[24px] font-light leading-[1.05] md:text-[30px]">
+          <span className="type-h3">
             {question}
           </span>
           <Plus open={open} />
@@ -49,7 +49,7 @@ const FaqItem = ({ question, answer }) => {
       >
         <div className="overflow-hidden">
           <p
-            className={`max-w-[46rem] pb-8 font-body text-[16px] font-normal leading-[1.75] text-dark transition-opacity duration-500 motion-reduce:transition-none ${open ? "opacity-100" : "opacity-0"}`}
+            className={`max-w-[38rem] pb-8 type-body text-light-muted transition-opacity duration-500 motion-reduce:transition-none ${open ? "opacity-100" : "opacity-0"}`}
           >
             {answer}
           </p>

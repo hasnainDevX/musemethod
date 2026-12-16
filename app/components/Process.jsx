@@ -40,19 +40,13 @@ const steps = [
   },
 ];
 
-// Per-card turn, as on Nicole's cards (a little less on phones)
-const TURN = [
-  "rotate-[1.5deg] lg:rotate-3",
-  "-rotate-1 lg:-rotate-2",
-  "rotate-0",
-  "rotate-[1.5deg] lg:rotate-3",
-];
+// Cards sit straight: the brand keeps photos and cards untilted.
 
 const Process = () => {
   return (
     <section
       aria-labelledby="process-heading"
-      className="relative isolate text-light section-shadow"
+      className="relative isolate text-light"
       style={{ height: `${steps.length * 100}svh` }}
     >
       {/* The scene behind the cards: arrives with the section, then holds.
@@ -72,13 +66,13 @@ const Process = () => {
           aria-hidden="true"
           className="absolute inset-0 size-full object-cover"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-black/55" />
+        <div aria-hidden="true" className="absolute inset-0 bg-dark/55" />
 
         {/* Title centred at the top: one line on desktop, two stacked on
             phones */}
         <h2
           id="process-heading"
-          className="absolute inset-x-0 top-[7svh] text-center font-hairline text-[19vw] font-extralight uppercase leading-[0.8] text-white/85 lg:top-[4svh] lg:whitespace-nowrap lg:text-[13vw]"
+          className="absolute inset-x-0 top-[7svh] text-center font-display text-[19vw] uppercase leading-[0.8] text-white/85 lg:top-[4svh] lg:whitespace-nowrap lg:text-[13vw]"
         >
           The{" "}
           <br className="lg:hidden" />
@@ -113,18 +107,18 @@ const Process = () => {
           >
             <div className="relative mx-auto h-full max-w-[1366px]">
               <article
-                className={`pointer-events-auto absolute top-[56%] right-5 left-5 flex -translate-y-1/2 flex-col items-center justify-center bg-light text-deep px-7 py-9 text-center lg:top-[58%] lg:right-auto lg:left-1/2 lg:min-h-[min(25.9vw,354px)] lg:w-[37.26%] lg:-translate-x-1/2 lg:px-[min(4.7vw,64px)] lg:py-[min(2.6vw,36px)] ${TURN[i]}`}
+                className={`pointer-events-auto absolute top-[56%] right-5 left-5 flex -translate-y-1/2 flex-col items-center justify-center bg-light text-deep px-9 py-12 text-center lg:top-[58%] lg:right-auto lg:left-1/2 lg:min-h-[min(25.9vw,354px)] lg:w-[37.26%] lg:-translate-x-1/2 lg:px-[min(4.7vw,64px)] lg:py-[min(4vw,56px)]`}
               >
                 {/* Double gold hairline frame inside the card */}
                 <span aria-hidden="true" className="pointer-events-none absolute inset-[10px] border border-gold/60" />
                 <span aria-hidden="true" className="pointer-events-none absolute inset-[15px] border border-gold/60" />
-                <p className="font-display text-[22px] font-normal leading-[1.3] lg:text-[24px]">
+                <p className="type-h3">
                   {step.lead}
                 </p>
-                <p className="mt-5 font-body text-[15px] font-normal leading-[1.6]">
+                <p className="mt-6 type-body">
                   {step.body}
                 </p>
-                <p className="mt-7 font-body text-[11px] font-medium uppercase leading-[1.5] tracking-[0.12em] lg:mt-8">
+                <p className="mt-7 type-label lg:mt-8">
                   {step.label}
                 </p>
                 {/* The last card closes the story with a next step */}

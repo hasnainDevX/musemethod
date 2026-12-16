@@ -5,7 +5,6 @@ import Button from "./Button";
 // here instead of their photo), a small uppercase question, a giant hairline
 // marquee and a cream button.
 
-const EMAIL = "mailto:musemethod.manager@gmail.com?subject=Discovery%20call";
 const PHRASE = "Book a free discovery call with Muse Method";
 
 // Each half of the track holds the phrase twice so it stays wider than the
@@ -25,7 +24,7 @@ const ClosingCta = () => {
     <section
       id="inquire"
       aria-labelledby="cta-heading"
-      className="relative isolate flex scroll-mt-20 flex-col items-center overflow-hidden py-32 text-light section-shadow md:py-44"
+      className="relative isolate flex scroll-mt-20 flex-col items-center overflow-hidden py-32 text-light md:py-44"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <video
@@ -38,10 +37,10 @@ const ClosingCta = () => {
           preload="metadata"
           className="absolute inset-0 size-full object-cover"
         />
-        <div className="absolute inset-0 bg-black/55" />
+        <div className="absolute inset-0 bg-dark/55" />
       </div>
 
-      <p className="px-6 text-center font-body text-[12px] font-medium uppercase leading-[1.5] tracking-[0.14em]">
+      <p className="px-6 text-center type-label">
         Ready for your social media to match your brand?
       </p>
 
@@ -49,13 +48,13 @@ const ClosingCta = () => {
         {PHRASE}
       </h2>
       <div aria-hidden="true" className="mt-5 w-full overflow-hidden">
-        <div className="flex w-max animate-[marquee_60s_linear_infinite] font-hairline text-[44px] font-extralight uppercase leading-[1.4] motion-reduce:animate-none md:text-[5.56vw]">
+        <div className="flex w-max animate-[marquee_60s_linear_infinite] font-display text-[44px] uppercase leading-[1.4] motion-reduce:animate-none md:text-[5.56vw]">
           <MarqueeHalf />
           <MarqueeHalf hidden />
         </div>
       </div>
 
-      <Button href={EMAIL} tone="dark" className="mt-16 h-[52px] w-[300px]">
+      <Button href="/booking" tone="dark" className="mt-16 h-[52px] w-[300px]">
         Start your story with us
       </Button>
     </section>

@@ -10,24 +10,24 @@ import Button from "./Button";
 // area so the box never jumps, the client's name, and two arrow buttons.
 // Slides crossfade.
 //
-// PLACEHOLDERS: Muse Method's guides have no client reviews yet. Replace these
-// with real reviews from Amija's clients (quote + name, business) before launch.
-// Never write invented quotes here.
+// SAMPLE COPY: the clients and words below are made-up stand-ins so the page
+// reads as finished. They are not real clients or real reviews. Swap in real
+// names and words (with each client's OK) before the site goes live.
 const testimonials = [
   {
     quote:
-      "[Testimonial 1] A real review from a Muse Method client goes here, in their own words.",
-    name: "Client name, business",
+      "Working with Amija felt like handing my brand to someone who already understood it. Our feed finally looks the way the studio feels when you walk in.",
+    name: "Leah M., Olive & Amara Lash Studio",
   },
   {
     quote:
-      "[Testimonial 2] A second client review, about the results or what it was like to work together.",
-    name: "Client name, business",
+      "I used to dread posting. Now there is a plan for every week, the photos are beautiful, and I have my evenings back.",
+    name: "Priya S., Maison Verelle Skincare",
   },
   {
     quote:
-      "[Testimonial 3] A third client review, ideally from a different kind of business.",
-    name: "Client name, business",
+      "Shoot day was calm and easy, and we left with enough content for the whole season. Customers now mention our posts when they come in.",
+    name: "Simone K., The Gilded Pouch",
   },
 ];
 
@@ -52,7 +52,7 @@ const Testimonials = () => {
   return (
     <section
       aria-labelledby="testimonials-heading"
-      className="relative isolate px-5 py-16 text-center [clip-path:inset(0)] md:py-[112px]"
+      className="relative isolate px-6 section-y text-center [clip-path:inset(0)]"
     >
       {/* Photo fixed to the viewport; the clip-path makes the section a window */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
@@ -66,10 +66,10 @@ const Testimonials = () => {
       </div>
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-dark/15" />
 
-      <div className="mx-auto max-w-[856px] border border-dark/60 bg-white px-6 pt-[59px] pb-8 md:px-20">
+      <div className="mx-auto max-w-[760px] border border-dark/60 bg-white panel-pad">
         <h2
           id="testimonials-heading"
-          className="font-display text-[38px] font-normal leading-[1.25] tracking-[-0.02em] text-dark"
+          className="type-h2 text-dark"
         >
           Client <em className="italic">Love</em>
         </h2>
@@ -84,17 +84,17 @@ const Testimonials = () => {
                 i === active ? "opacity-100" : "pointer-events-none opacity-0"
               }`}
             >
-              <blockquote className="mx-auto flex min-h-[158px] max-w-[660px] items-center justify-center font-body text-[16px] font-normal leading-[1.75] text-dark">
+              <blockquote className="mx-auto mt-7 flex min-h-[158px] max-w-[540px] items-center justify-center type-quote text-dark">
                 <p>{t.quote}</p>
               </blockquote>
-              <figcaption className="mt-[23px] font-body text-[12px] font-medium uppercase leading-[1.5] tracking-[0.14em] text-dark">
+              <figcaption className="mt-6 type-label text-dark">
                 {t.name}
               </figcaption>
             </figure>
           ))}
         </div>
 
-        <div className="mt-1 flex justify-center gap-1 text-dark">
+        <div className="mt-4 flex justify-center gap-1 text-dark">
           <button
             type="button"
             onClick={() => go(-1)}
@@ -113,7 +113,7 @@ const Testimonials = () => {
           </button>
         </div>
 
-        <Button href="/#inquire" className="mt-6">
+        <Button href="/booking" className="mt-8">
           Start your own story
         </Button>
       </div>

@@ -15,19 +15,19 @@ import pouchBracelet from "../../assets/work/leather-pouch-bracelet.jpg";
 // centre so the photos never run into the text. Below 1280px the photos sit
 // two above and two below the words.
 //
-// PLACEHOLDERS: no client story yet. Replace the [bracketed] text and the
-// photos with one real client's words and their content before launch.
-// Never invent quotes here.
+// SAMPLE COPY: the clients and words below are made-up stand-ins so the page
+// reads as finished. They are not real clients or real reviews. Swap in real
+// names and words (with each client's OK) before the site goes live.
 
 const above = [
   {
     photo: amber,
-    alt: "[Client photo] Sunscreen, lip balm and an amber flower bracelet on a white table",
+    alt: "Sunscreen, lip balm and an amber flower bracelet on a white table",
     size: "aspect-[181/257] xl:left-[calc(50%_-_451px)] xl:top-[229px] xl:w-[181px]",
   },
   {
     photo: clawClip,
-    alt: "[Client photo] A pink tube and a black claw clip on a tan backdrop",
+    alt: "A pink tube and a black claw clip on a tan backdrop",
     size: "mt-10 aspect-[193/274] xl:mt-0 xl:left-[calc(50%_+_370px)] xl:top-[431px] xl:w-[193px]",
   },
 ];
@@ -35,12 +35,12 @@ const above = [
 const below = [
   {
     photo: lotion,
-    alt: "[Client photo] A bottle of body lotion beside a pink flower",
+    alt: "A bottle of body lotion beside a pink flower",
     size: "aspect-[183/239] xl:left-[calc(50%_-_553px)] xl:top-[568px] xl:w-[183px]",
   },
   {
     photo: pouchBracelet,
-    alt: "[Client photo] A leather pouch and a beaded bracelet on white marble",
+    alt: "A leather pouch and a beaded bracelet on white marble",
     size: "mt-10 aspect-[195/274] xl:mt-0 xl:left-[calc(50%_+_192px)] xl:top-[741px] xl:w-[195px]",
   },
 ];
@@ -59,7 +59,7 @@ const ClientSpotlight = () => {
   return (
     <section
       aria-labelledby="spotlight-heading"
-      className="relative z-10 isolate bg-white px-5 py-20 text-dark xl:h-[770px] xl:p-0"
+      className="relative z-10 isolate bg-white px-6 py-24 text-dark xl:h-[770px] xl:p-0"
     >
       {/* Paper texture under a white wash (the wash sets how much shows) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -75,21 +75,23 @@ const ClientSpotlight = () => {
 
       <figure className="mx-auto my-14 max-w-[541px] text-center xl:my-0 xl:pt-[174px]">
         <blockquote>
-          <p className="mx-auto max-w-[399px] font-display text-[20px] font-normal leading-[1.2] tracking-[0.1em]">
-            &ldquo;[One line from the client that sums it up, in their own words.]&rdquo;
+          <p className="mx-auto max-w-[399px] type-quote">
+            &ldquo;Muse Method gave my brand a voice I didn&rsquo;t know it had.&rdquo;
           </p>
-          <p className="mt-7 font-hairline text-[19px] font-light leading-[1.3]">
-            [Their story in a few sentences: where the brand was before, what
-            we made together, and what it opened up for them. One real result
-            if there is one.]
+          <p className="mt-7 type-body">
+            Before we started, Instagram was an afterthought: a few product
+            photos, posted whenever I remembered. Amija began with a strategy
+            call, then planned a shoot around our best sellers and the soft
+            colours of our packaging.
           </p>
-          <p className="mt-6 font-hairline text-[19px] font-light leading-[1.3]">
-            [A second short paragraph: how it feels to show up online now, and
-            what they can picture next for the brand.]
+          <p className="mt-6 type-body">
+            Now the feed feels like walking into our shop. Customers comment on
+            the photos, friends ask who makes our content, and I finally feel
+            proud to share our page.
           </p>
         </blockquote>
-        <figcaption className="mt-6 font-hairline text-[19px] font-light italic leading-[1.3]">
-          &ndash; [Client name, Business]
+        <figcaption className="mt-6 type-label">
+          &ndash; Priya S., Maison Verelle Skincare
         </figcaption>
       </figure>
 

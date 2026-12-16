@@ -36,13 +36,11 @@ const FilmFrame = ({ name }) => (
   </div>
 );
 
-// Black film strip with sprocket dots down both edges
+// A straight dark-brown strip of three small frames
 const Strip = ({ names, className }) => (
   <div
-    className={`absolute rotate-[6deg] bg-black px-[9px] py-[10px] shadow-[0_12px_24px_rgba(0,0,0,0.18)] ${className}`}
+    className={`absolute bg-dark p-[9px] ${className}`}
   >
-    <span className="absolute inset-y-[6px] left-[2px] w-[5px] bg-[radial-gradient(circle,rgba(242,237,224,0.55)_1px,transparent_1.6px)] bg-[length:5px_9px]" />
-    <span className="absolute inset-y-[6px] right-[2px] w-[5px] bg-[radial-gradient(circle,rgba(242,237,224,0.55)_1px,transparent_1.6px)] bg-[length:5px_9px]" />
     <div className="space-y-[7px]">
       {names.map((name) => (
         <FilmFrame key={name} name={name} />
@@ -87,7 +85,7 @@ const Intro = () => {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative isolate scroll-mt-20 overflow-x-clip border-b border-dark bg-white text-dark section-shadow"
+      className="relative isolate scroll-mt-20 overflow-x-clip border-b border-dark bg-white text-dark"
     >
       <GridLines />
       {/* Lunaria-style marquee band */}
@@ -118,20 +116,20 @@ const Intro = () => {
 
         {/* Text */}
         <Reveal delay={150} className="mt-28 lg:mt-0 lg:pt-[31px]">
-          <p className="font-display text-[28px] italic leading-none text-deep">
+          <p className="type-tagline leading-none text-deep">
             Meet Amija
           </p>
           <h2
             id="about-heading"
-            className="mt-3 max-w-[26rem] font-display text-[36px] font-normal leading-[1.05] text-deep"
+            className="mt-3 max-w-[30rem] type-h2 text-deep"
           >
             Your brand deserves to be seen.
           </h2>
-          <p className="mt-4 font-body text-[12px] font-medium uppercase leading-[1.5] tracking-[0.14em] text-dark">
+          <p className="mt-5 type-label text-dark">
             Founder, Muse Method Agency &middot; Social media strategist
           </p>
 
-          <div className="mt-7 space-y-5 font-body text-[16px] font-normal leading-[1.75] text-dark">
+          <div className="mt-10 space-y-6 type-body text-dark">
             <p>
               I started Muse Method with one mission: to help small businesses
               like yours elevate their social media presence, in a way that
@@ -155,7 +153,7 @@ const Intro = () => {
             </p>
           </div>
 
-          <Button href="#inquire" className="mt-9">
+          <Button href="/booking" className="mt-12">
             Let&apos;s begin your story
             <span aria-hidden="true">→</span>
           </Button>

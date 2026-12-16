@@ -27,7 +27,133 @@
 @theme inline {
   --font-display: var(--font-bodoni-moda), Didot, Georgia, serif;
   --font-body: var(--font-montserrat), system-ui, sans-serif;
-  --font-hairline: var(--font-newsreader), Georgia, serif;
+}
+
+/* BRAND RULES, every page and every new section (one look: calm,
+   editorial luxury; never playful scrapbook, never plain corporate):
+   - Colours: cream (light) and white for grounds, oxblood (deep) for
+     statement bands, dark brown (dark) for text, dark bands and photo
+     washes. Gold only for hairlines, small marks and hover. Black is for
+     the logo only.
+   - Shapes: square corners. Photos and cards sit straight, never tilted.
+     No drop shadows on photos or cards.
+   - The one frame: a thin hairline inset in a card or around a photo mat
+     (gold on cream, cream on photos). No scalloped, stamp or film frames.
+   - Type: the type-* utilities below. Client words are type-quote; other italic lines are type-tagline.
+   - Buttons: the shared Button. Text links: type-label with a gold underline.
+   - Bullets: a short gold hairline, not icons or arrows.
+   - Spacing: section-y. Textures: subtle paper, linen or stone only. */
+
+/* ONE TYPE SYSTEM FOR EVERY PAGE
+   Two faces only, so every page reads as the same brand:
+   Bodoni Moda sets headings, statements, quotes and numbers;
+   Montserrat sets paragraphs, labels, links and buttons.
+   Use these instead of one-off sizes. Mobile / tablet / desktop. */
+
+/* Sizes follow the client spotlight, the calmest section: the largest text
+   in a block stays near 5% of its column width, so words have room around
+   them. Headings never run past two or three lines. */
+
+/* Big statements, page intros and closing lines: 40 / 48 / 60px */
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  @media (width >= 48rem) { font-size: 3rem; }
+  @media (width >= 64rem) { font-size: 3.75rem; }
+}
+
+/* Short italic lines that are not client words (taglines, "choose your
+   mix", numbers): 18 / 20px, so they sit under a title instead of
+   competing with it. Client words use type-quote. */
+@utility type-tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  @media (width >= 64rem) { font-size: 1.25rem; }
+}
+
+/* Section headings: 30 / 34 / 40px (the size the reference sites use) */
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.875rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  @media (width >= 48rem) { font-size: 2.125rem; }
+  @media (width >= 64rem) { font-size: 2.5rem; }
+}
+
+/* Card, item and question titles: 22 / 24px */
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  @media (width >= 64rem) { font-size: 1.5rem; }
+}
+
+/* Quotes and italic asides: 22 / 26px Bodoni italic */
+@utility type-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.375rem;
+  line-height: 1.35;
+  @media (width >= 64rem) { font-size: 1.625rem; }
+}
+
+/* Lead paragraph under a heading: 18 / 20px */
+@utility type-lead {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  @media (width >= 64rem) { font-size: 1.25rem; }
+}
+
+/* Paragraphs: 16 / 17px */
+@utility type-body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.75;
+  @media (width >= 64rem) { font-size: 1.0625rem; }
+}
+
+/* Small capital labels, names and list items: 12px, +0.14em */
+@utility type-label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Section spacing on every page: 96 / 128 / 160px top and bottom,
+   24 / 40 / 64px at the sides. */
+@utility section-y {
+  padding-block: 6rem;
+  @media (width >= 48rem) { padding-block: 8rem; }
+  @media (width >= 64rem) { padding-block: var(--spacing-section); }
+}
+/* A white or cream box of words over a photo (testimonials, calls to
+   action): 64 / 80 / 88px above and below, 28 / 64 / 80px at the sides, so
+   the box frames the words instead of crowding them. */
+@utility panel-pad {
+  padding: 4rem 1.75rem;
+  @media (width >= 48rem) { padding: 5rem 4rem; }
+  @media (width >= 64rem) { padding: 5.5rem 5rem; }
+}
+@utility section-x {
+  padding-inline: 1.5rem;
+  @media (width >= 48rem) { padding-inline: 2.5rem; }
+  @media (width >= 64rem) { padding-inline: 4rem; }
 }
 
 body {
@@ -46,6 +172,17 @@ body {
   to   { transform: translateX(-50%); }
 }
 
+/* The booking hero's ring of words */
+@keyframes badge-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* The same loop moving the other way: content drifts left to right */
+@keyframes marquee-reverse {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
 @keyframes caret {
   50% { opacity: 0; }
 }
@@ -54,13 +191,6 @@ body {
   0%        { opacity: 0; }
   6%, 25%   { opacity: 1; }
   31%, 100% { opacity: 0; }
-}
-
-/* Soft shadow along a section's top edge, so it reads as lying over the
-   section before it (first used on About, where it slides over Featured
-   Work). Needs a positioned section (relative) to paint over its neighbour. */
-@utility section-shadow {
-  box-shadow: 0 -24px 48px -16px rgb(0 0 0 / 0.22);
 }
 
 /* In-page links glide to their section. data-scroll-behavior on <html>
@@ -84,20 +214,6 @@ body {
 @keyframes menu-item-in {
   from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: none; }
-}
-
-/* Scalloped photo frame: an oxblood band with a scalloped outer edge.
-   Put the photo inside; the padding is the band width. --r sets scallop size. */
-.scallop {
-  --r: 9px;
-  padding: calc(var(--r) * 1.7);
-  background-color: var(--color-deep);
-  -webkit-mask:
-    radial-gradient(circle var(--r), #000 97%, #0000) 0 0 / calc(var(--r) * 2) calc(var(--r) * 2) round,
-    linear-gradient(#000 0 0) center / calc(100% - var(--r) * 2) calc(100% - var(--r) * 2) no-repeat;
-  mask:
-    radial-gradient(circle var(--r), #000 97%, #0000) 0 0 / calc(var(--r) * 2) calc(var(--r) * 2) round,
-    linear-gradient(#000 0 0) center / calc(100% - var(--r) * 2) calc(100% - var(--r) * 2) no-repeat;
 }
 
 /* Scroll reveal (used by components/Reveal.jsx) */

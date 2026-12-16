@@ -106,22 +106,22 @@ const ServiceDetails = () => {
           aria-labelledby={`${offer.id}-title`}
           className="scroll-mt-6"
         >
-          <div className="mx-auto grid max-w-[923px] gap-12 px-6 py-20 lg:grid-cols-[412px_376px] lg:items-center lg:justify-between lg:gap-x-[135px] lg:px-0 lg:py-[82px]">
+          <div className="mx-auto grid max-w-[923px] gap-12 px-6 py-24 lg:grid-cols-[412px_376px] lg:items-center lg:justify-between lg:gap-x-[135px] lg:px-0 lg:py-[128px]">
             <div className={i % 2 ? "lg:order-2" : ""}>
               <h2
                 id={`${offer.id}-title`}
-                className="font-display text-[34px] font-normal leading-[1.1] tracking-[-0.03em] lg:text-[40px]"
+                className="type-h2"
               >
                 {offer.title}
               </h2>
-              <p className="mt-4 font-body text-[16px] font-normal leading-[1.5]">
+              <p className="mt-5 type-body">
                 {offer.body}
               </p>
               <ul className="mt-[30px] max-w-[340px] border-b border-dark">
                 {offer.includes.map((item) => (
                   <li
                     key={item}
-                    className="flex min-h-[43px] items-center border-t border-dark py-2 font-body text-[13px] font-medium uppercase leading-[1.4] tracking-[0.06em]"
+                    className="flex min-h-[43px] items-center border-t border-dark py-2 type-label"
                   >
                     {item}
                   </li>
@@ -129,17 +129,17 @@ const ServiceDetails = () => {
               </ul>
               {offer.extra && (
                 <div className="mt-7">
-                  <p className="font-body text-[13px] font-medium uppercase tracking-[0.06em]">
+                  <p className="type-label">
                     {offer.extraTitle}
                   </p>
-                  <ul className="mt-2 list-disc pl-5 font-body text-[16px] leading-[1.5]">
+                  <ul className="mt-2 list-disc pl-5 type-body">
                     {offer.extra.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
                 </div>
               )}
-              <Button href="/#inquire" className="mt-12 min-w-[200px]">
+              <Button href="/booking" className="mt-12 min-w-[200px]">
                 {offer.cta}
               </Button>
             </div>

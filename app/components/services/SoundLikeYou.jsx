@@ -2,33 +2,33 @@ import Button from "../Button";
 import Reveal from "../Reveal";
 
 // "Sound like you?", laid out like Just Psalm Agency's sticky-note section
-// (measured at 1366px, in a 1041px frame): a 40px hairline-serif heading on
-// the left, an italic line centred under it, then six notes in three
-// staggered columns, each turned 1 to 3 degrees, with a thin border, an
-// italic ">>" and a 24px line. Their pastels are swapped for tints of the
-// brand colours. An italic aside, a small caption and a centred closing
-// line finish it. Draft copy, for the final copy pass.
+// (measured at 1366px, in a 1041px frame): the heading on the left, an
+// italic line centred under it, then six notes in three staggered columns.
+// In the brand's look rather than theirs: straight cream cards (no tilt, no
+// pastels), a short gold hairline in place of their ">>", Montserrat lines.
+// An italic aside, a small caption and a centred closing line finish it.
+// Draft copy, for the final copy pass.
 
 const columns = [
   {
     className: "lg:gap-[49px]",
     notes: [
-      { text: "post when they remember, and know their feed deserves better", tone: "bg-light", turn: "rotate-1" },
-      { text: "have beautiful products, but photos that don't show it", tone: "bg-[color-mix(in_srgb,var(--color-deep)_12%,white)]", turn: "-rotate-3" },
+      { text: "post when they remember, and know their feed deserves better" },
+      { text: "have beautiful products, but photos that don't show it" },
     ],
   },
   {
     className: "lg:mt-[53px] lg:gap-[13px]",
     notes: [
-      { text: "are tired of guessing what to post next", tone: "bg-[color-mix(in_srgb,var(--color-gold)_22%,white)]", turn: "-rotate-2" },
-      { text: "know Instagram matters but don't have the hours to run it", tone: "bg-[color-mix(in_srgb,var(--color-gold)_12%,white)]", turn: "rotate-2" },
+      { text: "are tired of guessing what to post next" },
+      { text: "know Instagram matters but don't have the hours to run it" },
     ],
   },
   {
     className: "lg:mt-1 lg:gap-[55px]",
     notes: [
-      { text: "want a feed that feels like their brand, not a template", tone: "bg-[color-mix(in_srgb,var(--color-dark-muted)_18%,white)]", turn: "-rotate-1" },
-      { text: "want someone who learns their business before planning content", tone: "bg-[color-mix(in_srgb,var(--color-light-muted)_50%,white)]", turn: "rotate-2" },
+      { text: "want a feed that feels like their brand, not a template" },
+      { text: "want someone who learns their business before planning content" },
     ],
   },
 ];
@@ -43,11 +43,11 @@ const SoundLikeYou = () => {
         <Reveal>
           <h2
             id="sound-heading"
-            className="max-w-[384px] font-hairline text-[36px] font-extralight leading-[1.1] tracking-[0.02em] lg:text-[40px]"
+            className="max-w-[460px] type-h2"
           >
             You don&apos;t need to be &ldquo;good at Instagram.&rdquo;
           </h2>
-          <p className="mt-10 text-center font-hairline text-[26px] font-light italic leading-[0.9] lg:mt-6 lg:text-[32px]">
+          <p className="mt-10 text-center type-tagline lg:mt-6">
             Muse Method is for business owners who&hellip;
           </p>
         </Reveal>
@@ -60,12 +60,10 @@ const SoundLikeYou = () => {
                   as="li"
                   key={note.text}
                   delay={(c + n * 3) * 80}
-                  className={`border border-dark/80 px-[26px] pt-[22px] pb-[30px] ${note.tone} ${note.turn}`}
+                  className="bg-light px-9 pt-9 pb-10"
                 >
-                  <span aria-hidden="true" className="font-body text-[17px] font-medium leading-none tracking-[-0.04em] text-deep">
-                    &gt;&gt;
-                  </span>
-                  <p className="mt-3 font-hairline text-[22px] font-light leading-[1.1] lg:text-[24px]">
+                  <span aria-hidden="true" className="block h-px w-8 bg-gold" />
+                  <p className="mt-4 type-lead">
                     {note.text}
                   </p>
                 </Reveal>
@@ -74,19 +72,19 @@ const SoundLikeYou = () => {
           ))}
         </div>
 
-        <p className="mt-10 text-right font-display text-[24px] font-normal italic leading-none text-deep lg:mt-8 lg:mr-[20px] lg:text-[28px]">
+        <p className="mt-10 text-right type-tagline leading-none text-deep lg:mt-8 lg:mr-[20px]">
           sound like you?
         </p>
 
         <Reveal className="mt-16 text-center lg:mt-[60px]">
-          <p className="font-body text-[15px] font-normal leading-none lg:text-[17px]">
+          <p className="type-label">
             (and most importantly)
           </p>
-          <p className="mx-auto mt-6 max-w-[701px] font-hairline text-[32px] font-extralight leading-[1.1] tracking-[0.02em] lg:text-[40px]">
+          <p className="mx-auto mt-6 max-w-[820px] type-h2">
             You&apos;re ready to give your Instagram the care your{" "}
             <em className="italic">business deserves</em>.
           </p>
-          <Button href="/#inquire" className="mt-10">
+          <Button href="/booking" className="mt-10">
             Start your brand&apos;s next chapter
           </Button>
         </Reveal>

@@ -31,7 +31,7 @@ const LINKS = [
   { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "FAQ", href: "/#faq", phoneOnly: true },
-  { label: "Inquire", href: "/#inquire" },
+  { label: "Inquire", href: "/booking" },
 ];
 
 // Desktop links: a hairline draws in under a link on hover or keyboard

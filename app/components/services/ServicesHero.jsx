@@ -11,7 +11,7 @@ const ServicesHero = () => {
   return (
     <section
       aria-labelledby="services-page-heading"
-      className="relative isolate flex h-[calc(100svh-36px)] min-h-[600px] w-full flex-col overflow-hidden bg-black text-light"
+      className="relative isolate flex h-[calc(100svh-36px)] min-h-[600px] w-full flex-col overflow-hidden bg-dark text-light"
     >
       <video
         src="/videos/amija-logo-laptop.mp4"
@@ -24,7 +24,7 @@ const ServicesHero = () => {
         aria-hidden="true"
         className="absolute inset-0 -z-10 size-full object-cover"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/45" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-dark/45" />
 
       <SiteNav />
 
@@ -38,12 +38,12 @@ const ServicesHero = () => {
           Their Instagram With{" "}
           <RotatingWord words={["Strategy", "Intention", "Confidence"]} />
         </h1>
-        <p className="mt-6 max-w-[536px] font-body text-[17px] font-normal leading-[1.5] md:text-[20px] md:leading-[1.4]">
+        <p className="mt-6 max-w-[536px] type-lead">
           Strategy-first social media for beauty, fashion and lifestyle brands,
           so your feed communicates what your brand offers while you run the
           business.
         </p>
-        <Button href="/#inquire" className="mt-8 min-w-[200px]">
+        <Button href="/booking" className="mt-8 min-w-[200px]">
           Tell us where you&apos;re headed
         </Button>
       </div>

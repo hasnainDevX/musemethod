@@ -4,8 +4,9 @@ import Reveal from "./Reveal";
 import amberCutout from "../assets/cutouts/amber-bracelet-clip.png";
 
 // "Meet: Social Media Management", laid out like Lunaria's services page
-// (measured at 1366px, scaled with the viewport): giant two-line headline, a
-// video tucked under its last line (clear of the "g"), a paragraph and button.
+// (measured at 1366px, scaled with the viewport): the headline (on the
+// shared display size now, not their giant one, so the band breathes), a
+// video tucked under its last line, a paragraph and button.
 // Taken off the homepage on 2026-12-15 because the About section already
 // introduces Muse Method; now on the services page, after Client Love.
 
@@ -18,7 +19,7 @@ const SocialMediaManagement = () => {
       <Reveal>
         <h2
           id="smm-heading"
-          className="font-display text-[52px] font-normal leading-[0.98] tracking-[-0.02em] lg:text-[10.5vw]"
+          className="type-display"
         >
           <em className="italic">Meet:</em> Social Media{" "}
           <br className="hidden lg:block" />
@@ -33,7 +34,7 @@ const SocialMediaManagement = () => {
           src={amberCutout}
           alt=""
           sizes="14vw"
-          className="pointer-events-none absolute top-[-7vw] right-0 hidden w-[14vw] rotate-[8deg] drop-shadow-[0_18px_22px_rgba(54,32,23,0.22)] lg:block"
+          className="pointer-events-none absolute top-[-9vw] right-0 hidden w-[11vw] rotate-[8deg] drop-shadow-[0_18px_22px_rgba(54,32,23,0.22)] lg:block"
         />
         <div className="relative aspect-[309/438] w-full max-w-[22rem] overflow-hidden bg-dark lg:w-[22.6vw] lg:max-w-none">
           <video
@@ -50,7 +51,7 @@ const SocialMediaManagement = () => {
         </div>
 
         <Reveal delay={150} className="lg:mt-[8.4vw] lg:w-[34.3vw]">
-          <p className="font-body text-[18px] font-light leading-[1.3] lg:text-[1.657vw]">
+          <p className="type-lead">
             Your Instagram, planned, created and run for you. Strategy and a
             monthly content calendar, three posts a week, stories, captions,
             engagement with your audience and a monthly report with a
@@ -58,7 +59,7 @@ const SocialMediaManagement = () => {
             offers while you run the business. Packages start at $425 a
             month.
           </p>
-          <Button href="/#inquire" className="mt-8">
+          <Button href="/booking" className="mt-8">
             See where your brand could go
           </Button>
         </Reveal>

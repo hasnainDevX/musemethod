@@ -14,18 +14,18 @@ const AboutIntro = () => {
   return (
     <section
       aria-labelledby="about-intro-heading"
-      className="bg-[color-mix(in_srgb,var(--color-light)_45%,white)] px-5 pt-16 pb-20 text-center text-dark lg:px-0 lg:pt-[90px] lg:pb-[88px]"
+      className="bg-white px-6 section-y text-center text-dark lg:px-0"
     >
       <h1
         id="about-intro-heading"
-        className="relative z-10 font-hairline text-[44px] font-extralight leading-[1.2] tracking-[0.01em] sm:text-[64px] lg:text-[85px]"
+        className="relative z-10 type-display"
       >
         The Strategist Behind
         <br />
         the CONTENT
       </h1>
 
-      <div className="mx-auto -mt-[20px] grid max-w-[1108px] grid-cols-3 gap-2 sm:gap-4 lg:-mt-[39px] lg:gap-5">
+      <div className="mx-auto -mt-[12px] grid max-w-[1108px] grid-cols-3 gap-2 sm:gap-4 lg:-mt-[22px] lg:gap-5">
         <div className="relative aspect-[356/469] overflow-hidden bg-dark">
           <Image
             src="/videos/amija-typing-closeup-poster.jpg"
@@ -62,11 +62,11 @@ const AboutIntro = () => {
       </div>
 
       <Reveal>
-        <p className="mx-auto mt-9 max-w-[24rem] font-body text-[14px] font-normal uppercase leading-[1.45] tracking-[0.02em] lg:mt-[38px] lg:max-w-[390px] lg:text-[15px]">
+        <p className="mx-auto mt-9 max-w-[24rem] type-label lg:mt-[38px] lg:max-w-[390px]">
           Creating content that feels intentional, consistent and true to
           your brand
         </p>
-        <Button href="/#inquire" tone="fill" className="mt-8 min-w-[162px] py-[15px]">
+        <Button href="/booking" tone="fill" className="mt-8 min-w-[162px] py-[15px]">
           Begin your story with me
         </Button>
       </Reveal>

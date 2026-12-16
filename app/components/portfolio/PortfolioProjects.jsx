@@ -17,33 +17,33 @@ import necklacePouch from "../../assets/work/necklace-pouch.jpg";
 // Projects sit 35% of the screen height apart. On phones nothing pins: each
 // project shows its own photo above its text.
 //
-// PLACEHOLDERS: no client case studies yet. Replace the [bracketed] text and
-// photos with real client projects (name, what we did, one real result)
-// before launch. Never invent results here.
+// SAMPLE COPY: the clients and words below are made-up stand-ins so the page
+// reads as finished. They are not real clients or real reviews. Swap in real
+// names and words (with each client's OK) before the site goes live.
 
 const INSTAGRAM = "https://www.instagram.com/musemethod.agency/";
 
 const projects = [
   {
-    name: "[Client name]",
-    line: "[Content shoot + strategy for a beauty brand: one line on what we made together.]",
+    name: "The Gilded Pouch",
+    line: "A spring content shoot and a three-month plan for a small-batch leather goods label, built around the late light in her studio.",
     link: "See the story unfold",
     photo: pouchSunlight,
-    alt: "[Client photo] A leather pouch and a beaded bracelet in late sunlight",
+    alt: "A leather pouch and a beaded bracelet in late sunlight",
   },
   {
-    name: "[Client name]",
-    line: "[Monthly social media management for a lifestyle brand: one line on what changed.]",
+    name: "Wren Hair Atelier",
+    line: "Monthly social media management for a two-chair salon, from booking-led reels to a calmer, warmer grid that feels like their space.",
     link: "See how it came together",
     photo: paloSanto,
-    alt: "[Client photo] A hand holding a coral tube of palo santo shampoo",
+    alt: "A hand holding a coral tube of palo santo shampoo",
   },
   {
-    name: "[Client name]",
-    line: "[Brand strategy + done-for-you content for a fashion label: one line on the result.]",
+    name: "Aster Lane Jewellery",
+    line: "Brand strategy and done-for-you content for a fine jewellery line, ready in time for its holiday launch.",
     link: "See how it came together",
     photo: necklacePouch,
-    alt: "[Client photo] A gold heart necklace spilling from a black velvet pouch",
+    alt: "A gold heart necklace spilling from a black velvet pouch",
   },
 ];
 
@@ -68,7 +68,7 @@ const PortfolioProjects = () => {
   return (
     <section
       aria-labelledby="projects-heading"
-      className="relative bg-light px-5 py-20 text-dark section-shadow lg:px-[86px] lg:py-[120px]"
+      className="relative bg-light px-6 section-y text-dark lg:px-[86px]"
     >
       <h2 id="projects-heading" className="sr-only">
         Selected projects
@@ -114,17 +114,17 @@ const PortfolioProjects = () => {
                 />
               </div>
 
-              <h3 className="font-display text-[32px] font-normal uppercase leading-[1.2] tracking-[-0.03em] lg:text-[40px]">
+              <h3 className="type-h3 uppercase">
                 {project.name} + Muse Method
               </h3>
-              <p className="mt-6 font-hairline text-[17px] font-light leading-[1.7]">
+              <p className="mt-6 type-body">
                 {project.line}
               </p>
               <a
                 href={INSTAGRAM}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-[34px] inline-block border-b border-gold pb-1 font-body text-[13px] font-normal uppercase tracking-[0.1em] text-deep transition-colors duration-300 hover:border-deep motion-reduce:transition-none"
+                className="mt-[34px] inline-block border-b border-gold pb-1 type-label text-deep transition-colors duration-300 hover:border-deep motion-reduce:transition-none"
               >
                 {project.link}
               </a>

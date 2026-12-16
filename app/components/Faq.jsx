@@ -49,9 +49,9 @@ const Faq = () => {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative isolate scroll-mt-20 overflow-hidden bg-light px-6 py-24 text-dark section-shadow md:py-section"
+      className="relative isolate scroll-mt-20 overflow-hidden bg-deep px-6 section-y text-light"
     >
-      {/* Linen texture under a cream wash */}
+      {/* Linen texture, faint, over the brand oxblood */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
@@ -61,15 +61,14 @@ const Faq = () => {
           alt=""
           fill
           sizes="100vw"
-          className="object-cover"
+          className="object-cover opacity-[0.07]"
         />
-        <div className="absolute inset-0 bg-light/80" />
       </div>
 
       <Reveal>
         <h2
           id="faq-heading"
-          className="text-center font-display text-[30px] font-normal leading-none md:text-[40px]"
+          className="text-center type-h2"
         >
           <span className="uppercase">Frequently asked</span>{" "}
           <em className="italic">Questions</em>
@@ -83,7 +82,7 @@ const Faq = () => {
       </div>
 
       <div className="mt-14 text-center md:mt-16">
-        <Button href="/#inquire">Let&apos;s talk it through</Button>
+        <Button href="/booking" tone="dark">Let&apos;s talk it through</Button>
       </div>
     </section>
   );

@@ -7,7 +7,7 @@ const Hero = () => {
     <>
       {/* Fixed background video (behind-the-scenes shoot), pinned to the
           viewport so it doesn't scroll */}
-      <div aria-hidden="true" className="fixed inset-0 -z-10 bg-black">
+      <div aria-hidden="true" className="fixed inset-0 -z-10 bg-dark">
         <video
           src="/videos/bts-archway-shoot-bg.mp4"
           poster="/videos/bts-archway-shoot-poster.jpg"
@@ -18,7 +18,7 @@ const Hero = () => {
           preload="auto"
           className="absolute inset-0 size-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-dark/40" />
       </div>
 
       <section
@@ -40,7 +40,7 @@ const Hero = () => {
             Creation for Beauty, Fashion & Lifestyle Brands
           </p>
 
-          <Button href="#inquire" className="mt-8">
+          <Button href="/booking" className="mt-8">
             Tell us your brand&apos;s story
           </Button>
         </div>

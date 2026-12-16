@@ -13,7 +13,9 @@ import Button from "./Button";
 // Featured Work, laid out like Soul Coast Creative's portfolio grid (measured
 // at 1366px): four 275 x 346 cards, mono label and serif title centred under
 // each. On hover a second photo from the same shoot fades in over 0.5s, as on
-// their site.
+// their site. On phones the cards drift left to right in a slow loop instead
+// of stacking (the second copy of the strip makes the loop seamless, see
+// @keyframes marquee-reverse); touching or hovering pauses it.
 
 const INSTAGRAM = "https://www.instagram.com/musemethod.agency/";
 
@@ -24,54 +26,76 @@ const work = [
   { title: "Body Care", label: "Product photography", a: bodyA, b: bodyB },
 ];
 
+const Card = ({ item, sizes, copy = false }) => (
+  <a
+    href={INSTAGRAM}
+    target="_blank"
+    rel="noopener noreferrer"
+    tabIndex={copy ? -1 : undefined}
+    className="group block text-center"
+  >
+    <div className="relative aspect-[275/346] overflow-hidden bg-dark/10">
+      <Image
+        src={item.a}
+        alt={copy ? "" : `${item.title} product photo by Muse Method`}
+        fill
+        sizes={sizes}
+        className="object-cover"
+      />
+      <Image
+        src={item.b}
+        alt=""
+        fill
+        sizes={sizes}
+        className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+      />
+    </div>
+    <p className="mt-[28px] type-label text-dark-muted">{item.label}</p>
+    <h3 className="mt-[10px] type-h3">{item.title}</h3>
+  </a>
+);
+
 const FeaturedWork = () => {
   return (
     <section
       id="portfolio"
       aria-labelledby="work-heading"
-      className="relative scroll-mt-20 bg-white px-6 py-24 text-dark section-shadow lg:px-[64px] lg:py-section"
+      className="relative scroll-mt-20 bg-white px-6 py-24 text-dark lg:px-[64px] lg:py-section"
     >
       <Reveal>
         <h2
           id="work-heading"
-          className="font-display text-[48px] font-normal leading-none lg:text-[60px]"
+          className="type-h2"
         >
           Featured <em className="italic">Work</em>
         </h2>
       </Reveal>
 
-      <ul className="mt-14 grid gap-x-[35px] gap-y-16 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+      {/* Phones: a slow strip, edge to edge. With reduced motion it stays
+          still and can be swiped instead. */}
+      <Reveal className="-mx-6 mt-14 overflow-hidden motion-reduce:overflow-x-auto sm:hidden">
+        <ul className="flex w-max animate-[marquee-reverse_40s_linear_infinite] hover:[animation-play-state:paused] active:[animation-play-state:paused] motion-reduce:animate-none">
+          {[false, true].map((copy) =>
+            work.map((item) => (
+              <li
+                key={`${item.title}${copy ? "-copy" : ""}`}
+                aria-hidden={copy || undefined}
+                className="w-[240px] shrink-0 pr-5"
+              >
+                <Card item={item} sizes="240px" copy={copy} />
+              </li>
+            )),
+          )}
+        </ul>
+      </Reveal>
+
+      <ul className="mt-14 hidden gap-x-[35px] gap-y-16 sm:grid sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
         {work.map((item, i) => (
           <Reveal as="li" key={item.title} delay={i * 100}>
-            <a
-              href={INSTAGRAM}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group block text-center"
-            >
-              <div className="relative aspect-[275/346] overflow-hidden bg-dark/10">
-                <Image
-                  src={item.a}
-                  alt={`${item.title} product photo by Muse Method`}
-                  fill
-                  sizes="(min-width: 1024px) 22vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover"
-                />
-                <Image
-                  src={item.b}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 22vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
-                />
-              </div>
-              <p className="mt-[28px] font-body text-[12px] font-medium uppercase leading-[1.5] tracking-[0.14em] text-dark-muted">
-                {item.label}
-              </p>
-              <h3 className="mt-[10px] font-display text-[30px] font-normal leading-none">
-                {item.title}
-              </h3>
-            </a>
+            <Card
+              item={item}
+              sizes="(min-width: 1024px) 22vw, 50vw"
+            />
           </Reveal>
         ))}
       </ul>

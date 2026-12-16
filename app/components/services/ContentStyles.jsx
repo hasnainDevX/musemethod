@@ -32,14 +32,14 @@ const Clip = ({ src, poster, label, className = "" }) => (
 
 const Text = ({ title, line, body, forWho, className = "" }) => (
   <div className={className}>
-    <h3 className="font-hairline text-[30px] font-light leading-[0.95] tracking-[0.02em] lg:text-[34px]">
+    <h3 className="type-h3">
       {title}
     </h3>
-    <p className="mt-3 font-hairline text-[19px] font-extralight italic leading-[1.15] lg:text-[20px]">
+    <p className="mt-3 type-tagline">
       {line}
     </p>
-    <p className="mt-4 font-body text-[15px] font-normal leading-[1.6]">{body}</p>
-    <p className="mt-4 border-t border-dark/40 pt-3 font-body text-[15px] font-normal italic leading-[1.6]">
+    <p className="mt-5 type-body">{body}</p>
+    <p className="mt-6 border-t border-dark/40 pt-4 type-body italic">
       {forWho}
     </p>
   </div>
@@ -48,7 +48,7 @@ const Text = ({ title, line, body, forWho, className = "" }) => (
 const StyleNumber = ({ n, className = "" }) => (
   <p
     aria-hidden="true"
-    className={`font-hairline text-[22px] font-extralight italic leading-none ${className}`}
+    className={`type-tagline leading-none ${className}`}
   >
     0{n}
   </p>
@@ -96,16 +96,16 @@ const ContentStyles = () => {
           <Reveal>
             <h2
               id="styles-heading"
-              className="font-hairline text-[52px] font-extralight leading-[0.95] tracking-[0.02em] lg:text-[88px] lg:leading-[0.9]"
+              className="type-h2"
             >
               Ways to tell your brand&apos;s <em className="italic">story</em>.
             </h2>
-            <p className="mt-6 font-display text-[26px] font-normal italic leading-none text-deep lg:mt-12 lg:ml-[92px] lg:text-[32px]">
+            <p className="mt-6 type-tagline leading-none text-deep lg:mt-10 lg:ml-[92px]">
               choose your mix
             </p>
           </Reveal>
           <Reveal delay={150} className="mt-8 lg:col-start-3 lg:mt-[21px]">
-            <p className="font-body text-[17px] font-normal leading-[1.5] lg:text-[18px]">
+            <p className="type-lead">
               No two brands have the same story. We plan a mix of content that
               shows your products, your process and the person behind them,
               so your feed feels like you.
@@ -145,7 +145,7 @@ const ContentStyles = () => {
         </div>
 
         {/* 02: clip left, text beside it */}
-        <div className="mt-24 lg:mt-[156px] lg:flex lg:items-start lg:gap-[50px] lg:pl-[245px]">
+        <div className="mt-24 lg:mt-[156px] lg:flex lg:items-start lg:gap-[72px] lg:pl-[245px]">
           <div className="w-full max-w-[320px] lg:w-[257px] lg:shrink-0">
             <StyleNumber n={2} />
             <Clip
@@ -180,14 +180,14 @@ const ContentStyles = () => {
                 line={item.line}
                 body={item.body}
                 forWho={item.forWho}
-                className="mt-7"
+                className="mt-9"
               />
             </li>
           ))}
         </ul>
 
         <Reveal className="mt-20 text-center lg:mt-24">
-          <Button href="/#inquire">Plan your content mix</Button>
+          <Button href="/booking">Plan your content mix</Button>
         </Reveal>
       </div>
     </section>

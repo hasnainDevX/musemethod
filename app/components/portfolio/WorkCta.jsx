@@ -11,7 +11,7 @@ const WorkCta = () => {
   return (
     <section
       aria-labelledby="work-cta-heading"
-      className="relative isolate px-5 py-16 text-center text-dark lg:py-[103px]"
+      className="relative isolate px-6 section-y text-center text-dark"
     >
       <Image
         src={sunglasses}
@@ -22,18 +22,18 @@ const WorkCta = () => {
       />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-dark/15" />
 
-      <div className="mx-auto max-w-[857px] border border-dark/60 bg-white px-6 pt-[39px] pb-[50px] md:px-16">
+      <div className="mx-auto max-w-[760px] border border-dark/60 bg-white panel-pad">
         <h2
           id="work-cta-heading"
-          className="mx-auto max-w-[560px] font-display text-[32px] font-normal leading-[1.15] tracking-[-0.02em] lg:text-[40px]"
+          className="mx-auto max-w-[600px] type-h2"
         >
           Every brand here started with one honest conversation.
         </h2>
-        <p className="mx-auto mt-4 max-w-[360px] font-body text-[15px] font-normal leading-[1.4] lg:text-[17px]">
+        <p className="mx-auto mt-7 max-w-[420px] type-body">
           If you&apos;re ready for content that looks and sounds like you,
           we&apos;d love to hear your story.
         </p>
-        <Button href="/#inquire" className="mt-6">
+        <Button href="/booking" className="mt-10">
           Tell us your brand&apos;s story
         </Button>
       </div>

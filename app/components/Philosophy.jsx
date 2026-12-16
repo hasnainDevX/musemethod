@@ -28,7 +28,7 @@ const Philosophy = () => {
   return (
     <section
       aria-labelledby="philosophy-heading"
-      className="relative bg-deep px-6 py-24 text-light section-shadow md:py-section"
+      className="relative bg-deep px-6 py-24 text-light md:py-section"
     >
       <div className="mx-auto max-w-[1140px] md:grid md:grid-cols-[minmax(0,440px)_minmax(0,560px)] md:justify-center md:gap-x-[clamp(48px,10vw,140px)]">
         <div className="relative">
@@ -37,12 +37,12 @@ const Philosophy = () => {
           <Reveal>
             <h2
               id="philosophy-heading"
-              className="font-display text-[56px] font-normal italic leading-none text-gold md:ml-5 md:whitespace-nowrap md:text-[76px]"
+              className="type-display italic leading-none text-gold md:ml-5 md:whitespace-nowrap"
             >
               Our philosophy
             </h2>
           </Reveal>
-          <div className="relative mt-9 aspect-[440/570] w-full max-w-[440px]">
+          <div className="relative mt-16 aspect-[440/570] w-full max-w-[440px]">
             <Image
               src={photo}
               alt="Leather pouch and bracelet in afternoon light"
@@ -56,10 +56,10 @@ const Philosophy = () => {
         <div className="mt-16 md:mt-[100px] md:self-center">
           {values.map((value, i) => (
             <Reveal key={value.title} delay={i * 100} className="mt-14 first:mt-0 md:mt-16">
-              <h3 className="font-body text-[14px] font-medium uppercase leading-[1.5] tracking-[0.14em]">
+              <h3 className="type-label">
                 {value.title}
               </h3>
-              <p className="mt-4 font-body text-[17px] font-light leading-[1.75] text-light">
+              <p className="mt-4 type-body text-light">
                 {value.body}
               </p>
             </Reveal>

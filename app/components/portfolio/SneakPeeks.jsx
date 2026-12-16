@@ -66,16 +66,16 @@ const SneakPeeks = () => {
   return (
     <section
       aria-labelledby="peeks-heading"
-      className="overflow-hidden bg-white px-5 pt-16 pb-20 text-center text-dark lg:pt-[77px] lg:pb-[100px]"
+      className="overflow-hidden bg-white px-6 section-y text-center text-dark"
     >
       <h2
         id="peeks-heading"
-        className="font-display text-[34px] font-normal leading-[1.1] tracking-[-0.03em] lg:text-[40px]"
+        className="type-h2"
       >
         Sneak Peeks From Shoot Day
       </h2>
 
-      <div className="mx-auto mt-10 max-w-[981px] overflow-hidden [--gap:16px] md:[--gap:36px] lg:mt-[37px]">
+      <div className="mx-auto mt-12 max-w-[981px] overflow-hidden [--gap:16px] md:[--gap:36px] lg:mt-16">
         <ul
           className="flex gap-(--gap) transition-transform duration-700 ease-[cubic-bezier(0.2,0.6,0.2,1)] motion-reduce:transition-none"
           style={{ transform: `translateX(calc(${-shown} * (100% + var(--gap)) / ${perView}))` }}
@@ -115,7 +115,7 @@ const SneakPeeks = () => {
         </ul>
       </div>
 
-      <p className="mt-12 font-body text-[13px] font-normal uppercase tracking-[0.12em] lg:mt-[49px] lg:text-[14px]">
+      <p className="mt-12 type-label lg:mt-[49px]">
         More shoots
       </p>
       <div className="mt-1 flex justify-center gap-1">

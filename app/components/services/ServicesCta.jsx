@@ -9,7 +9,7 @@ const ServicesCta = () => {
   return (
     <section
       aria-labelledby="services-cta-heading"
-      className="relative isolate border-t border-dark px-6 py-20 text-center text-dark lg:py-[103px]"
+      className="relative isolate border-t border-dark px-6 section-y text-center text-dark"
     >
       <Image
         src="/videos/amija-workspace-walk-poster.jpg"
@@ -18,18 +18,18 @@ const ServicesCta = () => {
         sizes="100vw"
         className="-z-10 object-cover"
       />
-      <div className="mx-auto max-w-[857px] bg-white px-6 pt-12 pb-14 lg:px-[110px]">
+      <div className="mx-auto max-w-[760px] border border-dark/60 bg-white panel-pad">
         <h2
           id="services-cta-heading"
-          className="font-display text-[32px] font-normal leading-[1.05] tracking-[-0.03em] lg:text-[40px]"
+          className="mx-auto max-w-[520px] type-h2"
         >
-          Ready To Be Seen For What Your Brand Offers?
+          Ready to be seen for what your brand offers?
         </h2>
-        <p className="mx-auto mt-5 max-w-[346px] font-body text-[16px] leading-[1.45] lg:text-[17px]">
+        <p className="mx-auto mt-7 max-w-[420px] type-body">
           Start with a free discovery call, and we will find the package that
           fits your brand.
         </p>
-        <Button href="/#inquire" className="mt-8 min-w-[200px]">
+        <Button href="/booking" className="mt-10 min-w-[200px]">
           Begin your brand&apos;s story
         </Button>
       </div>

@@ -66,7 +66,7 @@ const PortfolioHero = () => {
               <li
                 key={`${half}-${i}`}
                 aria-hidden={half > 0 || undefined}
-                className="relative mr-3 aspect-[256/387] w-[180px] shrink-0 overflow-hidden rounded-[5px] bg-light lg:w-[256px]"
+                className="relative mr-3 aspect-[256/387] w-[180px] shrink-0 overflow-hidden bg-light lg:w-[256px]"
               >
                 <Image
                   src={photo.src}
@@ -82,27 +82,27 @@ const PortfolioHero = () => {
         </ul>
       </div>
 
-      <div className="mx-auto grid max-w-[1200px] gap-8 px-5 pt-6 pb-20 md:px-[45px] lg:grid-cols-2 lg:gap-x-16 lg:pt-[21px] lg:pb-[104px]">
+      <div className="mx-auto grid max-w-[1200px] gap-10 px-6 pt-14 pb-24 md:px-10 lg:grid-cols-2 lg:gap-x-16 lg:pt-20 lg:pb-section">
         <div className="max-w-[545px]">
           <h1
             id="portfolio-heading"
-            className="font-hairline text-[25px] font-light leading-[1.36] tracking-[-0.01em] lg:text-[28px]"
+            className="type-h2"
           >
             Selected work, from strategy to shoot day.
           </h1>
-          <p className="mt-6 font-hairline text-[25px] font-light leading-[1.36] tracking-[-0.01em] lg:mt-[30px] lg:text-[28px]">
+          <p className="mt-6 type-tagline lg:mt-[30px]">
             How we help beauty, fashion and lifestyle brands show up online
             with more <em className="italic">intention</em>.
           </p>
         </div>
 
         <div className="lg:max-w-[378px] lg:pt-[170px]">
-          <p className="font-body text-[15px] font-normal leading-[1.6] lg:text-[16px]">
+          <p className="type-body">
             Every project starts with strategy, so the content we create looks
             like your brand and works for your business. Here are a few of the
             stories we&apos;ve helped tell.
           </p>
-          <Button href="/#inquire" className="mt-6">
+          <Button href="/booking" className="mt-6">
             Let&apos;s make yours next
             <ArrowUpRight />
           </Button>
