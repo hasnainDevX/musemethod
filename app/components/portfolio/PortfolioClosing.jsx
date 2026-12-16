@@ -1,61 +1,39 @@
 import Image from "next/image";
-import Button from "../Button";
-import amijaLaptop from "../../assets/team/amija-laptop.jpg";
+import Link from "next/link";
+import creatorKit from "../../assets/work/creator-kit-flatlay.jpg";
 
-// Closing band laid out like Just Psalm's (measured at 1366px): 522px tall,
-// on the left a small two-line caps label, a 70px hairline-serif heading, a
-// 20px light paragraph and a cream button; on the right two overlapping
-// photos, 308x400 and 291x364, each turned a little and the back one rising
-// past the band's top edge. Their rose band is a softened oxblood here, so it
-// stands apart from the oxblood footer below. Draft copy.
+// Closing invitation, laid out like Clover Event Design's "The Clover Event
+// Design Experience" (measured at 1366px): a 1260 x 620 photo panel with
+// 15px rounded corners, 46px in from the page edges, under a dark wash
+// (theirs is about a third black), with a two-line 81px serif title in
+// capitals centred on it and a 20px spaced-capitals link with an underline
+// 40px below. Draft copy.
 
 const PortfolioClosing = () => {
   return (
-    <section
-      aria-labelledby="closing-heading"
-      className="bg-[color-mix(in_srgb,var(--color-deep)_78%,var(--color-light))] px-5 py-20 text-light lg:px-6 lg:py-0"
-    >
-      <div className="mx-auto grid max-w-[1200px] items-center gap-14 lg:min-h-[522px] lg:grid-cols-[1fr_auto] lg:gap-10 lg:px-[57px]">
-        <div className="max-w-[600px]">
-          <p className="max-w-[260px] font-body text-[12px] font-medium uppercase leading-[1.35] tracking-[0.1em] lg:text-[13px]">
-            Every good story starts with a conversation.
-          </p>
-          <h2
-            id="closing-heading"
-            className="mt-4 font-hairline text-[48px] font-extralight leading-[0.9] tracking-[0.02em] lg:text-[70px]"
-          >
-            Your brand&apos;s story could be next.
-          </h2>
-          <p className="mt-6 max-w-[428px] font-body text-[16px] font-light leading-[1.4] lg:text-[18px]">
-            Whether you know exactly what you need or you&apos;re still finding
-            your way, we&apos;ll meet you where you are.
-          </p>
-          <Button href="/#inquire" tone="dark" className="mt-8">
-            Let&apos;s write it together
-          </Button>
-        </div>
+    <section aria-labelledby="closing-heading" className="bg-light px-3 py-12 lg:px-[46px] lg:py-[46px]">
+      <div className="relative mx-auto flex h-[480px] max-w-[1260px] flex-col items-center justify-center overflow-hidden rounded-[15px] bg-dark px-6 text-center text-light lg:h-[620px]">
+        <Image
+          src={creatorKit}
+          alt=""
+          fill
+          sizes="(min-width: 1352px) 1260px, 100vw"
+          className="object-cover"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-black/35" />
 
-        {/* Two photos of Amija, overlapping and turned */}
-        <div className="relative mx-auto h-[400px] w-[320px] sm:h-[440px] sm:w-[400px] lg:mr-[60px] lg:h-[460px] lg:w-[420px]">
-          <div className="absolute top-0 right-0 aspect-[291/364] w-[62%] rotate-3 overflow-hidden shadow-[0_18px_30px_rgb(0_0_0_/_0.25)] lg:-top-[30px] lg:w-[291px]">
-            <Image
-              src="/videos/amija-typing-closeup-poster.jpg"
-              alt="Amija's hands typing on her laptop"
-              fill
-              sizes="(min-width: 1024px) 291px, 62vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="absolute bottom-0 left-0 aspect-[308/400] w-[66%] -rotate-2 overflow-hidden shadow-[0_18px_30px_rgb(0_0_0_/_0.3)] lg:w-[308px]">
-            <Image
-              src={amijaLaptop}
-              alt="Amija Wento holding her laptop"
-              fill
-              sizes="(min-width: 1024px) 308px, 66vw"
-              className="object-cover object-top"
-            />
-          </div>
-        </div>
+        <h2
+          id="closing-heading"
+          className="relative max-w-[1008px] font-display text-[38px] font-normal uppercase leading-[1.2] md:text-[60px] lg:text-[81px]"
+        >
+          Your brand&apos;s story could be next
+        </h2>
+        <Link
+          href="/#inquire"
+          className="relative mt-10 border-b border-light/80 pb-1 font-body text-[15px] font-normal uppercase tracking-[0.065em] transition-colors duration-300 hover:border-gold hover:text-gold motion-reduce:transition-none lg:text-[20px]"
+        >
+          Let&apos;s write it together
+        </Link>
       </div>
     </section>
   );
