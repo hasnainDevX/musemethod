@@ -178,6 +178,7 @@ const SiteNav = ({ variant = "overlay", className = "" }) => {
         createPortal(
           <div
             id="site-menu"
+            data-lenis-prevent
             role="dialog"
             aria-modal="true"
             aria-label="Menu"

@@ -114,7 +114,7 @@ const BookingForm = () => {
         <div className="absolute inset-0 bg-black/35" />
       </div>
 
-      <div className="relative mx-auto max-w-[704px] bg-light px-7 py-16 md:px-20 md:py-20">
+      <div className="relative mx-auto max-w-[704px] bg-white px-7 py-16 md:px-20 md:py-20">
         {/* The brand's one frame: a gold hairline set in from the edge */}
         <span
           aria-hidden="true"
@@ -199,7 +199,7 @@ const BookingForm = () => {
                     type="checkbox"
                     name="services"
                     value={service}
-                    className="size-[15px] shrink-0 cursor-pointer appearance-none border border-dark/60 transition-colors duration-200 checked:border-deep checked:bg-deep checked:shadow-[inset_0_0_0_3px_#F2EDE0] focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-deep motion-reduce:transition-none"
+                    className="size-[15px] shrink-0 cursor-pointer appearance-none border border-dark/60 transition-colors duration-200 checked:border-deep checked:bg-deep checked:shadow-[inset_0_0_0_3px_#FFFFFF] focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-deep motion-reduce:transition-none"
                   />
                   {service}
                 </label>

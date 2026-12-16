@@ -199,6 +199,32 @@ body {
   html { scroll-behavior: smooth; }
 }
 
+/* The page scrollbar: a slim oxblood bar on a cream track, square like the
+   rest of the brand, turning gold under the pointer. Chrome, Edge and Safari
+   read the ::-webkit-scrollbar rules; Firefox has none, so it gets the
+   standard thin bar in the same colours (kept apart, because Chrome ignores
+   the ::-webkit rules once scrollbar-color is set). Wheel scrolling is
+   smoothed by SmoothScroll.jsx. */
+html::-webkit-scrollbar {
+  width: 10px;
+}
+html::-webkit-scrollbar-track {
+  background: var(--color-light);
+}
+html::-webkit-scrollbar-thumb {
+  background: var(--color-deep);
+  border: 2px solid var(--color-light);
+}
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-deep) var(--color-light);
+  }
+}
+
 /* Mobile menu panel dropping in, and lifting away on close (SiteNav.jsx,
    motion-safe only); its links rise in one after another */
 @keyframes menu-in {

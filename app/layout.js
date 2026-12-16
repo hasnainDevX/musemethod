@@ -1,5 +1,7 @@
 import { Montserrat, Bodoni_Moda } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css"
+import SmoothScroll from "./components/SmoothScroll";
 
 // Variable font with the optical-size axis, so large headings get the fine
 // display hairlines (the static default is tuned for ~11pt text).
@@ -21,7 +23,10 @@ const montserrat = Montserrat({
 export default function RootLayout({ children }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${bodoniModa.variable} ${montserrat.variable}`}>
-      <body>{children}</body>
+      <body>
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   );
 }
