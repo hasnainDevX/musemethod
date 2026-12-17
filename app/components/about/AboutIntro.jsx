@@ -66,7 +66,7 @@ const AboutIntro = () => {
           Creating content that feels intentional, consistent and true to
           your brand
         </p>
-        <Button href="/booking" tone="fill" className="mt-8 min-w-[162px] py-[15px]">
+        <Button href="/booking" tone="fill" className="mt-8 min-w-[162px]">
           Begin your story with me
         </Button>
       </Reveal>

@@ -52,7 +52,7 @@ const ClientNotes = () => {
         {notes.map((note) => (
           <li
             key={note.quote}
-            className={`relative w-full max-w-[520px] bg-light px-10 py-16 text-center sm:max-lg:mx-auto sm:px-16 lg:px-20 lg:py-[88px] ${note.place}`}
+            className={`relative w-full max-w-[520px] bg-deep px-10 py-16 text-center text-light sm:max-lg:mx-auto sm:px-16 lg:px-20 lg:py-[88px] ${note.place}`}
           >
             {/* The brand's one frame: a gold hairline set in from the edge */}
             <span
@@ -64,11 +64,11 @@ const ClientNotes = () => {
                 <p className="mx-auto max-w-[330px] font-display text-[19px] italic leading-[1.4] lg:text-[21px]">
                   &ldquo;{note.quote}&rdquo;
                 </p>
-                <p className="mt-7 font-body text-[14px] font-light leading-[1.75] lg:text-[15px]">
+                <p className="mt-7 font-body text-[14px] font-light leading-[1.75] text-light/85 lg:text-[15px]">
                   {note.body}
                 </p>
               </blockquote>
-              <figcaption className="mt-8 font-body text-[11px] font-medium uppercase tracking-[0.14em]">
+              <figcaption className="mt-8 font-body text-[11px] font-medium uppercase tracking-[0.14em] text-gold">
                 &ndash; {note.name}
               </figcaption>
             </figure>

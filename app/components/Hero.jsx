@@ -40,7 +40,7 @@ const Hero = () => {
             Creation for Beauty, Fashion & Lifestyle Brands
           </p>
 
-          <Button href="/booking" className="mt-8 border-white">
+          <Button href="/booking" tone="dark" className="mt-8">
             Tell us your brand&apos;s story
           </Button>
         </div>

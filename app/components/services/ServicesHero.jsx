@@ -43,7 +43,7 @@ const ServicesHero = () => {
           so your feed communicates what your brand offers while you run the
           business.
         </p>
-        <Button href="/booking" className="mt-8 min-w-[200px]">
+        <Button href="/booking" tone="dark" className="mt-8 min-w-[200px]">
           Tell us where you&apos;re headed
         </Button>
       </div>

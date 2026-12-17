@@ -5,11 +5,14 @@ import { useEffect, useRef, useState } from "react";
 // "From scroll to sale": how a feed turns a stranger into a client, as a
 // funnel you can play with. Four stacked layers narrow toward the bottom;
 // gold dots (people) fall through them, fewer at each stage, and two reach
-// "New clients". The layers step through on their own while the section is
-// on screen; pointing at or choosing one stops that and shows its stage: what
-// the audience is thinking, the job the content does, what we post there and
-// which of our services covers it. With reduced motion the dots are hidden
-// and nothing steps on its own. Draft copy, for the final copy pass.
+// "New clients". While the section is on screen the layers fill with cream
+// one at a time, top to bottom, on a loop (the filled one empties as the
+// next fills), and the stage beside it follows: what the audience is
+// thinking, the job the content does, what we post there and which of our
+// services covers it. Choosing a layer jumps to it and the loop carries on
+// from there; it only pauses while a keyboard user is on a layer. With
+// reduced motion the dots are hidden and nothing steps on its own. Draft
+// copy, for the final copy pass.
 
 const stages = [
   {
@@ -63,7 +66,7 @@ const dots = [
 
 const ContentFunnel = () => {
   const [active, setActive] = useState(0);
-  const [auto, setAuto] = useState(true);
+  const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
   const section = useRef(null);
   const stage = stages[active];
@@ -78,17 +81,13 @@ const ContentFunnel = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Step through the stages while on screen, until the visitor takes over
+  // Fill the next layer every 3.2s while on screen; a choice restarts the
+  // count from the chosen layer
   useEffect(() => {
-    if (!auto || !inView || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setInterval(() => setActive((a) => (a + 1) % stages.length), 3800);
-    return () => clearInterval(timer);
-  }, [auto, inView]);
-
-  const pick = (i) => {
-    setAuto(false);
-    setActive(i);
-  };
+    if (paused || !inView || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setTimeout(() => setActive((a) => (a + 1) % stages.length), 3200);
+    return () => clearTimeout(timer);
+  }, [active, paused, inView]);
 
   return (
     <section
@@ -111,7 +110,7 @@ const ContentFunnel = () => {
           </p>
         </div>
 
-        <div aria-live="polite" className="order-last min-h-[330px] border-t border-light/25 pt-10 lg:order-none lg:col-start-1 lg:row-start-2">
+        <div className="order-last min-h-[330px] border-t border-light/25 pt-10 lg:order-none lg:col-start-1 lg:row-start-2">
           <p className="type-label text-gold">
             Stage 0{active + 1} &middot; {stage.name}
           </p>
@@ -135,7 +134,6 @@ const ContentFunnel = () => {
 
         {/* The funnel */}
         <div
-          onPointerEnter={() => setAuto(false)}
           className="relative mx-auto w-full max-w-[460px] self-center pb-16 [container-type:inline-size] lg:col-start-2 lg:row-span-2 lg:row-start-1"
         >
           <ol className="flex flex-col gap-[6px]">
@@ -144,17 +142,29 @@ const ContentFunnel = () => {
                 <button
                   type="button"
                   aria-pressed={i === active}
-                  onClick={() => pick(i)}
-                  onFocus={() => pick(i)}
-                  className={`flex h-[76px] w-full cursor-pointer flex-col items-center justify-center text-center transition-colors duration-500 motion-reduce:transition-none ${
-                    i === active ? "bg-light text-deep" : "bg-light/[0.07] text-light hover:bg-light/15"
+                  onClick={() => setActive(i)}
+                  onFocus={(e) => {
+                    if (!e.currentTarget.matches(":focus-visible")) return;
+                    setPaused(true);
+                    setActive(i);
+                  }}
+                  onBlur={() => setPaused(false)}
+                  className={`relative flex h-[76px] w-full cursor-pointer flex-col items-center justify-center bg-light/[0.07] text-center transition-colors duration-700 hover:bg-light/15 motion-reduce:transition-none ${
+                    i === active ? "text-deep" : "text-light"
                   }`}
                   style={{ clipPath: shapes[i] }}
                 >
-                  <span className="font-body text-[10px] font-medium uppercase tracking-[0.16em] opacity-70">
+                  {/* The cream fill, pouring in from the top */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-0 origin-top bg-light transition-transform duration-700 ease-[cubic-bezier(0.45,0,0.2,1)] motion-reduce:transition-none ${
+                      i === active ? "scale-y-100" : "scale-y-0"
+                    }`}
+                  />
+                  <span className="relative font-body text-[10px] font-medium uppercase tracking-[0.16em] opacity-70">
                     0{i + 1}
                   </span>
-                  <span className="mt-1 font-display text-[20px] leading-none">{item.name}</span>
+                  <span className="relative mt-1 font-display text-[20px] leading-none">{item.name}</span>
                 </button>
               </li>
             ))}

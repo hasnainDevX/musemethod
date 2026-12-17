@@ -46,7 +46,7 @@ const BookingHero = () => {
         <p className="mt-7 type-label">
           Book a free discovery call for your brand
         </p>
-        <Button href="#booking-form" tone="dark" className="mt-9 min-w-[220px]">
+        <Button href="#booking-form" tone="dark" className="mt-8 min-w-[220px]">
           Begin your brand&apos;s story
         </Button>
       </div>

@@ -38,19 +38,6 @@ const photos = [
   { src: pouchBracelet, alt: "A leather pouch and a beaded bracelet on a white stone block" },
 ];
 
-const ArrowUpRight = () => (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 12 12"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.2"
-    className="size-[11px]"
-  >
-    <path d="M2.5 9.5l7-7M4 2.5h5.5V8" />
-  </svg>
-);
-
 const PortfolioHero = () => {
   return (
     <section aria-labelledby="portfolio-heading" className="bg-white text-dark">
@@ -102,9 +89,8 @@ const PortfolioHero = () => {
             like your brand and works for your business. Here are a few of the
             stories we&apos;ve helped tell.
           </p>
-          <Button href="/booking" className="mt-6">
+          <Button href="/booking" className="mt-8">
             Let&apos;s make yours next
-            <ArrowUpRight />
           </Button>
         </div>
       </div>

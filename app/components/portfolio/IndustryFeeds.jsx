@@ -3,17 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Reveal from "../Reveal";
-import lotion from "../../assets/work/body-lotion-flower.jpg";
-import shampoo from "../../assets/work/palo-santo-shampoo.jpg";
-import sunglasses from "../../assets/work/sunscreen-sunglasses.jpg";
-import amber from "../../assets/work/amber-flatlay.jpg";
-import swimwear from "../../assets/work/sunscreen-swimwear.jpg";
-import necklace from "../../assets/work/necklace-pouch.jpg";
-import pouchBracelet from "../../assets/work/leather-pouch-bracelet.jpg";
-import pouchSunlight from "../../assets/work/leather-pouch-sunlight.jpg";
-import pouchMarble from "../../assets/work/leather-pouch-marble.jpg";
-import coffee from "../../assets/work/brew-box-iced-coffee.jpg";
-import creatorKit from "../../assets/work/creator-kit-flatlay.jpg";
 
 // Feeds by industry. Three swing tags hang from the top edge on twisted cord,
 // like her.social's "Social Media Management Onboarding" tag: a white card
@@ -28,8 +17,14 @@ import creatorKit from "../../assets/work/creator-kit-flatlay.jpg";
 // flipping.
 //
 // SAMPLE COPY: the brands, handles, numbers, captions and words below are
-// made-up stand-ins so the page reads as finished (the photos are real work).
-// Swap in real clients, with their OK, before the site goes live.
+// made-up stand-ins so the page reads as finished, and the photos are stock
+// from Unsplash (free to use, no credit needed), loaded straight from
+// Unsplash's image CDN at the size each tile needs. Two tiles per feed stay
+// as "scheduled" pillars. Swap in real client feeds, with their OK, before
+// the site goes live.
+
+const stock = (id) => `https://images.unsplash.com/${id}`;
+const unsplash = ({ src, width, quality }) => `${src}?w=${width}&q=${quality || 75}&auto=format&fit=max`;
 
 const industries = [
   {
@@ -47,12 +42,12 @@ const industries = [
     quote: "Our feed finally feels the way our shelves do: calm, warm and considered.",
     name: "Priya S.",
     posts: [
-      { photo: shampoo, pillar: "Product", caption: "Palo santo, slowly. Our shampoo is back on the shelf, and it smells like a Sunday morning." },
-      { photo: lotion, pillar: "Ingredients", caption: "Shea, oat and a little patience. What goes into every bottle, and why we never rush it." },
+      { photo: stock("photo-1700107650012-36feae7e18ed"), pillar: "Product", caption: "Our body wash is back on the shelf. Soft, slow-poured and made in small batches." },
+      { photo: stock("photo-1707539160277-e39464517645"), pillar: "Ingredients", caption: "Shea, oat and a little patience. What goes into every bottle, and why we never rush it." },
       { pillar: "Founder story", day: "Fri" },
-      { photo: sunglasses, pillar: "Lifestyle", caption: "Packed for the weekend: SPF first, everything else second." },
-      { photo: amber, pillar: "Routine", caption: "Three steps, five minutes, done before the coffee is." },
-      { photo: swimwear, pillar: "Seasonal", caption: "The summer edit. The pieces our community keeps reaching for." },
+      { photo: stock("photo-1631730486784-5456119f69ae"), pillar: "Routine", caption: "Three steps, five minutes, done before the coffee is." },
+      { photo: stock("photo-1739980737820-b6bb1a9b8456"), pillar: "Lifestyle", caption: "The Sunday reset. Everything you need for a slower evening." },
+      { pillar: "Seasonal", day: "Sun" },
     ],
   },
   {
@@ -70,11 +65,11 @@ const industries = [
     quote: "Every post sounds like us now, only clearer.",
     name: "Aisha B.",
     posts: [
-      { photo: necklace, pillar: "New in", caption: "Meet the Iconic chain. Fine enough for every day, strong enough to keep." },
-      { photo: pouchBracelet, pillar: "Packaging", caption: "Every piece leaves the studio in its own leather pouch. Unwrapping is part of the gift." },
+      { photo: stock("photo-1783541507490-edb026e2a961"), pillar: "New in", caption: "Meet the Oval. Fine enough for every day, strong enough to keep." },
+      { photo: stock("photo-1631982690223-8aa4be0a2497"), pillar: "Packaging", caption: "Every piece leaves the studio in its own box. Opening it is part of the gift." },
       { pillar: "Styling", day: "Thu" },
-      { photo: pouchSunlight, pillar: "Craft", caption: "Cut, stitched and stamped by hand. Five hours of work you will never have to think about." },
-      { photo: pouchMarble, pillar: "Gifting", caption: "For the person who has everything except this." },
+      { photo: stock("photo-1786052351985-0c1168cb9e94"), pillar: "Craft", caption: "Shaped and polished by hand, so no two are quite the same." },
+      { photo: stock("photo-1723802205505-2f88b2227718"), pillar: "Gifting", caption: "For the person who has everything except this." },
       { pillar: "Behind the bench", day: "Sun" },
     ],
   },
@@ -93,11 +88,11 @@ const industries = [
     quote: "People walk in and order the drink they saw on our page.",
     name: "Theo M.",
     posts: [
-      { photo: coffee, pillar: "Menu", caption: "Iced and slow-poured. The drink everyone asks for by the second visit." },
-      { photo: "/videos/bts-courtyard-shoot-poster.jpg", pillar: "Community", caption: "Saturday in the courtyard. Bring a friend, stay for the light." },
+      { photo: stock("photo-1517701550927-30cf4ba1dba5"), pillar: "Menu", caption: "Iced and slow-poured. The drink everyone asks for by the second visit." },
+      { photo: stock("photo-1728761390316-935ffeb3fbcc"), pillar: "Community", caption: "Saturday light, long tables and room for everyone. Bring a friend." },
       { pillar: "Events", day: "Sat" },
-      { photo: "/videos/bts-archway-shoot-poster.jpg", pillar: "Behind the scenes", caption: "A look behind our spring shoot, from the first coffee to the last frame." },
-      { photo: creatorKit, pillar: "Creator collab", caption: "Our favourite local creators set up shop for the afternoon. Here is what they made." },
+      { photo: stock("photo-1562447457-579fc34967fb"), pillar: "Behind the scenes", caption: "The pour that took us all summer to get right." },
+      { photo: stock("photo-1528699633788-424224dc89b5"), pillar: "Creator collab", caption: "Our favourite local creators took over a table for the afternoon. Here is what they ordered." },
       { pillar: "Seasonal menu", day: "Mon" },
     ],
   },
@@ -431,7 +426,7 @@ const IndustryFeeds = () => {
                               onClick={() => setOpen(i)}
                               className="absolute inset-0 cursor-pointer overflow-hidden bg-black/10 [backface-visibility:hidden] [transform:rotateY(180deg)]"
                             >
-                              <Image src={item.photo} alt="" fill sizes="100px" className="object-cover" />
+                              <Image loader={unsplash} src={item.photo} alt="" fill sizes="100px" className="object-cover" />
                             </button>
                           )}
                         </div>
@@ -475,7 +470,7 @@ const IndustryFeeds = () => {
                       <span className="text-[11px] font-semibold">{industry.handle}</span>
                     </div>
                     <div className="relative aspect-[4/5] bg-black/5">
-                      <Image src={post.photo} alt={`${industry.client}: ${post.pillar} post`} fill sizes="280px" className="object-cover" />
+                      <Image loader={unsplash} src={post.photo} alt={`${industry.client}: ${post.pillar} post`} fill sizes="280px" className="object-cover" />
                     </div>
                     <div aria-hidden="true" className="flex gap-3 px-3 pt-2.5">
                       <svg viewBox="0 0 24 24" className="w-5 fill-none stroke-black"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" strokeWidth="1.6" /></svg>
