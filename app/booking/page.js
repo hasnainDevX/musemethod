@@ -1,14 +1,15 @@
 import AnnouncementBar from "../components/AnnouncementBar";
-import BookingHero from "../components/booking/BookingHero";
-import BookingStrip from "../components/booking/BookingStrip";
+import SiteNav from "../components/SiteNav";
 import BookingForm from "../components/booking/BookingForm";
 import LatestOnTheGram from "../components/services/LatestOnTheGram";
 import Footer from "../components/Footer";
 
-// Booking page, laid out like Lashed by Tash's booking page: a full-screen
-// hero with a turning ring of words, a thin strip of small caps, the form in
-// a cream card over a full-bleed video, then the latest Instagram posts.
-// Every "Inquire" link and booking button on the site leads here.
+// Inquiry page, laid out like LNC Studio's contact page: the nav bar, then
+// one section with a tall picture on the left, the form on the right and
+// "Let's work together" drifting behind the picture, then the latest
+// Instagram posts. Every "Inquire" link and booking button on the site leads
+// here. (The earlier full-screen hero and strip are kept in BookingHero.jsx
+// and BookingStrip.jsx, unused.)
 
 export const metadata = {
   title: "Book a Discovery Call | Muse Method",
@@ -21,8 +22,7 @@ export default function BookingPage() {
     <>
       <main className="flex min-h-screen flex-col">
         <AnnouncementBar />
-        <BookingHero />
-        <BookingStrip />
+        <SiteNav variant="bar" />
         <BookingForm />
         <LatestOnTheGram />
       </main>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Button from "../Button";
 import Reveal from "../Reveal";
+import TextMarquee from "../TextMarquee";
 import laptop from "../../assets/team/amija-laptop.jpg";
 
 // "Hi, I'm Amija", from Aligned Operations Co.'s "Hi, I'm Ell": a photo
@@ -8,8 +9,10 @@ import laptop from "../../assets/team/amija-laptop.jpg";
 // portfolio's client spotlight, the calmest section on the site: a 460px
 // column with one heading, small photos that float well clear of the words
 // (150px+ at 1366px), the left one level with the title and the right one
-// low, so the eye runs corner to corner. The right photo shows from 1280px;
-// below 1024px both photos sit side by side, staggered, above the words.
+// low, so the eye runs corner to corner. On desktop "Get to know me"
+// drifts behind the left photo (LNC Studio's about line, TextMarquee) and the
+// words start below it. The right photo shows from 1280px; below 1024px both
+// photos sit side by side, staggered, above the words.
 // Draft copy, for the copy pass.
 
 const points = [
@@ -22,10 +25,16 @@ const MeetAmija = () => {
   return (
     <section
       aria-labelledby="meet-amija-heading"
-      className="overflow-hidden bg-deep px-6 section-y text-light lg:grid lg:grid-cols-[22vw_1fr] lg:items-start lg:px-0 xl:grid-cols-[22vw_1fr_15vw] xl:pr-[4.5vw]"
+      className="relative isolate overflow-hidden bg-deep px-6 section-y text-light lg:grid lg:grid-cols-[22vw_1fr] lg:items-start lg:px-0 xl:grid-cols-[22vw_1fr_15vw] xl:pr-[4.5vw]"
     >
-      {/* Desktop: the photo off the left edge, level with the title */}
-      <div className="relative hidden aspect-[3/4] max-w-[340px] overflow-hidden bg-dark lg:block">
+      {/* Desktop: "Get to know me" drifting behind the photo (LNC Studio) */}
+      <TextMarquee
+        text="Get to know me"
+        className="absolute inset-x-0 top-[calc(var(--spacing-section)+72px)] hidden font-display text-[5.4vw] uppercase leading-none lg:block"
+      />
+
+      {/* Desktop: the photo off the left edge, over the moving words */}
+      <div className="relative z-10 hidden aspect-[3/4] max-w-[340px] overflow-hidden bg-dark lg:block">
         <Image
           src={laptop}
           alt="Amija Wento in a white tee, holding her laptop"
@@ -57,7 +66,7 @@ const MeetAmija = () => {
         </div>
       </div>
 
-      <Reveal className="mx-auto mt-14 max-w-[460px] lg:mt-0 lg:w-full lg:max-w-[520px] lg:px-10">
+      <Reveal className="mx-auto mt-14 max-w-[460px] lg:mt-0 lg:w-full lg:max-w-[520px] lg:px-10 lg:pt-[190px]">
         <h2 id="meet-amija-heading" className="type-h2">
           Hi, I&rsquo;m <em className="italic">Amija.</em>
         </h2>

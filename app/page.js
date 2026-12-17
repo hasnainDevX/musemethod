@@ -5,9 +5,7 @@ import WhyItMatters from "./components/WhyItMatters";
 import Services from "./components/Services";
 import Philosophy from "./components/Philosophy";
 import Process from "./components/Process";
-import FeaturedWork from "./components/FeaturedWork";
 import Intro from "./components/Intro";
-import PinBehind from "./components/PinBehind";
 import Testimonials from "./components/Testimonials";
 import ServicesMarquee from "./components/ServicesMarquee";
 import Faq from "./components/Faq";
@@ -27,14 +25,8 @@ export default function Home() {
         <Services />
         <Process />
         <Philosophy />
-        {/* About slides up over Featured Work, which holds still */}
-        <div>
-          <PinBehind>
-            <FeaturedWork />
-          </PinBehind>
-          <Intro />
-        </div>
-        <Testimonials />
+        <Intro />
+        <Testimonials tone="deep" />
         <ServicesMarquee />
         <Faq />
         <ClosingCta />

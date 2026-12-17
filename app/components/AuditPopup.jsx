@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Button from "./Button";
+import { emailReady, sendEmail } from "../lib/sendEmail";
 import portrait from "../assets/team/amija-portrait.jpg";
 import logoMark from "../assets/brand/logo-mark.png";
 
@@ -15,8 +16,10 @@ import logoMark from "../assets/brand/logo-mark.png";
 // phones it becomes a sheet that rises from the bottom, photo on top. It
 // opens 5 seconds after arrival, as theirs does, never on the booking page,
 // and stays away for 30 days once closed (for good once sent).
-// Until a form service is connected, sending opens the visitor's email app
-// with the request written out, like the booking form.
+// Sending goes through EmailJS (lib/sendEmail.js), which also asks for an
+// email address so the audit has somewhere to go. Until the keys are set,
+// it opens the visitor's email app with the request written out instead,
+// like the booking form.
 // Draft copy, for the final copy pass.
 
 const EMAIL = "musemethod.manager@gmail.com";
@@ -57,6 +60,7 @@ const AuditPopup = () => {
   const [visible, setVisible] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
+  const [sending, setSending] = useState(false);
   const dialog = useRef(null);
   const returnFocus = useRef(null);
   const handled = useRef(false);
@@ -115,15 +119,41 @@ const AuditPopup = () => {
     }
   };
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
-    const handle = cleanHandle(new FormData(e.currentTarget).get("handle") || "");
+    const data = new FormData(e.currentTarget);
+    const handle = cleanHandle(data.get("handle") || "");
+    const email = String(data.get("email") || "").trim();
     if (!handle) {
       setError("Please add your Instagram handle.");
       return;
     }
-    const body = `Hi Amija,\n\nI would love a free feed audit.\n\nInstagram: @${handle}\n\nThank you`;
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Free feed audit request")}&body=${encodeURIComponent(body)}`;
+    if (emailReady && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError("Please add your email, so I can send your audit.");
+      return;
+    }
+    const subject = "Free feed audit request";
+
+    if (emailReady) {
+      setSending(true);
+      try {
+        await sendEmail({
+          subject,
+          form: "Feed audit",
+          from_name: `@${handle}`,
+          reply_to: email,
+          message: `I would love a free feed audit.\n\nInstagram: @${handle}\nEmail: ${email}`,
+        });
+      } catch {
+        setSending(false);
+        setError(`That didn't send. Please try again, or email me at ${EMAIL}.`);
+        return;
+      }
+      setSending(false);
+    } else {
+      const body = `Hi Amija,\n\nI would love a free feed audit.\n\nInstagram: @${handle}\n\nThank you`;
+      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
     remember("sent");
     setSent(true);
   };
@@ -180,9 +210,18 @@ const AuditPopup = () => {
                 Thank you
               </h2>
               <p className="mt-5 max-w-[310px] type-body">
-                Your email app should open with your request ready to send.
-                Once it reaches me, I&rsquo;ll look through your feed and
-                reply with your audit.
+                {emailReady ? (
+                  <>
+                    Your request is with me. I&rsquo;ll look through your feed
+                    and email you your audit.
+                  </>
+                ) : (
+                  <>
+                    Your email app should open with your request ready to
+                    send. Once it reaches me, I&rsquo;ll look through your
+                    feed and reply with your audit.
+                  </>
+                )}
               </p>
               <Button onClick={close} tone="fill" className="mt-8 h-[48px] w-full max-w-[330px]">
                 Back to the site
@@ -215,13 +254,36 @@ const AuditPopup = () => {
                   onChange={() => error && setError("")}
                   className="block h-[48px] w-full rounded-none border border-dark/25 bg-white px-4 font-body text-[14px] font-light text-dark outline-none transition-colors duration-300 placeholder:text-dark-muted focus:border-deep motion-reduce:transition-none"
                 />
+                {emailReady && (
+                  <>
+                    <label htmlFor="audit-email" className="sr-only">
+                      Your email
+                    </label>
+                    <input
+                      id="audit-email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      placeholder="Your email"
+                      aria-invalid={Boolean(error)}
+                      aria-describedby={error ? "audit-error" : undefined}
+                      onChange={() => error && setError("")}
+                      className="mt-2 block h-[48px] w-full rounded-none border border-dark/25 bg-white px-4 font-body text-[14px] font-light text-dark outline-none transition-colors duration-300 placeholder:text-dark-muted focus:border-deep motion-reduce:transition-none"
+                    />
+                  </>
+                )}
                 {error && (
                   <p id="audit-error" className="mt-2 text-left font-body text-[12px] text-deep">
                     {error}
                   </p>
                 )}
-                <Button type="submit" tone="fill" className="mt-2 h-[48px] w-full">
-                  Send me my audit
+                <Button
+                  type="submit"
+                  tone="fill"
+                  disabled={sending}
+                  className="mt-2 h-[48px] w-full disabled:cursor-wait disabled:opacity-70"
+                >
+                  {sending ? "Sending…" : "Send me my audit"}
                 </Button>
               </form>
 
