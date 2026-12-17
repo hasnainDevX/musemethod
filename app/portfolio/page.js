@@ -3,9 +3,9 @@ import SiteNav from "../components/SiteNav";
 import PortfolioHero from "../components/portfolio/PortfolioHero";
 import PortfolioProjects from "../components/portfolio/PortfolioProjects";
 import SneakPeeks from "../components/portfolio/SneakPeeks";
+import IndustryFeeds from "../components/portfolio/IndustryFeeds";
 import ClientSpotlight from "../components/portfolio/ClientSpotlight";
 import ClientNotes from "../components/portfolio/ClientNotes";
-import WorkCta from "../components/portfolio/WorkCta";
 import LatestOnTheGram from "../components/services/LatestOnTheGram";
 import PortfolioClosing from "../components/portfolio/PortfolioClosing";
 import Footer from "../components/Footer";
@@ -34,9 +34,9 @@ export default function PortfolioPage() {
         <PortfolioHero />
         <PortfolioProjects />
         <SneakPeeks />
+        <IndustryFeeds />
         <ClientSpotlight />
         <ClientNotes />
-        <WorkCta />
         <LatestOnTheGram />
         <PortfolioClosing />
       </main>

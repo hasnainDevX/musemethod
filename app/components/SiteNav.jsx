@@ -30,7 +30,6 @@ const LINKS = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
-  { label: "FAQ", href: "/#faq", phoneOnly: true },
   { label: "Inquire", href: "/booking" },
 ];
 
@@ -142,7 +141,7 @@ const SiteNav = ({ variant = "overlay", className = "" }) => {
         <div
           className={`hidden items-center gap-12 font-body text-xs uppercase tracking-wider md:flex ${bar ? "text-black" : "text-light"}`}
         >
-          {LINKS.filter((link) => !link.phoneOnly).map((link) => (
+          {LINKS.map((link) => (
             <Link
               key={link.label}
               href={link.href}
@@ -178,7 +177,6 @@ const SiteNav = ({ variant = "overlay", className = "" }) => {
         createPortal(
           <div
             id="site-menu"
-            data-lenis-prevent
             role="dialog"
             aria-modal="true"
             aria-label="Menu"

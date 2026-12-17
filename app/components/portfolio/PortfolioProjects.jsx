@@ -5,6 +5,7 @@ import Image from "next/image";
 import pouchSunlight from "../../assets/work/leather-pouch-sunlight.jpg";
 import paloSanto from "../../assets/work/palo-santo-shampoo.jpg";
 import necklacePouch from "../../assets/work/necklace-pouch.jpg";
+import paper from "../../assets/textures/paper-fibre.jpeg";
 
 // Selected projects, laid out like Clover Event Design's gallery list
 // (measured at 1366x768): a 672px photo on the left, 80% of the screen tall,
@@ -68,8 +69,14 @@ const PortfolioProjects = () => {
   return (
     <section
       aria-labelledby="projects-heading"
-      className="relative bg-light px-6 section-y text-dark lg:px-[86px]"
+      className="relative isolate bg-light px-6 section-y text-dark lg:px-[86px]"
     >
+      {/* Paper texture under a cream wash, as in the client spotlight */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <Image src={paper} alt="" fill sizes="100vw" className="object-cover" />
+        <div className="absolute inset-0 bg-light/70" />
+      </div>
+
       <h2 id="projects-heading" className="sr-only">
         Selected projects
       </h2>
