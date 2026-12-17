@@ -6,16 +6,13 @@ import Button from "../Button";
 import TextMarquee from "../TextMarquee";
 import { emailReady, sendEmail } from "../../lib/sendEmail";
 import paper from "../../assets/textures/paper-fibre.jpeg";
-import portrait from "../../assets/team/amija-portrait.jpg";
 
 // The inquiry page, laid out like LNC Studio's contact page (measured at
-// 1366px): one calm section with a tall picture flush with the left edge
-// (49% wide; here Amija's workspace film), and on the right a single column
+// 1366px): one calm section with a tall picture set in from the left edge
+// (here Amija's workspace film), and on the right a single column
 // of quiet underline fields: a "Name" group with first and last side by
 // side, then email, the brand beside Instagram, the service as a dropdown,
-// how they found me, a message box and the button. Under the form a small
-// portrait sits beside the contact details, its foot level with the
-// picture's. The heading is LNC's "Get to know me" line: "Let's work
+// how they found me, a message box and the button. The heading is LNC's "Get to know me" line: "Let's work
 // together" in large capitals drifting behind the picture (TextMarquee).
 // Dressed in the brand: paper texture, Bodoni, the type-* sizes and the
 // shared oxblood Button.
@@ -25,8 +22,6 @@ import portrait from "../../assets/team/amija-portrait.jpg";
 // written out and addressed to Muse Method.
 
 const EMAIL = "musemethod.manager@gmail.com";
-const PHONE = "+1 480 252 5744";
-const INSTAGRAM = "https://www.instagram.com/musemethod.agency/";
 
 const SERVICES = [
   "Social Media Management",
@@ -41,9 +36,6 @@ const label = "block type-label text-dark";
 const subLabel = "block font-body text-[14px] font-light text-dark";
 const field =
   "mt-2 block w-full rounded-none border-0 border-b border-dark/70 bg-transparent px-0 py-2.5 font-body text-base font-light text-dark outline-none transition-colors duration-300 placeholder:text-dark/60 focus:border-deep motion-reduce:transition-none";
-const link =
-  "block w-fit transition-colors duration-300 hover:text-deep motion-reduce:transition-none";
-
 // The visible "(required)" note; the field's own required attribute is what
 // screen readers announce
 const Required = () => (
@@ -156,10 +148,11 @@ const BookingForm = () => {
       />
 
       <div className="grid lg:grid-cols-[49%_1fr]">
-        {/* The picture, flush with the left edge, above the moving words */}
+        {/* The picture, set in from the left edge so the moving words show
+            on both sides of it */}
         <div
           aria-hidden="true"
-          className="relative z-10 mr-[28%] mt-14 aspect-[4/5] overflow-hidden bg-dark sm:mr-[42%] lg:mr-0 lg:mt-[104px] lg:aspect-auto lg:min-h-[760px]"
+          className="relative z-10 ml-[10%] mr-[22%] mt-14 aspect-[4/5] overflow-hidden bg-dark sm:ml-[12%] sm:mr-[36%] lg:ml-[11.6vw] lg:mr-0 lg:mt-[104px] lg:aspect-auto lg:min-h-[760px]"
         >
           <video
             src="/videos/process-amija-workspace-walk.mp4"
@@ -173,7 +166,7 @@ const BookingForm = () => {
           />
         </div>
 
-        <div className="relative z-10 px-6 pb-20 pt-14 sm:px-10 lg:px-0 lg:pb-0 lg:pl-[8.8vw] lg:pr-[86px] lg:pt-[296px]">
+        <div className="relative z-10 px-6 pb-20 pt-14 sm:px-10 lg:px-0 lg:pb-[104px] lg:pl-[8.8vw] lg:pr-[86px] lg:pt-[296px]">
           <p className="max-w-[440px] type-body">
             Tell me a little about your brand, and I&rsquo;ll reply by email to
             book your free discovery call.
@@ -280,33 +273,6 @@ const BookingForm = () => {
             </div>
           </form>
 
-          {/* A small portrait beside the contact details, level with the
-              picture's foot on desktop */}
-          <div className="mt-16 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10 lg:mt-20">
-            <div className="relative aspect-[3/4] w-[140px] shrink-0 overflow-hidden bg-light lg:w-[150px]">
-              <Image
-                src={portrait}
-                alt="Amija Wento, founder of Muse Method"
-                fill
-                sizes="150px"
-                className="object-cover object-[50%_10%]"
-              />
-            </div>
-            <div className="type-body">
-              <a href={`mailto:${EMAIL}`} className={link}>
-                {EMAIL}
-              </a>
-              <a href={`tel:${PHONE.replace(/\s/g, "")}`} className={link}>
-                {PHONE}
-              </a>
-              <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className={link}>
-                @musemethod.agency
-              </a>
-              <p className="mt-5 font-display text-[26px] leading-none">
-                Muse <em className="italic text-deep">Method</em>
-              </p>
-            </div>
-          </div>
         </div>
       </div>
     </section>

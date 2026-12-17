@@ -5,13 +5,14 @@ import TextMarquee from "../TextMarquee";
 import laptop from "../../assets/team/amija-laptop.jpg";
 
 // "Hi, I'm Amija", from Aligned Operations Co.'s "Hi, I'm Ell": a photo
-// off the left edge, the words, a second photo on the right. Spaced like the
+// on the left, the words, a second photo on the right. Spaced like the
 // portfolio's client spotlight, the calmest section on the site: a 460px
 // column with one heading, small photos that float well clear of the words
 // (150px+ at 1366px), the left one level with the title and the right one
 // low, so the eye runs corner to corner. On desktop "Get to know me"
-// drifts behind the left photo (LNC Studio's about line, TextMarquee) and the
-// words start below it. The right photo shows from 1280px; below 1024px both
+// drifts behind the left photo, which sits in from the edge so the words show
+// on both sides of it (LNC Studio's about line, TextMarquee), and the text
+// starts below it. The right photo shows from 1280px; below 1024px both
 // photos sit side by side, staggered, above the words.
 // Draft copy, for the copy pass.
 
@@ -25,7 +26,7 @@ const MeetAmija = () => {
   return (
     <section
       aria-labelledby="meet-amija-heading"
-      className="relative isolate overflow-hidden bg-deep px-6 section-y text-light lg:grid lg:grid-cols-[22vw_1fr] lg:items-start lg:px-0 xl:grid-cols-[22vw_1fr_15vw] xl:pr-[4.5vw]"
+      className="relative isolate overflow-hidden bg-deep px-6 section-y text-light lg:grid lg:grid-cols-[30vw_1fr] lg:items-start lg:px-0 xl:grid-cols-[30vw_1fr_15vw] xl:pr-[4.5vw]"
     >
       {/* Desktop: "Get to know me" drifting behind the photo (LNC Studio) */}
       <TextMarquee
@@ -33,8 +34,8 @@ const MeetAmija = () => {
         className="absolute inset-x-0 top-[calc(var(--spacing-section)+72px)] hidden font-display text-[5.4vw] uppercase leading-none lg:block"
       />
 
-      {/* Desktop: the photo off the left edge, over the moving words */}
-      <div className="relative z-10 hidden aspect-[3/4] max-w-[340px] overflow-hidden bg-dark lg:block">
+      {/* Desktop: the photo in from the left edge, over the moving words */}
+      <div className="relative z-10 ml-[8vw] hidden aspect-[3/4] max-w-[340px] overflow-hidden bg-dark lg:block">
         <Image
           src={laptop}
           alt="Amija Wento in a white tee, holding her laptop"

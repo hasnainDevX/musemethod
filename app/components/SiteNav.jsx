@@ -16,7 +16,9 @@ import logoMark from "../assets/brand/logo-mark.png";
 // both edges at the bottom.
 //
 // Two looks, same links on every page:
-// - "overlay" (default): cream links over a hero photo or video.
+// - "overlay" (default): cream links over a hero photo or video. Once it
+//   scrolls out of view, the white bar below slides down from the top and
+//   stays pinned, so every page keeps the nav in reach, as Portfolio does.
 // - "bar": for pages with no hero photo, a solid white bar that stays at the
 //   top as you scroll, like The Frosted Touch's (measured at 1366px): 57px
 //   tall, a thin rule under it, a 1200px row, and the last link as a
@@ -53,9 +55,15 @@ const scrollOnPage = (e, href) => {
   window.history.pushState(null, "", hash ? `#${hash}` : path);
 };
 
-const SiteNav = ({ variant = "overlay", className = "" }) => {
+// floating/shown: only for the pinned copy of the bar that an overlay nav
+// brings in (fixed to the top, slid up out of sight until `shown`).
+const SiteNav = ({ variant = "overlay", className = "", floating = false, shown = true }) => {
   const bar = variant === "bar";
   const pathname = usePathname();
+  const navRef = useRef(null);
+  // Overlay navs: null before the first check, then true once the nav has
+  // scrolled out of view and the pinned bar should show
+  const [pinned, setPinned] = useState(null);
   const [open, setOpen] = useState(false);
   // True while the menu plays its closing animation, before it unmounts
   const [closing, setClosing] = useState(false);
@@ -82,6 +90,13 @@ const SiteNav = ({ variant = "overlay", className = "" }) => {
 
   useEffect(() => () => clearTimeout(closeTimer.current), []);
 
+  useEffect(() => {
+    if (bar) return;
+    const observer = new IntersectionObserver(([entry]) => setPinned(!entry.isIntersecting));
+    observer.observe(navRef.current);
+    return () => observer.disconnect();
+  }, [bar]);
+
   // While open: no page scroll behind it, focus moves into it, and Esc
   // closes it and puts focus back on the menu button.
   useEffect(() => {
@@ -99,11 +114,20 @@ const SiteNav = ({ variant = "overlay", className = "" }) => {
   }, [open, closeMenu]);
 
   return (
+    <>
     <nav
+      ref={navRef}
       aria-label="Main"
+      // Only one nav is ever reachable: the overlay while it is on screen,
+      // the pinned bar once it has slid in
+      inert={floating ? !shown : pinned === true}
       className={
         bar
-          ? `sticky top-0 z-40 w-full border-b border-dark/15 bg-white text-dark ${className}`
+          ? `${
+              floating
+                ? `fixed inset-x-0 top-0 transition-transform duration-500 ease-[cubic-bezier(0.2,0.6,0.2,1)] motion-reduce:transition-none ${shown ? "translate-y-0" : "-translate-y-full"}`
+                : "sticky top-0"
+            } z-40 w-full border-b border-dark/15 bg-white text-dark ${className}`
           : `w-full ${className}`
       }
     >
@@ -238,6 +262,12 @@ const SiteNav = ({ variant = "overlay", className = "" }) => {
           document.body
         )}
     </nav>
+    {/* The overlay's pinned bar, at the end of <body> so no section can
+        cover it */}
+    {!bar &&
+      pinned !== null &&
+      createPortal(<SiteNav variant="bar" floating shown={pinned} />, document.body)}
+    </>
   );
 };
 

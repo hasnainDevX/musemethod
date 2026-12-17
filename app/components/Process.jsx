@@ -24,15 +24,8 @@ const steps = [
 ];
 
 // Cards sit straight: the brand keeps photos and cards untilted.
-// tone="deep" (Home) sets the cards in oxblood with cream type and the
-// cream-bordered button; the scene, the frames and the stacking stay the same.
-const CARD_LOOKS = {
-  light: { card: "bg-light text-deep", button: "light" },
-  deep: { card: "bg-deep text-light", button: "dark" },
-};
 
-const Process = ({ tone = "light" }) => {
-  const look = CARD_LOOKS[tone];
+const Process = () => {
   return (
     <section
       aria-labelledby="process-heading"
@@ -97,7 +90,7 @@ const Process = ({ tone = "light" }) => {
           >
             <div className="relative mx-auto h-full max-w-[1366px]">
               <article
-                className={`pointer-events-auto absolute top-[56%] right-5 left-5 flex -translate-y-1/2 flex-col items-center justify-center ${look.card} px-9 py-12 text-center lg:top-[58%] lg:right-auto lg:left-1/2 lg:min-h-[min(25.9vw,354px)] lg:w-[37.26%] lg:-translate-x-1/2 lg:px-[min(4.7vw,64px)] lg:py-[min(4vw,56px)]`}
+                className={`pointer-events-auto absolute top-[56%] right-5 left-5 flex -translate-y-1/2 flex-col items-center justify-center bg-light text-deep px-9 py-12 text-center lg:top-[58%] lg:right-auto lg:left-1/2 lg:min-h-[min(25.9vw,354px)] lg:w-[37.26%] lg:-translate-x-1/2 lg:px-[min(4.7vw,64px)] lg:py-[min(4vw,56px)]`}
               >
                 {/* Double gold hairline frame inside the card */}
                 <span aria-hidden="true" className="pointer-events-none absolute inset-[10px] border border-gold/60" />
@@ -113,7 +106,7 @@ const Process = ({ tone = "light" }) => {
                 </p>
                 {/* The last card closes the story with a next step */}
                 {i === steps.length - 1 && (
-                  <Button href="/services#audits" tone={look.button} className="mt-6">
+                  <Button href="/services#audits" className="mt-6">
                     Begin with your audit
                   </Button>
                 )}

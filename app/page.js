@@ -17,13 +17,14 @@ export default function Home() {
   return (
     <>
       <Preloader />
-      <main className="flex min-h-screen flex-col">
+      {/* --nav-h: the pinned bar's height, so the process scene holds below it */}
+      <main className="flex min-h-screen flex-col [--nav-h:64px] md:[--nav-h:57px]">
         <AnnouncementBar />
         <Hero />
         <Marquee />
         <WhyItMatters />
         <Services />
-        <Process tone="deep" />
+        <Process />
         <Philosophy />
         <Intro />
         <Testimonials />
