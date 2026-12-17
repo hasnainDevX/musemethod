@@ -38,8 +38,8 @@ import {
 // The free four-week content plan (/plan).
 // 1. Hero, one screen tall, like the portfolio's closing panel: a work photo
 //    in a rounded panel under a black wash, the title in capitals and the
-//    choices as one sentence on it, each pick an italic word on a gold
-//    underline with a real <select> over it. Parallax in two layers as the
+//    choices as one sentence on it, each pick an italic word in a square
+//    gold box with a real <select> over it. Parallax in two layers as the
 //    page scrolls: the photo drifts inside the panel (Parallax, a third of
 //    the panel's height each way) and the words sink and fade.
 // 2. On cream paper: the month. Posts per funnel stage, then the four weeks
@@ -116,9 +116,9 @@ const Swatch = ({ color }) => (
 // A pick in the sentence: the word as text (so it sizes to fit), with an
 // invisible native select over it, so it works by tap, click and keyboard
 const Pick = ({ label, value, onChange, options }) => (
-  <span className="relative inline-block whitespace-nowrap border-b border-gold pr-[0.75em] italic text-light has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-offset-4 has-[select:focus-visible]:outline-light">
+  <span className="relative my-[0.1em] inline-block whitespace-nowrap border border-gold py-[0.12em] pl-[0.5em] pr-[1.25em] leading-[1.35] italic text-light transition-colors duration-300 hover:bg-black/25 has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-offset-4 has-[select:focus-visible]:outline-light motion-reduce:transition-none">
     {options.find((o) => String(o.value) === String(value))?.label}
-    <svg aria-hidden="true" viewBox="0 0 12 8" className="absolute bottom-[0.45em] right-0 w-[0.4em] fill-none stroke-gold">
+    <svg aria-hidden="true" viewBox="0 0 12 8" className="absolute right-[0.45em] top-1/2 w-[0.4em] -translate-y-1/2 fill-none stroke-gold">
       <path d="M1 1.5l5 5 5-5" strokeWidth="1.4" />
     </svg>
     <select
