@@ -8,9 +8,7 @@ import Button from "./Button";
 // 1366px): a 612px window onto a photo fixed to the viewport under a 15% wash,
 // and a centred 856px white box with a 1px rule: heading, a fixed-height quote
 // area so the box never jumps, the client's name, and two arrow buttons.
-// Slides crossfade. tone="deep" (Home) sets the box in oxblood with cream
-// type, a gold rule and the cream-bordered button; the photo window and the
-// crossfade stay the same.
+// Slides crossfade.
 //
 // SAMPLE COPY: the clients and words below are made-up stand-ins so the page
 // reads as finished. They are not real clients or real reviews. Swap in real
@@ -46,13 +44,7 @@ const Arrow = ({ flip }) => (
   </svg>
 );
 
-const LOOKS = {
-  light: { box: "border-dark/60 bg-white", text: "text-dark", button: "light" },
-  deep: { box: "border-gold/60 bg-deep", text: "text-light", button: "dark" },
-};
-
-const Testimonials = ({ tone = "light" }) => {
-  const look = LOOKS[tone];
+const Testimonials = () => {
   const [active, setActive] = useState(0);
   const count = testimonials.length;
   const go = (step) => setActive((i) => (i + step + count) % count);
@@ -74,10 +66,10 @@ const Testimonials = ({ tone = "light" }) => {
       </div>
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/15" />
 
-      <div className={`mx-auto max-w-[760px] border panel-pad ${look.box}`}>
+      <div className="mx-auto max-w-[760px] border border-dark/60 bg-white panel-pad">
         <h2
           id="testimonials-heading"
-          className={`type-h2 ${look.text}`}
+          className="type-h2 text-dark"
         >
           Client <em className="italic">Love</em>
         </h2>
@@ -92,17 +84,17 @@ const Testimonials = ({ tone = "light" }) => {
                 i === active ? "opacity-100" : "pointer-events-none opacity-0"
               }`}
             >
-              <blockquote className={`mx-auto mt-7 flex min-h-[158px] max-w-[540px] items-center justify-center type-quote ${look.text}`}>
+              <blockquote className="mx-auto mt-7 flex min-h-[158px] max-w-[540px] items-center justify-center type-quote text-dark">
                 <p>{t.quote}</p>
               </blockquote>
-              <figcaption className={`mt-6 type-label ${look.text}`}>
+              <figcaption className="mt-6 type-label text-dark">
                 {t.name}
               </figcaption>
             </figure>
           ))}
         </div>
 
-        <div className={`mt-4 flex justify-center gap-1 ${look.text}`}>
+        <div className="mt-4 flex justify-center gap-1 text-dark">
           <button
             type="button"
             onClick={() => go(-1)}
@@ -121,7 +113,7 @@ const Testimonials = ({ tone = "light" }) => {
           </button>
         </div>
 
-        <Button href="/booking" tone={look.button} className="mt-8">
+        <Button href="/booking" className="mt-8">
           Start your own story
         </Button>
       </div>

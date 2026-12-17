@@ -23,10 +23,10 @@ export default function Home() {
         <Marquee />
         <WhyItMatters />
         <Services />
-        <Process />
+        <Process tone="deep" />
         <Philosophy />
         <Intro />
-        <Testimonials tone="deep" />
+        <Testimonials />
         <ServicesMarquee />
         <Faq />
         <ClosingCta />
