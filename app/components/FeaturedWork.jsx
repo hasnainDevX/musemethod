@@ -102,7 +102,7 @@ const FeaturedWork = () => {
 
       <Reveal className="mt-16 text-center lg:mt-20">
         <Button href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
-          See the stories we&apos;ve shot
+          See the stories I&apos;ve shot
         </Button>
       </Reveal>
     </section>

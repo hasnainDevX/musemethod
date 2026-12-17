@@ -106,7 +106,7 @@ const ContentStyles = () => {
           </Reveal>
           <Reveal delay={150} className="mt-8 lg:col-start-3 lg:mt-[21px]">
             <p className="type-lead">
-              No two brands have the same story. We plan a mix of content that
+              No two brands have the same story. I plan a mix of content that
               shows your products, your process and the person behind them,
               so your feed feels like you.
             </p>

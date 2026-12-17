@@ -10,7 +10,7 @@ const LatestOnTheGram = () => {
   return (
     <section
       aria-labelledby="gram-heading"
-      className="border-t border-dark bg-white px-6 section-y text-dark"
+      className="border-y border-black bg-white px-6 section-y text-dark"
     >
       <h2 id="gram-heading" className="text-center type-h2">
         Latest On The Gram

@@ -31,7 +31,7 @@ const Half = ({ hidden }) => (
 
 const ServicesMarquee = () => {
   return (
-    <section aria-label="Our services" className="relative overflow-hidden bg-white py-6 text-dark md:py-10">
+    <section aria-label="My services" className="relative overflow-hidden bg-white py-6 text-dark md:py-10">
       <div className="flex w-max animate-[marquee_120s_linear_infinite] font-display text-[40px] font-normal leading-none tracking-[-0.01em] motion-reduce:animate-none md:text-[3vw]">
         <Half />
         <Half hidden />

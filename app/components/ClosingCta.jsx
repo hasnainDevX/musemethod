@@ -55,7 +55,7 @@ const ClosingCta = () => {
       </div>
 
       <Button href="/booking" tone="dark" className="mt-16 h-[52px] w-[300px]">
-        Start your story with us
+        Start your story with me
       </Button>
     </section>
   );

@@ -199,6 +199,49 @@ body {
   html { scroll-behavior: smooth; }
 }
 
+/* Posts on the content plan (/plan) settle in when the choices change */
+/* Home preloader (Preloader.jsx), three seconds in all: the M draws up,
+   the name rises letter by letter, the gold line fills like a loading bar,
+   then the paper curtain lifts with the oxblood one a beat behind it. With
+   reduced motion nothing moves and it simply fades out. */
+@keyframes preloader-mark {
+  from { clip-path: inset(100% 0 0 0); transform: translateY(14px); }
+  to { clip-path: inset(0 0 0 0); transform: none; }
+}
+@keyframes preloader-letter { from { transform: translateY(115%); } }
+@keyframes preloader-line { from { transform: scaleX(0); } }
+@keyframes preloader-fade { from { opacity: 0; transform: translateY(6px); } }
+@keyframes preloader-lift { to { transform: translateY(-100%); } }
+@keyframes preloader-out { to { opacity: 0; visibility: hidden; } }
+.preloader-mark { animation: preloader-mark 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both; }
+.preloader-letter { animation: preloader-letter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.preloader-line { animation: preloader-line 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.6s both; }
+.preloader-fade { animation: preloader-fade 0.8s ease-out 1.15s both; }
+.preloader-curtain { animation: preloader-lift 0.75s cubic-bezier(0.76, 0, 0.24, 1) 2.1s both; }
+.preloader-curtain-back { animation: preloader-lift 0.75s cubic-bezier(0.76, 0, 0.24, 1) 2.25s both; }
+@media (prefers-reduced-motion: reduce) {
+  .preloader-mark, .preloader-letter, .preloader-line, .preloader-fade { animation: none; }
+  .preloader-curtain, .preloader-curtain-back { animation: preloader-out 0.6s ease 2.4s both; }
+}
+
+@keyframes plan-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+/* The shutter flash when a photo is taken on the set (OnSet.jsx) */
+@keyframes shutter-flash {
+  from { opacity: 0.85; }
+  to { opacity: 0; }
+}
+
+/* Printing the content plan (Save as PDF on /plan): only the plan sheet
+   (PlanSheet.jsx) prints, on A4, with its stage colours kept. */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body:has(> .plan-sheet) > :not(.plan-sheet) { display: none !important; }
+  .plan-sheet { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
 /* A gold dot falling through the content funnel (ContentFunnel.jsx). Its
    start and end across the funnel come in as --x0 and --x1 (percent of the
    funnel's width, read through cqw) and its depth as --y1. */

@@ -85,7 +85,7 @@ const Intro = () => {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative isolate scroll-mt-20 overflow-x-clip border-b border-dark bg-white text-dark"
+      className="relative isolate scroll-mt-20 overflow-x-clip border-b border-black bg-white text-dark"
     >
       <GridLines />
       {/* Lunaria-style marquee band */}
@@ -117,7 +117,7 @@ const Intro = () => {
         {/* Text */}
         <Reveal delay={150} className="mt-28 lg:mt-0 lg:pt-[31px]">
           <p className="type-tagline leading-none text-deep">
-            Meet Amija
+            Hi, I&rsquo;m Amija
           </p>
           <h2
             id="about-heading"
@@ -143,7 +143,7 @@ const Intro = () => {
               the people you want to reach.
             </p>
             <p>
-              With our creative team, we plan, create and manage your social
+              With my creative team, I plan, create and manage your social
               presence, so your brand shows up consistently and looks the way
               it should.
             </p>

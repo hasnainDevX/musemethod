@@ -181,7 +181,7 @@ const AuditPopup = () => {
               </h2>
               <p className="mt-5 max-w-[310px] type-body">
                 Your email app should open with your request ready to send.
-                Once it reaches us, Amija will look through your feed and
+                Once it reaches me, I&rsquo;ll look through your feed and
                 reply with your audit.
               </p>
               <Button onClick={close} tone="fill" className="mt-8 h-[48px] w-full max-w-[330px]">
@@ -196,7 +196,7 @@ const AuditPopup = () => {
                 feed audit
               </h2>
               <p className="mt-5 max-w-[330px] text-balance type-body">
-                Share your Instagram and Amija will look through your feed,
+                Share your Instagram and I&rsquo;ll look through your feed,
                 then send you three changes to make it work harder.
               </p>
 
@@ -226,7 +226,7 @@ const AuditPopup = () => {
               </form>
 
               <p className="mt-4 font-body text-[11px] font-light text-dark-muted">
-                We will only use this to send your audit.
+                I will only use this to send your audit.
               </p>
               <button
                 type="button"

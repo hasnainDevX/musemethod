@@ -32,10 +32,10 @@ const WorkCta = () => {
         </h2>
         <p className="mx-auto mt-7 max-w-[420px] type-body">
           If you&apos;re ready for content that looks and sounds like you,
-          we&apos;d love to hear your story.
+          I&apos;d love to hear your story.
         </p>
         <Button href="/booking" className="mt-10">
-          Tell us your brand&apos;s story
+          Tell me your brand&apos;s story
         </Button>
       </div>
     </section>

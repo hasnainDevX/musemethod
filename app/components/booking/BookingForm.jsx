@@ -134,12 +134,12 @@ const BookingForm = () => {
           <span aria-hidden="true" className="mx-auto mt-7 block h-px w-14 bg-gold" />
           <div className="mx-auto mt-7 max-w-[448px] space-y-4 type-body">
             <p>
-              Every partnership starts with a free discovery call, so we can
+              Every partnership starts with a free discovery call, so I can
               learn your brand, your goals and what your feed needs to do for
               you.
             </p>
             <p>
-              Fill out the form below and we&rsquo;ll reply by email to confirm
+              Fill out the form below and I&rsquo;ll reply by email to confirm
               a time.
             </p>
           </div>
@@ -188,7 +188,7 @@ const BookingForm = () => {
           </div>
 
           <fieldset className="sm:col-span-2">
-            <legend className={label}>What can we help with?</legend>
+            <legend className={label}>What can I help with?</legend>
             <div className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2">
               {SERVICES.map((service) => (
                 <label
@@ -227,7 +227,7 @@ const BookingForm = () => {
 
           <div className="sm:col-span-2">
             <label htmlFor="heard" className={label}>
-              How did you hear about us?<Required />
+              How did you hear about me?<Required />
             </label>
             <Select id="heard" name="heard" required>
               <option value="" disabled>
@@ -242,7 +242,7 @@ const BookingForm = () => {
 
           <div className="sm:col-span-2">
             <label htmlFor="message" className={label}>
-              Tell us about your brand
+              Tell me about your brand
             </label>
             <textarea
               id="message"
@@ -255,13 +255,13 @@ const BookingForm = () => {
 
           <div className="sm:col-span-2">
             <Button type="submit" tone="fill" className="h-[54px] w-full">
-              Send us your brand&apos;s story
+              Send me your brand&apos;s story
             </Button>
             <p aria-live="polite" className="mx-auto mt-5 max-w-[440px] text-center font-body text-[13px] font-light leading-relaxed text-dark-muted">
               {sent ? (
                 <>
                   Your email app should now be open with your details written
-                  out. Send it, and we&rsquo;ll reply to confirm a time.
+                  out. Send it, and I&rsquo;ll reply to confirm a time.
                 </>
               ) : (
                 <>

@@ -14,7 +14,7 @@ import Footer from "../components/Footer";
 export const metadata = {
   title: "About | Muse Method",
   description:
-    "Meet Amija Wento, the strategist behind Muse Method: social media management and content for beauty, fashion and lifestyle brands.",
+    "I'm Amija Wento, the strategist behind Muse Method: social media management and content for beauty, fashion and lifestyle brands.",
 };
 
 export default function AboutPage() {

@@ -78,16 +78,16 @@ const PortfolioHero = () => {
             Selected work, from strategy to shoot day.
           </h1>
           <p className="mt-6 type-tagline lg:mt-[30px]">
-            How we help beauty, fashion and lifestyle brands show up online
+            How I help beauty, fashion and lifestyle brands show up online
             with more <em className="italic">intention</em>.
           </p>
         </div>
 
         <div className="lg:max-w-[378px] lg:pt-[170px]">
           <p className="type-body">
-            Every project starts with strategy, so the content we create looks
+            Every project starts with strategy, so the content I create looks
             like your brand and works for your business. Here are a few of the
-            stories we&apos;ve helped tell.
+            stories I&apos;ve helped tell.
           </p>
           <Button href="/booking" className="mt-8">
             Let&apos;s make yours next

@@ -17,7 +17,7 @@ const cards = [
   {
     title: "Social Media Management",
     line: "Your Instagram, planned, created and run for you.",
-    cta: "Let us carry your feed",
+    cta: "Let me carry your feed",
     href: "/services#management",
     video: "/videos/card-amija-logo-laptop.mp4",
     poster: "/videos/amija-logo-laptop-poster.jpg",
@@ -45,7 +45,7 @@ const Services = () => {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative scroll-mt-20 bg-white text-dark"
+      className="relative scroll-mt-20 border-t border-black bg-white text-dark"
     >
       {/* 1. Service cards (Brand & Bloom layout) */}
       <div className="border-t border-dark px-6 py-24 lg:px-16 lg:py-section">
@@ -110,7 +110,7 @@ const Services = () => {
       </div>
 
       {/* 2. Custom packages band */}
-      <div className="relative isolate overflow-hidden border-t border-dark bg-light px-6 py-24 text-center text-deep lg:py-36">
+      <div className="relative isolate overflow-hidden border-t border-black bg-light px-6 py-24 text-center text-deep lg:py-36">
         <GridLines />
         {/* Cut-out bracelet bleeding off the right edge (desktop only) */}
         <Image
@@ -126,7 +126,7 @@ const Services = () => {
             <em className="italic">custom</em>?
           </h3>
           <p className="mx-auto mt-6 max-w-[36rem] type-lead lg:mt-[2vw] lg:max-w-[46.6vw]">
-            We curate custom packages and monthly retainers for brands that
+            I curate custom packages and monthly retainers for brands that
             need something more tailored to their goals. Ask about them on
             your free discovery call.
           </p>

@@ -11,7 +11,7 @@ const ServicesHero = () => {
   return (
     <section
       aria-labelledby="services-page-heading"
-      className="relative isolate flex h-[calc(100svh-36px)] min-h-[600px] w-full flex-col overflow-hidden bg-dark text-light"
+      className="relative isolate flex h-[calc(100svh-var(--announce,36px))] min-h-[600px] w-full flex-col overflow-hidden bg-dark text-light"
     >
       <video
         src="/videos/amija-logo-laptop.mp4"
@@ -44,7 +44,7 @@ const ServicesHero = () => {
           business.
         </p>
         <Button href="/booking" tone="dark" className="mt-8 min-w-[200px]">
-          Tell us where you&apos;re headed
+          Tell me where you&apos;re headed
         </Button>
       </div>
     </section>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 // "From scroll to sale": how a feed turns a stranger into a client, as a
@@ -108,6 +109,12 @@ const ContentFunnel = () => {
             trust, and some invite them to book. This is how a feed turns a
             stranger into a client.
           </p>
+          <Link
+            href="/plan"
+            className="mt-7 inline-block border-b border-gold pb-1 type-label text-light transition-colors duration-300 hover:text-gold motion-reduce:transition-none"
+          >
+            Plan a free month on this funnel
+          </Link>
         </div>
 
         <div className="order-last min-h-[330px] border-t border-light/25 pt-10 lg:order-none lg:col-start-1 lg:row-start-2">
@@ -116,7 +123,7 @@ const ContentFunnel = () => {
           </p>
           <p className="mt-4 type-tagline">&ldquo;{stage.thought}&rdquo;</p>
           <p className="mt-6 max-w-[32rem] type-body text-light/85">{stage.job}</p>
-          <p className="mt-8 type-label text-light-muted">What we post here</p>
+          <p className="mt-8 type-label text-light-muted">What I post here</p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {stage.posts.map((item) => (
               <li
@@ -128,7 +135,7 @@ const ContentFunnel = () => {
             ))}
           </ul>
           <p className="mt-8 type-body text-light/85">
-            How we help: <span className="text-light">{stage.service}</span>
+            How I help: <span className="text-light">{stage.service}</span>
           </p>
         </div>
 

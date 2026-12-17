@@ -47,7 +47,7 @@ const offers = [
   {
     id: "shoots",
     title: "Content Shoots + UGC",
-    body: "Photo and video created for your socials. Every shoot starts with a pre-shoot planning call, so we arrive knowing what your feed needs.",
+    body: "Photo and video created for your socials. Every shoot starts with a pre-shoot planning call, so I arrive knowing what your feed needs.",
     includes: [
       "Content Studio: 1-hour shoot",
       "10 edited photos + 15 clips",

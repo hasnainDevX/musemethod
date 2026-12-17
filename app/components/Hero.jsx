@@ -23,7 +23,7 @@ const Hero = () => {
 
       <section
         id="home"
-        className="relative flex h-[calc(100svh-36px)] min-h-[650px] w-full flex-col overflow-hidden"
+        className="relative flex h-[calc(100svh-var(--announce,36px))] min-h-[650px] w-full flex-col overflow-hidden"
       >
         {/* Navigation (phone menu included) */}
         <SiteNav className="absolute top-0 left-0 z-20" />
@@ -41,7 +41,7 @@ const Hero = () => {
           </p>
 
           <Button href="/booking" tone="dark" className="mt-8">
-            Tell us your brand&apos;s story
+            Tell me your brand&apos;s story
           </Button>
         </div>
 

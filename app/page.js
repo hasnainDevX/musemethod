@@ -13,10 +13,12 @@ import ServicesMarquee from "./components/ServicesMarquee";
 import Faq from "./components/Faq";
 import ClosingCta from "./components/ClosingCta";
 import Footer from "./components/Footer";
+import Preloader from "./components/Preloader";
 
 export default function Home() {
   return (
     <>
+      <Preloader />
       <main className="flex min-h-screen flex-col">
         <AnnouncementBar />
         <Hero />

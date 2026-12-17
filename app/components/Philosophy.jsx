@@ -12,11 +12,11 @@ import Button from "./Button";
 const values = [
   {
     title: "Strategy before content",
-    body: "Every post starts with a reason. We learn your brand, your audience and your goals first, so your content is planned to resonate with the people you want to reach.",
+    body: "Every post starts with a reason. I learn your brand, your audience and your goals first, so your content is planned to resonate with the people you want to reach.",
   },
   {
     title: "No business too small",
-    body: "We believe that no matter how big or small a business is, it should be able to build a social media presence. Our packages are made for small businesses.",
+    body: "I believe that no matter how big or small a business is, it should be able to build a social media presence. My packages are made for small businesses.",
   },
   {
     title: "Clear, honest reporting",
@@ -39,7 +39,7 @@ const Philosophy = () => {
               id="philosophy-heading"
               className="type-display italic leading-none text-gold md:ml-5 md:whitespace-nowrap"
             >
-              Our philosophy
+              My philosophy
             </h2>
           </Reveal>
           <div className="relative mt-16 aspect-[440/570] w-full max-w-[440px]">

@@ -38,7 +38,7 @@ const SoundLikeYou = () => {
   return (
     <section
       aria-labelledby="sound-heading"
-      className="bg-white px-6 py-24 text-dark lg:py-section"
+      className="border-t border-black bg-white px-6 py-24 text-dark lg:py-section"
     >
       <div className="mx-auto max-w-[1041px]">
         <Reveal>

@@ -69,7 +69,7 @@ const PortfolioProjects = () => {
   return (
     <section
       aria-labelledby="projects-heading"
-      className="relative isolate bg-light px-6 section-y text-dark lg:px-[86px]"
+      className="relative isolate border-y border-black bg-light px-6 section-y text-dark lg:px-[86px]"
     >
       {/* Paper texture under a cream wash, as in the client spotlight */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">

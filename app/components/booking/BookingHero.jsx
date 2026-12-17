@@ -14,7 +14,7 @@ const BookingHero = () => {
   return (
     <section
       aria-labelledby="booking-heading"
-      className="relative isolate flex h-[calc(100svh-36px)] min-h-[600px] w-full flex-col overflow-hidden bg-dark text-light"
+      className="relative isolate flex h-[calc(100svh-var(--announce,36px))] min-h-[600px] w-full flex-col overflow-hidden bg-dark text-light"
     >
       <video
         src="/videos/card-amija-typing-closeup.mp4"

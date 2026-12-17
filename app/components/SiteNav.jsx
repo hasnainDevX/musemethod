@@ -30,6 +30,7 @@ const LINKS = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
+  { label: "Free plan", href: "/plan" },
   { label: "Inquire", href: "/booking" },
 ];
 

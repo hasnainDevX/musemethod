@@ -10,11 +10,11 @@ import FaqItem from "./FaqItem";
 const faqs = [
   {
     q: "How do I get started?",
-    a: "Book a free discovery call. We will talk through your brand, your goals and which package fits, then send you the next steps.",
+    a: "Book a free discovery call. We will talk through your brand, your goals and which package fits, then I will send you the next steps.",
   },
   {
     q: "Which platforms do you manage?",
-    a: "Our social media management packages are built for Instagram, from profile optimisation and feed planning to posting, stories and engagement.",
+    a: "My social media management packages are built for Instagram, from profile optimisation and feed planning to posting, stories and engagement.",
   },
   {
     q: "What is included in social media management?",
@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     q: "Do I need to film my own content?",
-    a: "Only if you want to. With management, we send scripts and guidance so you can film raw footage for reels, and we handle the editing. If you would rather not film at all, book a content shoot or UGC.",
+    a: "Only if you want to. With management, I send scripts and guidance so you can film raw footage for reels, and I handle the editing. If you would rather not film at all, book a content shoot or UGC.",
   },
   {
     q: "What is the difference between Content Studio and Content Muse?",
@@ -38,7 +38,7 @@ const faqs = [
   },
   {
     q: "Do you offer custom packages?",
-    a: "Yes. We curate custom packages and monthly retainers for brands that need something more tailored. Ask about them on your discovery call.",
+    a: "Yes. I curate custom packages and monthly retainers for brands that need something more tailored. Ask about them on your discovery call.",
   },
 ];
 

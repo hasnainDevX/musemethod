@@ -3,7 +3,7 @@ import Button from "./Button";
 const steps = [
   {
     lead: "Every service starts with an audit.",
-    body: "It gives us a clear foundation to build a tailored strategy, one that supports both your brand and your business.",
+    body: "It gives me a clear foundation to build a tailored strategy, one that supports both your brand and your business.",
     label: "01 · The audit",
   },
   {
@@ -18,7 +18,7 @@ const steps = [
   },
   {
     lead: "Reporting shows what is working.",
-    body: "It is the most valuable part of the process: it tells us whether our work is supporting your business, and we adjust the approach to fit what your brand needs.",
+    body: "It is the most valuable part of the process: it tells me whether my work is supporting your business, and I adjust the approach to fit what your brand needs.",
     label: "04 · The monthly report",
   },
 ];

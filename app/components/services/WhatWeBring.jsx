@@ -19,13 +19,13 @@ const WhatWeBring = () => {
   return (
     <section
       aria-labelledby="bring-heading"
-      className="bg-light px-6 section-y text-center text-dark"
+      className="border-y border-black bg-light px-6 section-y text-center text-dark"
     >
       <h2
         id="bring-heading"
         className="type-label"
       >
-        What we bring to your brand
+        What I bring to your brand
       </h2>
 
       <TypedLines

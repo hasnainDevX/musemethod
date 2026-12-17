@@ -28,6 +28,7 @@ const nav = [
   { label: "Work", href: "/portfolio" },
   { label: "Services", href: "/services" },
   { label: "FAQ", href: "/#faq" },
+  { label: "Free plan", href: "/plan" },
   { label: "Inquire", href: "/booking" },
 ];
 

@@ -10,8 +10,8 @@ import marble from "../../assets/work/leather-pouch-marble.jpg";
 
 // "Pick your starting point": the five offers as tall photo panels side by
 // side on warm paper. One panel stands open at a time, wide and bright, with
-// a thin cream frame inset in it, its number, title, a "for when" line and a
-// link down to that offer's row. The others close to narrow, darkened strips
+// a thin cream frame inset in it, its title, a "for when" line and a
+// button down to that offer's row. The others close to narrow, darkened strips
 // with their name running up the side. Hovering a strip (or clicking it, or
 // tabbing to it) slides it open; the photo inside eases in a little. Built
 // from the expanding-panel services lists in Awwwards and Framer galleries,
@@ -185,26 +185,15 @@ const ServicesIndex = () => {
                     open ? "translate-y-0 opacity-100 delay-200" : "pointer-events-none translate-y-3 opacity-0"
                   }`}
                 >
-                  <p className="flex items-center gap-3 font-display text-[20px] italic leading-none">
-                    0{i + 1}
-                    <span aria-hidden="true" className="h-px w-12 bg-gold" />
-                    <span className="type-label not-italic text-light/80">
-                      of 05
-                    </span>
-                  </p>
-                  <h3 className="mt-4 type-h3">
+                  <h3 className="type-h3">
                     {item.title}
                   </h3>
                   <p className="mt-3 type-tagline">
                     {item.line}
                   </p>
-                  <a
-                    href={`#${item.id}`}
-                    className="mt-5 inline-flex items-center gap-2 border-b border-gold pb-1 type-label transition-colors duration-300 hover:border-light motion-reduce:transition-none"
-                  >
+                  <Button href={`#${item.id}`} tone="dark" className="mt-6">
                     See what&apos;s included
-                    <span aria-hidden="true">↓</span>
-                  </a>
+                  </Button>
                 </div>
               </li>
             );

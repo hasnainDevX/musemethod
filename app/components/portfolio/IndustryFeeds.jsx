@@ -266,7 +266,7 @@ const IndustryFeeds = () => {
   return (
     <section
       aria-labelledby="feeds-heading"
-      className="relative overflow-hidden bg-white border-y px-6 pb-24 text-dark lg:pb-section"
+      className="relative overflow-hidden border-y border-black bg-white px-6 pb-24 text-dark lg:pb-section"
     >
       {/* The tags, hanging from the top edge */}
       <div className="mx-auto flex max-w-[760px] items-start justify-center gap-5 sm:gap-14">
@@ -292,7 +292,7 @@ const IndustryFeeds = () => {
           <p className="mt-8 max-w-[30rem] type-body">
             Choose a tag. Each feed starts as a plan of content pillars in the
             brand&apos;s own colours, then becomes the posts its audience
-            sees. Tap a post to read the caption we wrote.
+            sees. Tap a post to read the caption I wrote.
           </p>
 
           <figure aria-live="polite" className="mt-12 border-t border-dark/20 pt-10">
