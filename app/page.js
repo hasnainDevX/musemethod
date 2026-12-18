@@ -3,7 +3,6 @@ import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
 import WhyItMatters from "./components/WhyItMatters";
 import Services from "./components/Services";
-import Philosophy from "./components/Philosophy";
 import Process from "./components/Process";
 import Intro from "./components/Intro";
 import Testimonials from "./components/Testimonials";
@@ -17,8 +16,8 @@ import Preloader from "./components/Preloader";
 // client types), what changes for my brand (WhyItMatters), what can you do
 // (Services), how does it work (Process), has it worked for brands like mine
 // (Testimonials), who will I work with (Intro, the one section about
-// Amija), what do you stand for (Philosophy), what else should I know
-// (services strip, FAQ), then the closing call to action.
+// Amija), what else should I know (services strip, FAQ), then the closing
+// call to action. Her philosophy lives on the About page.
 
 export default function Home() {
   return (
@@ -34,7 +33,6 @@ export default function Home() {
         <Process />
         <Testimonials />
         <Intro />
-        <Philosophy />
         <ServicesMarquee />
         <Faq />
         <ClosingCta />
