@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Reveal from "../Reveal";
+import { stock, unsplashLoader } from "../../lib/unsplash";
 
 // Feeds by industry. Three swing tags hang from the top edge on twisted cord,
 // like her.social's "Social Media Management Onboarding" tag: a white card
@@ -23,8 +24,7 @@ import Reveal from "../Reveal";
 // as "scheduled" pillars. Swap in real client feeds, with their OK, before
 // the site goes live.
 
-const stock = (id) => `https://images.unsplash.com/${id}`;
-const unsplash = ({ src, width, quality }) => `${src}?w=${width}&q=${quality || 75}&auto=format&fit=max`;
+const unsplash = unsplashLoader;
 
 const industries = [
   {

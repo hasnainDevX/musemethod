@@ -10,18 +10,8 @@ import ShareDialog from "./ShareDialog";
 import PlanSheet from "./PlanSheet";
 import paper from "../../assets/textures/paper-fibre.jpeg";
 import weave from "../../assets/textures/canvas.png";
-import amber from "../../assets/work/amber-flatlay.jpg";
-import lotion from "../../assets/work/body-lotion-flower.jpg";
-import brewBox from "../../assets/work/brew-box-iced-coffee.jpg";
-import creatorKit from "../../assets/work/creator-kit-flatlay.jpg";
-import bracelet from "../../assets/work/leather-pouch-bracelet.jpg";
-import pouchMarble from "../../assets/work/leather-pouch-marble.jpg";
-import pouchSunlight from "../../assets/work/leather-pouch-sunlight.jpg";
 import necklace from "../../assets/work/necklace-pouch.jpg";
-import shampoo from "../../assets/work/palo-santo-shampoo.jpg";
-import clawClip from "../../assets/work/pink-tube-claw-clip.jpg";
-import sunglasses from "../../assets/work/sunscreen-sunglasses.jpg";
-import swimwear from "../../assets/work/sunscreen-swimwear.jpg";
+import { stock, unsplashLoader } from "../../lib/unsplash";
 import {
   STAGES,
   INDUSTRIES,
@@ -43,11 +33,17 @@ import {
 //    page scrolls: the photo drifts inside the panel (Parallax, a third of
 //    the panel's height each way) and the words sink and fade.
 // 2. On cream paper: the month. Posts per funnel stage, then the four weeks
-//    side by side, each under a work photo from the chosen industry, a post
+//    side by side, each under a photo from the chosen industry, a post
 //    per row: day, format, title, stage. The ideas themselves go in the PDF
 //    and calendar file. Below, the three ways to keep it.
 // 3. Two photos with a woven oxblood box over them (avispastudios), the
-//    call to book.
+//    call to book: content being shot.
+// The week and closing photos are Unsplash stock (lib/unsplash.js), picked
+// for the brand's warm neutrals; the hero keeps Amija's necklace shot. The
+// one clip, by the closing photo, is from Pexels (free licence, no credit
+// needed): Artem Podrez's dropper bottle, pexels.com/video/6801666. It is
+// cut to play forward then back, and its wall is widened on the left so the
+// bottle sits in the half the oxblood box leaves clear.
 // Draft copy, for the final copy pass.
 
 const SENTENCE_INDUSTRY = {
@@ -64,13 +60,21 @@ const SENTENCE_GOAL = {
 const NUMBER_WORDS = { 3: "three", 4: "four", 5: "five" };
 const WEEK_WORDS = ["one", "two", "three", "four"];
 
-// A photo over each week, from shoots in the chosen industry
+// A photo over each week, from the chosen industry
 const WEEK_PHOTOS = {
-  beauty: [lotion, clawClip, shampoo, sunglasses],
-  fashion: [necklace, bracelet, pouchMarble, pouchSunlight],
-  lifestyle: [brewBox, amber, creatorKit, swimwear],
-  salons: [clawClip, lotion, amber, shampoo],
+  // amber dropper in hard light, a serum in hand, shimmer lid, retinol among palms
+  beauty: ["photo-1690200186710-44321b417257", "photo-1706419972358-028e2c713133", "photo-1633276115947-8d35f394a309", "photo-1768254636839-9a2d2619c861"],
+  // neutral knits with pampas, stacked gold rings, a pendant on a white knit, a gold chain
+  fashion: ["photo-1558769132-cb1aea458c5e", "photo-1764181237984-70ac5f211b06", "photo-1558882268-15aa056d885f", "photo-1790270951236-2d18e9c470cb"],
+  // latte in window light, candle and diffuser, a barista's cup, amber candles
+  lifestyle: ["photo-1767426960117-34b1930b9860", "photo-1636714528228-f469eefb3eef", "photo-1770123024506-e24e3e55db31", "photo-1572726729207-a78d6feb18d7"],
+  // a warm salon floor, a manicure, curls being set, lilac nails on oxblood
+  salons: ["photo-1706629504952-ab5e50f5c179", "photo-1690749138086-7422f71dc159", "photo-1629397685944-7073f5589754", "photo-1633955726992-2b7c0d2d2a69"],
 };
+
+// The call to book: a phone shooting a flat lay, then a bottle set on a plinth
+const CTA_PHOTO = stock("photo-1606987481980-f8029d617991");
+const CTA_CLIP = { src: "/videos/card-dropper-plinth.mp4", poster: "/videos/card-dropper-plinth.jpg" };
 
 // The coming Monday on the visitor's own clock (null while the page is
 // drawn on the server, so the plan shows days first, then dates)
@@ -99,10 +103,25 @@ const Paper = ({ wash }) => (
   </div>
 );
 
-// A photo with the brand's cream inset frame (className sets its position)
-const Framed = ({ src, sizes, className = "relative", inset = "inset-3" }) => (
+// A stock photo, or a muted looping clip, with the brand's cream inset frame
+// (className sets its position). Both are decorative, so screen readers skip them.
+const Framed = ({ src, video, sizes, className = "relative", inset = "inset-3" }) => (
   <div className={`overflow-hidden ${className}`}>
-    <Image src={src} alt="" fill sizes={sizes} className="object-cover" />
+    {video ? (
+      <video
+        src={video.src}
+        poster={video.poster}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        className="absolute inset-0 size-full object-cover object-right"
+      />
+    ) : (
+      <Image loader={unsplashLoader} src={src} alt="" fill sizes={sizes} className="object-cover" />
+    )}
     <div aria-hidden="true" className={`absolute border border-light/75 ${inset}`} />
   </div>
 );
@@ -182,7 +201,7 @@ const ContentPlanner = () => {
   const plan = useMemo(() => buildPlan({ industry, goal, perWeek, start }), [industry, goal, perWeek, start]);
   const choice = `${industry}-${goal}-${perWeek}`;
   const heroWords = useHeroDrift();
-  const photos = WEEK_PHOTOS[plan.industry.id];
+  const photos = WEEK_PHOTOS[plan.industry.id].map(stock);
 
   const addToCalendar = () =>
     download(new Blob([toICS(plan)], { type: "text/calendar;charset=utf-8" }), "muse-method-content-plan.ics");
@@ -336,8 +355,8 @@ const ContentPlanner = () => {
       <section aria-labelledby="plan-cta-heading" className="relative isolate bg-white px-6 section-y">
         <div className="relative mx-auto max-w-[1200px]">
           <div className="grid grid-cols-2 gap-3 sm:gap-5">
-            <Framed src={pouchMarble} sizes="(min-width: 1280px) 590px, 50vw" className="relative aspect-[4/5] lg:aspect-[6/5]" inset="inset-3 lg:inset-5" />
-            <Framed src={swimwear} sizes="(min-width: 1280px) 590px, 50vw" className="relative aspect-[4/5] lg:aspect-[6/5]" inset="inset-3 lg:inset-5" />
+            <Framed src={CTA_PHOTO} sizes="(min-width: 1280px) 590px, 50vw" className="relative aspect-[4/5] lg:aspect-[6/5]" inset="inset-3 lg:inset-5" />
+            <Framed video={CTA_CLIP} className="relative aspect-[4/5] lg:aspect-[6/5]" inset="inset-3 lg:inset-5" />
           </div>
           <Reveal className="relative isolate mx-auto -mt-24 w-[calc(100%-16px)] max-w-[600px] px-5 py-16 text-center text-light sm:px-16 md:-mt-40 lg:absolute lg:left-1/2 lg:top-1/2 lg:mt-0 lg:w-full lg:-translate-x-1/2 lg:-translate-y-1/2 lg:px-20 lg:py-[88px]">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-deep">
