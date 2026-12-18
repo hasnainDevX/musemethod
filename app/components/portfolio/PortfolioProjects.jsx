@@ -2,9 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import pouchSunlight from "../../assets/work/leather-pouch-sunlight.jpg";
-import paloSanto from "../../assets/work/palo-santo-shampoo.jpg";
-import necklacePouch from "../../assets/work/necklace-pouch.jpg";
+import mildredCover from "../../assets/clients/mildred-brand-strategy-cover.jpg";
+import niyaPortal from "../../assets/clients/niyas-takeout-client-portal.jpg";
 import paper from "../../assets/textures/paper-fibre.jpeg";
 
 // Selected projects, laid out like Clover Event Design's gallery list
@@ -18,33 +17,29 @@ import paper from "../../assets/textures/paper-fibre.jpeg";
 // Projects sit 35% of the screen height apart. On phones nothing pins: each
 // project shows its own photo above its text.
 //
-// SAMPLE COPY: the clients and words below are made-up stand-ins so the page
-// reads as finished. They are not real clients or real reviews. Swap in real
-// names and words (with each client's OK) before the site goes live.
+// Both projects are Amija's real client work (her Drive, 18 Dec 2026): the
+// cover of Mildred Estrada's brand strategy deck and the Notion client portal
+// she built for Niya's Takeout. The deck is a 16:9 slide on the same cream as
+// the site, so it is shown whole ("contain") on cream; the portal fills its
+// frame. More projects go in here as clients say yes.
 
 const INSTAGRAM = "https://www.instagram.com/musemethod.agency/";
 
 const projects = [
   {
-    name: "The Gilded Pouch",
-    line: "A spring content shoot and a three-month plan for a small-batch leather goods label, built around the late light in her studio.",
-    link: "See the story unfold",
-    photo: pouchSunlight,
-    alt: "A leather pouch and a beaded bracelet in late sunlight",
+    name: "Mildred Estrada",
+    line: "A brand strategy for a model and creator: her brand overview, an audit of her visual identity, the audience she speaks to and a content direction that keeps her authentic.",
+    link: "See more of my work",
+    photo: mildredCover,
+    alt: "Cover of the brand strategy deck Amija Wento made for Mildred Estrada, with a tablet showing her Instagram feed",
+    contain: true,
   },
   {
-    name: "Wren Hair Atelier",
-    line: "Monthly social media management for a two-chair salon, from booking-led reels to a calmer, warmer grid that feels like their space.",
-    link: "See how it came together",
-    photo: paloSanto,
-    alt: "A hand holding a coral tube of palo santo shampoo",
-  },
-  {
-    name: "Aster Lane Jewellery",
-    line: "Brand strategy and done-for-you content for a fine jewellery line, ready in time for its holiday launch.",
-    link: "See how it came together",
-    photo: necklacePouch,
-    alt: "A gold heart necklace spilling from a black velvet pouch",
+    name: "Niya’s Takeout",
+    line: "A content strategy, a 30-day content calendar and a Notion client portal for a takeout kitchen in Merrillville, Indiana. Niya sends her footage, and I hand it back edited and ready to post.",
+    link: "See more of my work",
+    photo: niyaPortal,
+    alt: "The Niya’s Takeout client portal in Notion, with file folders and a feed mock-up",
   },
 ];
 
@@ -85,22 +80,26 @@ const PortfolioProjects = () => {
         {/* The pinned photo (large screens only) */}
         <div
           aria-hidden="true"
-          className="relative hidden h-[80vh] overflow-hidden bg-dark lg:sticky lg:self-start lg:top-[calc(var(--nav-h,0px)_+_20px)] lg:block"
+          className="relative hidden h-[80vh] overflow-hidden border border-dark bg-dark lg:sticky lg:self-start lg:top-[calc(var(--nav-h,0px)_+_20px)] lg:block"
         >
           {/* next/image's fill needs a relative or absolute parent, so the
               photos sit in their own box inside the sticky one */}
           <div className="absolute inset-0">
             {projects.map((project, i) => (
-              <Image
+              <div
                 key={i}
-                src={project.photo}
-                alt=""
-                fill
-                sizes="672px"
-                className={`object-cover transition-opacity duration-700 ease-[cubic-bezier(0.2,0.6,0.2,1)] motion-reduce:transition-none ${
-                  i === active ? "opacity-100" : "opacity-0"
-                }`}
-              />
+                className={`absolute inset-0 transition-opacity duration-700 ease-[cubic-bezier(0.2,0.6,0.2,1)] motion-reduce:transition-none ${
+                  project.contain ? "bg-[#F2ECE0]" : ""
+                } ${i === active ? "opacity-100" : "opacity-0"}`}
+              >
+                <Image
+                  src={project.photo}
+                  alt=""
+                  fill
+                  sizes="672px"
+                  className={project.contain ? "object-contain" : "object-cover object-top"}
+                />
+              </div>
             ))}
           </div>
         </div>
@@ -115,13 +114,17 @@ const PortfolioProjects = () => {
               }}
             >
               {/* Phones and tablets: each project carries its own photo */}
-              <div className="relative mb-8 aspect-[672/614] overflow-hidden bg-dark lg:hidden">
+              <div
+                className={`relative mb-8 overflow-hidden border border-dark lg:hidden ${
+                  project.contain ? "aspect-[16/9] bg-[#F2ECE0]" : "aspect-[672/614] bg-dark"
+                }`}
+              >
                 <Image
                   src={project.photo}
                   alt={project.alt}
                   fill
                   sizes="(min-width: 640px) 600px, 90vw"
-                  className="object-cover"
+                  className={project.contain ? "object-contain" : "object-cover object-top"}
                 />
               </div>
 

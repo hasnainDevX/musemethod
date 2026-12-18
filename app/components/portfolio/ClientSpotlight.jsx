@@ -1,9 +1,9 @@
 import Image from "next/image";
 import paper from "../../assets/textures/paper-fibre.jpeg";
-import amber from "../../assets/work/amber-flatlay.jpg";
-import lotion from "../../assets/work/body-lotion-flower.jpg";
-import clawClip from "../../assets/work/pink-tube-claw-clip.jpg";
-import pouchBracelet from "../../assets/work/leather-pouch-bracelet.jpg";
+import elote from "../../assets/clients/niyas-takeout-elote.jpg";
+import nachos from "../../assets/clients/niyas-takeout-nachos.jpg";
+import kitchen from "../../assets/clients/niyas-takeout-kitchen.jpg";
+import flashSale from "../../assets/clients/niyas-takeout-flash-sale.jpg";
 
 // Client spotlight, laid out like NC Create's homepage testimonial (measured
 // at 1366px): a 770px band of white paper, one client's words centred in it
@@ -14,35 +14,36 @@ import pouchBracelet from "../../assets/work/leather-pouch-bracelet.jpg";
 // edge; here every photo stays inside the band so none covers the next
 // section's title. Positions are kept relative to the centre, 48px or more
 // clear of the text. Below 1280px the photos sit
-// two above and two below the words.
+// two above and two below the words. The widths are NC Create's; the photos
+// are Instagram posts, so they keep the posts' 4:5 shape and show whole.
 //
-// SAMPLE COPY: the clients and words below are made-up stand-ins so the page
-// reads as finished. They are not real clients or real reviews. Swap in real
-// names and words (with each client's OK) before the site goes live.
+// The words are Niya's real testimonial (18 Dec 2026), trimmed to whole
+// sentences, and the four photos are posts Amija made for Niya's Takeout
+// (her Drive, 18 Dec 2026).
 
 const above = [
   {
-    photo: amber,
-    alt: "Sunscreen, lip balm and an amber flower bracelet on a white table",
-    size: "aspect-[181/257] xl:left-[calc(50%_-_500px)] xl:top-[96px] xl:w-[181px]",
+    photo: elote,
+    alt: "A Niya’s Takeout post: street corn, tacos and two dipping sauces on foil",
+    size: "aspect-[4/5] xl:left-[calc(50%_-_500px)] xl:top-[96px] xl:w-[181px]",
   },
   {
-    photo: clawClip,
-    alt: "A pink tube and a black claw clip on a tan backdrop",
-    size: "mt-10 aspect-[193/274] xl:mt-0 xl:left-[calc(50%_+_370px)] xl:top-[490px] xl:w-[193px]",
+    photo: kitchen,
+    alt: "A Niya’s Takeout post: spring onions being chopped in a home kitchen",
+    size: "mt-10 aspect-[4/5] xl:mt-0 xl:left-[calc(50%_+_370px)] xl:top-[490px] xl:w-[193px]",
   },
 ];
 
 const below = [
   {
-    photo: lotion,
-    alt: "A bottle of body lotion beside a pink flower",
-    size: "aspect-[183/239] xl:left-[calc(50%_-_553px)] xl:top-[430px] xl:w-[183px]",
+    photo: flashSale,
+    alt: "A Niya’s Takeout flash sale post for mini cheesy pot pies",
+    size: "aspect-[4/5] xl:left-[calc(50%_-_553px)] xl:top-[430px] xl:w-[183px]",
   },
   {
-    photo: pouchBracelet,
-    alt: "A leather pouch and a beaded bracelet on white marble",
-    size: "mt-10 aspect-[195/274] xl:mt-0 xl:left-[calc(50%_+_330px)] xl:top-[150px] xl:w-[195px]",
+    photo: nachos,
+    alt: "A Niya’s Takeout post: four trays of loaded nachos, dated 9/28",
+    size: "mt-10 aspect-[4/5] xl:mt-0 xl:left-[calc(50%_+_330px)] xl:top-[150px] xl:w-[195px]",
   },
 ];
 
@@ -77,22 +78,22 @@ const ClientSpotlight = () => {
       <figure className="mx-auto my-14 max-w-[541px] text-center xl:my-0 xl:pt-[200px]">
         <blockquote>
           <p className="mx-auto max-w-[399px] type-quote">
-            &ldquo;Muse Method gave my brand a voice I didn&rsquo;t know it had.&rdquo;
+            &ldquo;She took my ideas and vision and turned them into something
+            professional, organized, and easy to navigate.&rdquo;
           </p>
           <p className="mt-7 type-body">
-            Before we started, Instagram was an afterthought: a few product
-            photos, posted whenever I remembered. Amija began with a strategy
-            call, then planned a shoot around our best sellers and the soft
-            colours of our packaging.
+            I truly appreciate the time, creativity, and attention to detail
+            she put into making everything come together. She made the process
+            feel effortless, and I couldn&rsquo;t be happier with how
+            everything turned out.
           </p>
           <p className="mt-6 type-body">
-            Now the feed feels like walking into our shop. Customers comment on
-            the photos, friends ask who makes our content, and I finally feel
-            proud to share our page.
+            I would definitely recommend Amija&rsquo;s services to anyone
+            looking to bring their business vision to life.
           </p>
         </blockquote>
         <figcaption className="mt-6 type-label">
-          &ndash; Priya S., Maison Verelle Skincare
+          Niya&rsquo;s Takeout
         </figcaption>
       </figure>
 

@@ -1,24 +1,21 @@
 import Image from "next/image";
 import marble from "../../assets/work/leather-pouch-marble.jpg";
 
+// Real client words, sent by Amija on 18 Dec 2026, trimmed to whole
+// sentences (Mildred's second one drops its opening clause). Each page uses
+// different sentences, so no line repeats where two sections meet.
 const notes = [
   {
-    quote: "She made our little salon look like the place we always pictured.",
-    body: "We came to Muse Method with a feed full of before-and-afters and no plan. Amija built a monthly rhythm around our stylists, our space and our regulars, and now new clients tell us they found us on Instagram.",
-    name: "Hannah W. · Wren Hair Atelier",
+    quote: "She took my ideas and vision and turned them into something professional, organized, and easy to navigate.",
+    body: "I truly appreciate the time, creativity, and attention to detail she put into making everything come together. She made the process feel effortless, and I couldn’t be happier with how everything turned out.",
+    name: "Niya’s Takeout · Content strategy and Notion portal",
     place: "lg:ml-[7.4%]",
   },
   {
-    quote: "Every post sounds like us now, only clearer.",
-    body: "The strategy session alone changed how I talk about my jewellery. The captions are warm, the photos are consistent, and I no longer sit up at night wondering what to post.",
-    name: "Aisha B. · Aster Lane Jewellery",
+    quote: "She helped me look at my brand from a more strategic perspective while keeping authenticity at the center.",
+    body: "I appreciated her creativity, fresh perspective, and the thought she put into developing my personal brand and content strategy.",
+    name: "Mildred Estrada · Brand strategy and content",
     place: "lg:ml-auto lg:mr-[7.4%]",
-  },
-  {
-    quote: "The calmest shoot day I have ever had.",
-    body: "Amija planned every shot ahead, so on the day we simply worked through the list. We left with product photos, reels and behind-the-scenes clips for the whole season.",
-    name: "Camille D. · Cedar & Salt Body Co.",
-    place: "lg:ml-[15.7%]",
   },
 ];
 
@@ -69,7 +66,7 @@ const ClientNotes = () => {
                 </p>
               </blockquote>
               <figcaption className="mt-8 font-body text-[11px] font-medium uppercase tracking-[0.14em] text-gold">
-                &ndash; {note.name}
+                {note.name}
               </figcaption>
             </figure>
           </li>

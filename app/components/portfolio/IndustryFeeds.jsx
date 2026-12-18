@@ -3,98 +3,71 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Reveal from "../Reveal";
-import { stock, unsplashLoader } from "../../lib/unsplash";
 
-// Feeds by industry. Three swing tags hang from the top edge on twisted cord,
+// Feeds by industry. Four swing tags hang from the top edge on twisted cord,
 // like her.social's "Social Media Management Onboarding" tag: a white card
 // with clipped top corners, a gold eyelet and the cord knotted through it.
 // They sway a little on their own, swing when the pointer brushes them, and
 // work as the industry picker (the chosen one turns oxblood). Under them, a
-// phone shows that industry's feed. Each feed first appears as the plan, a
-// grid of content pillars in the brand's own colours (as in the "how we plan
-// your feed" reels), then the tiles flip to the real posts. Tap a post to
-// read the caption we wrote. Arrows step through the industries too.
-// With reduced motion the tags hang still and the tiles change without
+// phone shows that industry's feed. Where Amija mapped the content pillars
+// first, the feed appears as that plan, then the tiles flip to the posts it
+// became. Tap a post to see it up close. Arrows step through the industries
+// too. With reduced motion the tags hang still and the tiles change without
 // flipping.
 //
-// SAMPLE COPY: the brands, handles, numbers, captions and words below are
-// made-up stand-ins so the page reads as finished, and the photos are stock
-// from Unsplash (free to use, no credit needed), loaded straight from
-// Unsplash's image CDN at the size each tile needs. Two tiles per feed stay
-// as "scheduled" pillars. Swap in real client feeds, with their OK, before
-// the site goes live.
+// All four feeds are Amija's real work (her Drive, 18 Dec 2026): the
+// skincare and ThriftyGirl pillar plans with their feeds, a jewellery feed
+// from her leather and jewellery shoot, and Niya's Takeout's grid. Each
+// mockup is cut into its posts in public/feeds (the plan and post tiles
+// line up one to one). No follower numbers or captions: only what she made.
 
-const unsplash = unsplashLoader;
+const SKINCARE_PILLARS = ["Aesthetic", "Testimonial", "Application", "Product launch", "Objections", "UGC", "Story behind the product", "Sneak peek", "Aesthetic"];
+const THRIFT_PILLARS = ["Promotion", "Product highlight", "How-to", "Trend", "Promotion", "Connect", "Awareness", "Seasonal", "UGC"];
+
+// The posts of one feed, and its plan where there is one
+const feed = (folder, count, pillars) =>
+  Array.from({ length: count }, (_, i) => ({
+    photo: `/feeds/${folder}/post-${i + 1}.jpg`,
+    plan: pillars ? `/feeds/${folder}/plan-${i + 1}.jpg` : null,
+    pillar: pillars ? pillars[i] : null,
+  }));
 
 const industries = [
   {
     tag: ["Beauty", "& skincare"],
-    client: "Maison Verelle Skincare",
-    handle: "maisonverelle",
-    bio: "Small-batch body care, made slowly.",
-    stats: ["248", "12.4K", "310"],
-    highlights: ["Shop", "Routine", "Reviews"],
-    tones: [
-      ["#B98272", "#F2EDE0"],
-      ["#E6CFC3", "#362017"],
-      ["#8A5A4E", "#F2EDE0"],
-    ],
-    quote: "Our feed finally feels the way our shelves do: calm, warm and considered.",
-    name: "Priya S.",
-    posts: [
-      { photo: stock("photo-1700107650012-36feae7e18ed"), pillar: "Product", caption: "Our body wash is back on the shelf. Soft, slow-poured and made in small batches." },
-      { photo: stock("photo-1707539160277-e39464517645"), pillar: "Ingredients", caption: "Shea, oat and a little patience. What goes into every bottle, and why we never rush it." },
-      { pillar: "Founder story", day: "Fri" },
-      { photo: stock("photo-1631730486784-5456119f69ae"), pillar: "Routine", caption: "Three steps, five minutes, done before the coffee is." },
-      { photo: stock("photo-1739980737820-b6bb1a9b8456"), pillar: "Lifestyle", caption: "The Sunday reset. Everything you need for a slower evening." },
-      { pillar: "Seasonal", day: "Sun" },
-    ],
+    name: "Skincare feed",
+    about: "Skincare brand",
+    tone: ["#B48A6A", "#F2EDE0"],
+    aspect: "aspect-[347/437]",
+    note: "For skincare, I plan pillars like application, objections and the story behind the product, then build each post to fit.",
+    posts: feed("skincare", 9, SKINCARE_PILLARS),
   },
   {
     tag: ["Jewellery", "& leather"],
-    client: "Aster Lane Jewellery",
-    handle: "asterlane.studio",
-    bio: "Fine pieces, hand-finished, made to be worn daily.",
-    stats: ["186", "8,903", "402"],
-    highlights: ["New in", "Gifting", "Care"],
-    tones: [
-      ["#2F2A26", "#F2EDE0"],
-      ["#8C7A66", "#F2EDE0"],
-      ["#DCD2C4", "#362017"],
-    ],
-    quote: "Every post sounds like us now, only clearer.",
-    name: "Aisha B.",
-    posts: [
-      { photo: stock("photo-1783541507490-edb026e2a961"), pillar: "New in", caption: "Meet the Oval. Fine enough for every day, strong enough to keep." },
-      { photo: stock("photo-1631982690223-8aa4be0a2497"), pillar: "Packaging", caption: "Every piece leaves the studio in its own box. Opening it is part of the gift." },
-      { pillar: "Styling", day: "Thu" },
-      { photo: stock("photo-1786052351985-0c1168cb9e94"), pillar: "Craft", caption: "Shaped and polished by hand, so no two are quite the same." },
-      { photo: stock("photo-1723802205505-2f88b2227718"), pillar: "Gifting", caption: "For the person who has everything except this." },
-      { pillar: "Behind the bench", day: "Sun" },
-    ],
+    name: "Jewellery feed",
+    about: "Jewellery and leather goods",
+    tone: ["#3B2A22", "#F2EDE0"],
+    aspect: "aspect-[347/437]",
+    note: "For jewellery, I let each piece lead, then show the craft, the packaging and the person wearing it.",
+    posts: feed("jewellery", 9),
   },
   {
-    tag: ["Lifestyle", "& cafés"],
-    client: "Linden House Café",
-    handle: "lindenhouse.cafe",
-    bio: "Coffee, cake and a long table in the sun.",
-    stats: ["312", "6,120", "288"],
-    highlights: ["Menu", "Events", "Visit"],
-    tones: [
-      ["#6B6A3C", "#F2EDE0"],
-      ["#A8A27C", "#F2EDE0"],
-      ["#E4DDC9", "#362017"],
-    ],
-    quote: "People walk in and order the drink they saw on our page.",
-    name: "Theo M.",
-    posts: [
-      { photo: stock("photo-1517701550927-30cf4ba1dba5"), pillar: "Menu", caption: "Iced and slow-poured. The drink everyone asks for by the second visit." },
-      { photo: stock("photo-1728761390316-935ffeb3fbcc"), pillar: "Community", caption: "Saturday light, long tables and room for everyone. Bring a friend." },
-      { pillar: "Events", day: "Sat" },
-      { photo: stock("photo-1562447457-579fc34967fb"), pillar: "Behind the scenes", caption: "The pour that took us all summer to get right." },
-      { photo: stock("photo-1528699633788-424224dc89b5"), pillar: "Creator collab", caption: "Our favourite local creators took over a table for the afternoon. Here is what they ordered." },
-      { pillar: "Seasonal menu", day: "Mon" },
-    ],
+    tag: ["Food", "& takeout"],
+    name: "Niya’s Takeout",
+    about: "Takeout kitchen · Merrillville, IN",
+    tone: ["#E0479E", "#111111"],
+    aspect: "aspect-[354/475]",
+    note: "For Niya’s Takeout, I built the feed around menu drops, flash sales and the kitchen behind every plate.",
+    posts: feed("niyas-takeout", 12),
+  },
+  {
+    tag: ["Thrift", "& retail"],
+    name: "ThriftyGirl",
+    about: "Thrift shop",
+    tone: ["#F6E9A8", "#3D2418"],
+    aspect: "aspect-[347/437]",
+    note: "For ThriftyGirl, I planned promotions, donation drives and seasonal finds, so every post has a job.",
+    posts: feed("thriftygirl", 9, THRIFT_PILLARS),
   },
 ];
 
@@ -177,24 +150,24 @@ const HangingTag = ({ lines, cord, phase, active, kick, onSelect }) => {
           type="button"
           aria-pressed={active}
           onClick={onSelect}
-          className={`relative flex h-[150px] w-[104px] cursor-pointer flex-col items-center px-2 pt-[46px] text-center transition-colors duration-500 [clip-path:polygon(22%_0,78%_0,100%_9%,100%_100%,0_100%,0_9%)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:h-[210px] sm:w-[150px] sm:pt-[62px] motion-reduce:transition-none ${
+          className={`relative flex h-[128px] w-[74px] cursor-pointer flex-col items-center px-1 pt-[38px] text-center transition-colors duration-500 [clip-path:polygon(22%_0,78%_0,100%_9%,100%_100%,0_100%,0_9%)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:h-[164px] sm:w-[112px] sm:px-2 sm:pt-[50px] md:h-[210px] md:w-[150px] md:pt-[62px] motion-reduce:transition-none ${
             active ? "bg-deep text-light" : "bg-white text-dark hover:bg-[#FBF9F4]"
           }`}
         >
           {/* Gold eyelet; the hole shows the cream behind */}
           <span
             aria-hidden="true"
-            className="absolute left-1/2 top-[16px] size-[20px] -translate-x-1/2 rounded-full border-[4px] border-gold bg-light shadow-[inset_0_1px_2px_rgb(0_0_0_/_0.25)] sm:top-[22px] sm:size-[24px]"
+            className="absolute left-1/2 top-[13px] size-[16px] -translate-x-1/2 rounded-full border-[3px] border-gold bg-light shadow-[inset_0_1px_2px_rgb(0_0_0_/_0.25)] sm:top-[17px] sm:size-[20px] sm:border-[4px] md:top-[22px] md:size-[24px]"
           />
-          <span className="font-body text-[8px] font-medium uppercase tracking-[0.18em] sm:text-[10px]">
+          <span className="font-body text-[6.5px] font-medium uppercase tracking-[0.14em] sm:text-[8px] sm:tracking-[0.18em] md:text-[10px]">
             Feeds for
           </span>
-          <span className="mt-2 font-display text-[16px] leading-[1.15] sm:mt-3 sm:text-[21px]">
+          <span className="mt-1.5 font-display text-[13px] leading-[1.15] sm:mt-2 sm:text-[16px] md:mt-3 md:text-[21px]">
             {lines[0]}
             <br />
             {lines[1]}
           </span>
-          <span className="absolute inset-x-0 bottom-3 font-body text-[7px] font-medium uppercase tracking-[0.22em] sm:bottom-5 sm:text-[9px]">
+          <span className="absolute inset-x-0 bottom-2.5 font-body text-[5.5px] font-medium uppercase tracking-[0.16em] sm:bottom-3 sm:text-[7px] sm:tracking-[0.22em] md:bottom-5 md:text-[9px]">
             Muse Method.
           </span>
         </button>
@@ -215,11 +188,14 @@ const IndustryFeeds = () => {
   const [plan, setPlan] = useState(true);
   const [open, setOpen] = useState(null);
   const phone = useRef(null);
+  const screen = useRef(null);
   // Whether the phone has been seen, and which view the visitor wants
   // (the feed, unless they pick the plan)
   const seen = useRef(false);
   const wantPlan = useRef(false);
   const industry = industries[current];
+  const hasPlan = Boolean(industry.posts[0].plan);
+  const showPlan = plan && hasPlan;
 
   // The first time the phone comes into view, the plan flips to the feed
   useEffect(() => {
@@ -246,8 +222,10 @@ const IndustryFeeds = () => {
     setCurrent(next);
     setKicks((k) => k + 1);
     setOpen(null);
+    // Each feed starts at the top of its profile
+    if (screen.current) screen.current.scrollTop = 0;
     // Show the new brand's plan for a moment, then flip it to the feed
-    if (!wantPlan.current && seen.current) {
+    if (!wantPlan.current && seen.current && industries[next].posts[0].plan) {
       setPlan(true);
       setTimeout(() => {
         if (!wantPlan.current) setPlan(false);
@@ -269,12 +247,12 @@ const IndustryFeeds = () => {
       className="relative overflow-hidden border-y border-black bg-white px-6 pb-28 text-dark md:pb-36 lg:pb-section"
     >
       {/* The tags, hanging from the top edge */}
-      <div className="mx-auto flex max-w-[760px] items-start justify-center gap-5 sm:gap-14">
+      <div className="mx-auto flex max-w-[760px] items-start justify-center gap-2 sm:gap-5 md:gap-8">
         {industries.map((item, i) => (
           <HangingTag
-            key={item.client}
+            key={item.name}
             lines={item.tag}
-            cord={[70, 120, 90][i]}
+            cord={[70, 120, 90, 108][i]}
             phase={i * 2.1}
             active={i === current}
             kick={i === current ? kicks : 0}
@@ -290,22 +268,17 @@ const IndustryFeeds = () => {
             One method, a feed made for your world
           </h2>
           <p className="mt-12 max-w-[30rem] type-body">
-            Choose a tag. Each feed starts as a plan of content pillars in the
-            brand&apos;s own colours, then becomes the posts its audience
-            sees. Tap a post to read the caption I wrote.
+            Choose a tag to see a feed I made. Where I mapped the content
+            pillars first, the feed starts as that plan, then turns into the
+            posts it became. Tap a post to see it up close.
           </p>
 
-          <figure aria-live="polite" className="mt-12 border-t border-dark/20 pt-10">
+          <div aria-live="polite" className="mt-12 border-t border-dark/20 pt-10">
             <p className="type-label">
               0{current + 1} / 0{industries.length} &middot; {industry.tag.join(" ")}
             </p>
-            <blockquote className="mt-5 max-w-[30rem] type-quote">
-              &ldquo;{industry.quote}&rdquo;
-            </blockquote>
-            <figcaption className="mt-6 type-label text-dark-muted">
-              &ndash; {industry.name}, {industry.client}
-            </figcaption>
-          </figure>
+            <p className="mt-5 max-w-[30rem] type-tagline">{industry.note}</p>
+          </div>
 
           <div className="mt-10 flex gap-3">
             <button
@@ -343,41 +316,25 @@ const IndustryFeeds = () => {
               </div>
 
               {/* Profile and grid; scrolls inside the phone */}
-              <div className="absolute inset-x-0 bottom-0 top-[44px] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                <p className="px-4 text-center text-[13px] font-semibold">{industry.handle}</p>
-                <div className="mt-3 flex items-center gap-5 px-4">
+              <div ref={screen} className="absolute inset-x-0 bottom-0 top-[44px] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <p className="px-4 text-center text-[13px] font-semibold">{industry.name}</p>
+                <div className="mt-3 flex items-center gap-4 px-4">
                   <span
                     aria-hidden="true"
                     className="grid size-[62px] shrink-0 place-items-center rounded-full font-display text-[24px]"
-                    style={{ background: industry.tones[0][0], color: industry.tones[0][1] }}
+                    style={{ background: industry.tone[0], color: industry.tone[1] }}
                   >
-                    {industry.client[0]}
+                    {industry.name[0]}
                   </span>
-                  <dl className="flex flex-1 justify-between text-center text-[11px]">
-                    {["posts", "followers", "following"].map((label, i) => (
-                      <div key={label} className="flex flex-col-reverse">
-                        <dt className="text-black/60">{label}</dt>
-                        <dd className="text-[14px] font-semibold">{industry.stats[i]}</dd>
-                      </div>
-                    ))}
-                  </dl>
+                  <div>
+                    <p className="text-[12px] font-semibold">{industry.about}</p>
+                    <p className="text-[11px] text-black/60">Feed by Muse Method</p>
+                  </div>
                 </div>
-                <p className="mt-3 px-4 text-[11px] font-semibold">{industry.client}</p>
-                <p className="px-4 text-[11px] text-black/75">{industry.bio}</p>
-                <div aria-hidden="true" className="mt-3 grid grid-cols-2 gap-1.5 px-4 text-[11px] font-semibold">
+                <div aria-hidden="true" className="mt-4 grid grid-cols-2 gap-1.5 px-4 text-[11px] font-semibold">
                   <span className="rounded-md bg-[#0095F6] py-1.5 text-center text-white">Follow</span>
                   <span className="rounded-md bg-black/[0.06] py-1.5 text-center">Message</span>
                 </div>
-                <ul aria-hidden="true" className="mt-4 flex gap-4 px-4">
-                  {industry.highlights.map((label, i) => (
-                    <li key={label} className="flex flex-col items-center gap-1 text-[10px]">
-                      <span className="size-[50px] rounded-full border border-black/15 p-[3px]">
-                        <span className="block size-full rounded-full" style={{ background: industry.tones[i % 3][0] }} />
-                      </span>
-                      {label}
-                    </li>
-                  ))}
-                </ul>
                 <div aria-hidden="true" className="mt-3 flex justify-center border-b border-black/10">
                   <svg viewBox="0 0 24 24" className="mb-2 w-5 fill-none stroke-black">
                     <path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18" strokeWidth="1.5" />
@@ -386,10 +343,9 @@ const IndustryFeeds = () => {
 
                 <ul className="grid grid-cols-3 gap-[2px]">
                   {industry.posts.map((item, i) => {
-                    const [bg, fg] = industry.tones[i % 3];
-                    const flipped = !plan && Boolean(item.photo);
+                    const flipped = !showPlan;
                     return (
-                      <li key={`${current}-${item.pillar}`} className="relative aspect-[3/4] [perspective:700px]">
+                      <li key={`${current}-${i}`} className={`relative ${industry.aspect} [perspective:700px]`}>
                         <div
                           className="relative size-full transition-transform duration-700 ease-[cubic-bezier(0.3,0.7,0.2,1)] [transform-style:preserve-3d] motion-reduce:transition-none"
                           style={{
@@ -397,45 +353,33 @@ const IndustryFeeds = () => {
                             transitionDelay: `${i * 80}ms`,
                           }}
                         >
-                          {/* The plan: a content pillar in the brand's colours */}
-                          <div
-                            aria-hidden={flipped}
-                            className="absolute inset-0 flex flex-col items-center justify-center px-1 text-center [backface-visibility:hidden]"
-                            style={{ background: bg, color: fg }}
-                          >
-                            <span className="text-[9px] font-semibold uppercase leading-tight tracking-[0.08em]">
-                              {item.pillar}
-                            </span>
-                            {item.day && (
-                              <span
-                                className={`mt-1.5 text-[8px] uppercase tracking-[0.1em] transition-opacity duration-500 ${
-                                  plan ? "opacity-0" : "opacity-80"
-                                }`}
-                              >
-                                Scheduled &middot; {item.day}
-                              </span>
-                            )}
-                          </div>
-                          {/* The feed: the real post */}
-                          {item.photo && (
-                            <button
-                              type="button"
-                              tabIndex={flipped ? 0 : -1}
-                              aria-hidden={!flipped}
-                              aria-label={`Open the ${item.pillar.toLowerCase()} post`}
-                              onClick={() => setOpen(i)}
-                              className="absolute inset-0 cursor-pointer overflow-hidden bg-black/10 [backface-visibility:hidden] [transform:rotateY(180deg)]"
+                          {/* The plan: Amija's pillar tile for this post */}
+                          {item.plan && (
+                            <div
+                              aria-hidden={flipped}
+                              className="absolute inset-0 overflow-hidden bg-black/5 [backface-visibility:hidden]"
                             >
-                              <Image loader={unsplash} src={item.photo} alt="" fill sizes="100px" className="object-cover" />
-                            </button>
+                              <Image src={item.plan} alt="" fill sizes="100px" className="object-cover" />
+                            </div>
                           )}
+                          {/* The feed: the real post */}
+                          <button
+                            type="button"
+                            tabIndex={flipped ? 0 : -1}
+                            aria-hidden={!flipped}
+                            aria-label={item.pillar ? `Open the ${item.pillar.toLowerCase()} post` : `Open post ${i + 1}`}
+                            onClick={() => setOpen(i)}
+                            className="absolute inset-0 cursor-pointer overflow-hidden bg-black/10 [backface-visibility:hidden] [transform:rotateY(180deg)]"
+                          >
+                            <Image src={item.photo} alt="" fill sizes="100px" className="object-cover" />
+                          </button>
                         </div>
                       </li>
                     );
                   })}
                 </ul>
                 <p aria-hidden="true" className="py-6 text-center text-[10px] text-black/40">
-                  {industry.handle}
+                  {industry.name}
                 </p>
               </div>
 
@@ -463,30 +407,38 @@ const IndustryFeeds = () => {
                       <span
                         aria-hidden="true"
                         className="grid size-7 place-items-center rounded-full font-display text-[12px]"
-                        style={{ background: industry.tones[0][0], color: industry.tones[0][1] }}
+                        style={{ background: industry.tone[0], color: industry.tone[1] }}
                       >
-                        {industry.client[0]}
+                        {industry.name[0]}
                       </span>
-                      <span className="text-[11px] font-semibold">{industry.handle}</span>
+                      <span className="text-[11px] font-semibold">{industry.name}</span>
                     </div>
-                    <div className="relative aspect-[4/5] bg-black/5">
-                      <Image loader={unsplash} src={post.photo} alt={`${industry.client}: ${post.pillar} post`} fill sizes="280px" className="object-cover" />
+                    <div className={`relative ${industry.aspect} bg-black/5`}>
+                      <Image
+                        src={post.photo}
+                        alt={`${industry.name}: ${post.pillar ? `${post.pillar.toLowerCase()} post` : `post ${open + 1}`}`}
+                        fill
+                        sizes="280px"
+                        className="object-cover"
+                      />
                     </div>
                     <div aria-hidden="true" className="flex gap-3 px-3 pt-2.5">
                       <svg viewBox="0 0 24 24" className="w-5 fill-none stroke-black"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" strokeWidth="1.6" /></svg>
                       <svg viewBox="0 0 24 24" className="w-5 fill-none stroke-black"><path d="M20 12a8 8 0 1 1-3.2-6.4L20 4l-.8 4" strokeWidth="1.6" /></svg>
                       <svg viewBox="0 0 24 24" className="w-5 fill-none stroke-black"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" strokeWidth="1.6" /></svg>
                     </div>
-                    <p className="px-3 pt-2 pb-6 text-[11px] leading-[1.5]">
-                      <span className="font-semibold">{industry.handle}</span> {post.caption}
-                    </p>
+                    {post.pillar && (
+                      <p className="px-3 pt-2 pb-6 text-[11px] leading-[1.5]">
+                        <span className="font-semibold">Content pillar:</span> {post.pillar}
+                      </p>
+                    )}
                   </>
                 )}
               </div>
             </div>
           </div>
 
-          {/* The plan or the feed */}
+          {/* The plan or the feed (feeds without a plan show the feed) */}
           <div role="group" aria-label="Show" className="mt-6 grid grid-cols-2 border border-dark/40">
             {[
               ["The plan", true],
@@ -495,10 +447,11 @@ const IndustryFeeds = () => {
               <button
                 key={label}
                 type="button"
-                aria-pressed={plan === value}
+                disabled={value && !hasPlan}
+                aria-pressed={showPlan === value}
                 onClick={() => view(value)}
-                className={`cursor-pointer py-3 font-body text-[11px] font-medium uppercase tracking-wider transition-colors duration-300 motion-reduce:transition-none ${
-                  plan === value ? "bg-deep text-light" : "hover:bg-white"
+                className={`cursor-pointer py-3 font-body text-[11px] font-medium uppercase tracking-wider transition-colors duration-300 disabled:cursor-default disabled:text-dark/35 motion-reduce:transition-none ${
+                  showPlan === value ? "bg-deep text-light" : "hover:bg-white disabled:hover:bg-transparent"
                 }`}
               >
                 {label}

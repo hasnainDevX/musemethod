@@ -16,11 +16,18 @@ import Button from "./Button";
 
 const words = ["remembered", "chosen", "trusted", "seen"];
 
-// SAMPLE COPY: made-up client words so the page reads as finished. Swap in
-// real ones (with each client's OK) before the site goes live.
+// Real client words, sent by Amija on 18 Dec 2026, trimmed to whole
+// sentences (Mildred's second one drops its opening clause). Each page uses
+// different sentences, so no line repeats where two sections meet.
 const messages = [
-  "I haven't opened Instagram on my phone all week and I honestly love it. Thank you for handling everything so beautifully.",
-  "We had three new clients walk in this week, and every one of them said they found us on Instagram.",
+  {
+    text: "I appreciated her creativity, fresh perspective, and the thought she put into developing my personal brand and content strategy.",
+    name: "Mildred Estrada",
+  },
+  {
+    text: "She made the process feel effortless, and I couldn’t be happier with how everything turned out.",
+    name: "Niya’s Takeout",
+  },
 ];
 
 // Gold brush stroke with ragged edges (turbulence displacement)
@@ -115,17 +122,20 @@ const WhyItMatters = () => {
 
         {/* Client messages, DM style, sliding in from each side */}
         <div className="mt-20 grid gap-8 md:mt-28 md:grid-cols-2 md:gap-x-[8%] lg:px-[6%]">
-          {messages.map((text, i) => (
+          {messages.map((message, i) => (
             <Reveal
               key={i}
               delay={i * 120}
               className={i === 0 ? "reveal-left" : "reveal-right"}
             >
-              <figure className="relative flex h-full items-center justify-center border border-dark bg-light px-10 py-14 text-center sm:px-14 lg:py-16">
+              <figure className="relative flex h-full flex-col items-center justify-center border border-dark bg-light px-10 py-14 text-center sm:px-14 lg:py-16">
                 <span aria-hidden="true" className="pointer-events-none absolute inset-[10px] border border-gold/60" />
                 <blockquote className="relative type-quote text-dark">
-                  {text}
+                  {message.text}
                 </blockquote>
+                <figcaption className="relative mt-6 type-label text-dark">
+                  {message.name}
+                </figcaption>
               </figure>
             </Reveal>
           ))}

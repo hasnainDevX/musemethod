@@ -10,24 +10,19 @@ import Button from "./Button";
 // area so the box never jumps, the client's name, and two arrow buttons.
 // Slides crossfade.
 //
-// SAMPLE COPY: the clients and words below are made-up stand-ins so the page
-// reads as finished. They are not real clients or real reviews. Swap in real
-// names and words (with each client's OK) before the site goes live.
+// Real client words, sent by Amija on 18 Dec 2026, trimmed to whole
+// sentences (Mildred's second one drops its opening clause). Each page uses
+// different sentences, so no line repeats where two sections meet.
 const testimonials = [
   {
     quote:
-      "Working with Amija felt like handing my brand to someone who already understood it. Our feed finally looks the way the studio feels when you walk in.",
-    name: "Leah M., Olive & Amara Lash Studio",
+      "She helped me look at my brand from a more strategic perspective while keeping authenticity at the center. I truly appreciated her ideas, communication, and willingness to collaborate.",
+    name: "Mildred Estrada",
   },
   {
     quote:
-      "I used to dread posting. Now there is a plan for every week, the photos are beautiful, and I have my evenings back.",
-    name: "Priya S., Maison Verelle Skincare",
-  },
-  {
-    quote:
-      "Shoot day was calm and easy, and we left with enough content for the whole season. Customers now mention our posts when they come in.",
-    name: "Simone K., The Gilded Pouch",
+      "She took my ideas and vision and turned them into something professional, organized, and easy to navigate. I truly appreciate the time, creativity, and attention to detail she put into making everything come together.",
+    name: "Niya’s Takeout",
   },
 ];
 

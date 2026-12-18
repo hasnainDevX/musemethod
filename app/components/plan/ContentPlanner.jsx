@@ -11,6 +11,9 @@ import PlanSheet from "./PlanSheet";
 import paper from "../../assets/textures/paper-fibre.jpeg";
 import weave from "../../assets/textures/canvas.png";
 import necklace from "../../assets/work/necklace-pouch.jpg";
+import bracelet from "../../assets/work/leather-pouch-bracelet.jpg";
+import pouchMarble from "../../assets/work/leather-pouch-marble.jpg";
+import pouchSunlight from "../../assets/work/leather-pouch-sunlight.jpg";
 import { stock, unsplashLoader } from "../../lib/unsplash";
 import {
   STAGES,
@@ -38,8 +41,10 @@ import {
 //    and calendar file. Below, the three ways to keep it.
 // 3. Two photos with a woven oxblood box over them (avispastudios), the
 //    call to book: content being shot.
-// The week and closing photos are Unsplash stock (lib/unsplash.js), picked
-// for the brand's warm neutrals; the hero keeps Amija's necklace shot. The
+// The fashion weeks use Amija's own leather and jewellery shoot (the same
+// shoot as her jewellery feed on the portfolio). The other weeks and the
+// closing photo are Unsplash stock (lib/unsplash.js), picked for the brand's
+// warm neutrals; the hero keeps Amija's necklace shot. The
 // one clip, by the closing photo, is from Pexels (free licence, no credit
 // needed): Artem Podrez's dropper bottle, pexels.com/video/6801666. It is
 // cut to play forward then back, and its wall is widened on the left so the
@@ -60,12 +65,13 @@ const SENTENCE_GOAL = {
 const NUMBER_WORDS = { 3: "three", 4: "four", 5: "five" };
 const WEEK_WORDS = ["one", "two", "three", "four"];
 
-// A photo over each week, from the chosen industry
+// A photo over each week, from the chosen industry: an Unsplash id, or one
+// of Amija's own photos
 const WEEK_PHOTOS = {
   // amber dropper in hard light, a serum in hand, shimmer lid, retinol among palms
   beauty: ["photo-1690200186710-44321b417257", "photo-1706419972358-028e2c713133", "photo-1633276115947-8d35f394a309", "photo-1768254636839-9a2d2619c861"],
-  // neutral knits with pampas, stacked gold rings, a pendant on a white knit, a gold chain
-  fashion: ["photo-1558769132-cb1aea458c5e", "photo-1764181237984-70ac5f211b06", "photo-1558882268-15aa056d885f", "photo-1790270951236-2d18e9c470cb"],
+  // Amija's shoot: a pouch and bracelet, the necklace, the pouch on marble and in late sun
+  fashion: [bracelet, necklace, pouchMarble, pouchSunlight],
   // latte in window light, candle and diffuser, a barista's cup, amber candles
   lifestyle: ["photo-1767426960117-34b1930b9860", "photo-1636714528228-f469eefb3eef", "photo-1770123024506-e24e3e55db31", "photo-1572726729207-a78d6feb18d7"],
   // a warm salon floor, a manicure, curls being set, lilac nails on oxblood
@@ -103,7 +109,7 @@ const Paper = ({ wash }) => (
   </div>
 );
 
-// A stock photo, or a muted looping clip, with the brand's cream inset frame
+// A photo (stock, or one of Amija's own), or a muted looping clip, with the brand's cream inset frame
 // (className sets its position). Both are decorative, so screen readers skip them.
 const Framed = ({ src, video, sizes, className = "relative", inset = "inset-3" }) => (
   <div className={`overflow-hidden ${className}`}>
@@ -120,7 +126,14 @@ const Framed = ({ src, video, sizes, className = "relative", inset = "inset-3" }
         className="absolute inset-0 size-full object-cover object-right"
       />
     ) : (
-      <Image loader={unsplashLoader} src={src} alt="" fill sizes={sizes} className="object-cover" />
+      <Image
+        loader={typeof src === "string" ? unsplashLoader : undefined}
+        src={src}
+        alt=""
+        fill
+        sizes={sizes}
+        className="object-cover"
+      />
     )}
     <div aria-hidden="true" className={`absolute border border-light/75 ${inset}`} />
   </div>
@@ -201,7 +214,7 @@ const ContentPlanner = () => {
   const plan = useMemo(() => buildPlan({ industry, goal, perWeek, start }), [industry, goal, perWeek, start]);
   const choice = `${industry}-${goal}-${perWeek}`;
   const heroWords = useHeroDrift();
-  const photos = WEEK_PHOTOS[plan.industry.id].map(stock);
+  const photos = WEEK_PHOTOS[plan.industry.id].map((photo) => (typeof photo === "string" ? stock(photo) : photo));
 
   const addToCalendar = () =>
     download(new Blob([toICS(plan)], { type: "text/calendar;charset=utf-8" }), "muse-method-content-plan.ics");
