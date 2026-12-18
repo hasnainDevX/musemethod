@@ -88,7 +88,7 @@ const ContentStyles = () => {
   return (
     <section
       aria-labelledby="styles-heading"
-      className="bg-light px-6 py-24 text-dark lg:py-section"
+      className="bg-light px-6 section-y text-dark"
     >
       <div className="mx-auto max-w-[1102px]">
         {/* Heading, paragraph, aside */}

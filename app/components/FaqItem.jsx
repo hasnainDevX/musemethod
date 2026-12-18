@@ -34,7 +34,7 @@ const FaqItem = ({ question, answer }) => {
           onClick={() => setOpen((o) => !o)}
           className="flex w-full cursor-pointer items-center justify-between gap-8 pt-9 pb-5 text-left transition-colors duration-300 hover:text-gold motion-reduce:transition-none"
         >
-          <span className="type-h3">
+          <span className="type-h3 max-md:text-[1.1875rem]">
             {question}
           </span>
           <Plus open={open} />

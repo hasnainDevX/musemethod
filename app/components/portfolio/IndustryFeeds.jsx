@@ -266,7 +266,7 @@ const IndustryFeeds = () => {
   return (
     <section
       aria-labelledby="feeds-heading"
-      className="relative overflow-hidden border-y border-black bg-white px-6 pb-24 text-dark lg:pb-section"
+      className="relative overflow-hidden border-y border-black bg-white px-6 pb-28 text-dark md:pb-36 lg:pb-section"
     >
       {/* The tags, hanging from the top edge */}
       <div className="mx-auto flex max-w-[760px] items-start justify-center gap-5 sm:gap-14">
@@ -289,7 +289,7 @@ const IndustryFeeds = () => {
           <h2 id="feeds-heading" className="mt-5 max-w-[460px] type-h2">
             One method, a feed made for your world
           </h2>
-          <p className="mt-8 max-w-[30rem] type-body">
+          <p className="mt-12 max-w-[30rem] type-body">
             Choose a tag. Each feed starts as a plan of content pillars in the
             brand&apos;s own colours, then becomes the posts its audience
             sees. Tap a post to read the caption I wrote.

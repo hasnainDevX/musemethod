@@ -1,19 +1,18 @@
 import Image from "next/image";
 import Reveal from "./Reveal";
 import RotatingWord from "./RotatingWord";
-import photoBack from "../assets/team/amija-portrait.jpg";
-import photoFront from "../assets/team/amija-laptop.jpg";
 import limestone from "../assets/textures/limestone.png";
 import Button from "./Button";
 
 // "Why it matters", modelled on septembersocialmedia.com (measured at 1366px):
 // - the whole section in ONE colour (oxblood on cream); gold only on the swash
 // - Bodoni Moda (type-h2 / type-h3): statement and lead; Montserrat body
-// - a typing word on its own line, an overlapping photo pair (the front one in
-//   a cream mat with a gold hairline, the brand frame; nothing tilted),
-//   a brush swash bleeding off the right edge, an uppercase paragraph with a
-//   bold phrase, and two client quotes on cream cards sliding in from the sides.
-// Photos are stand-ins until Amija sends more; all copy is draft.
+// - a typing word on its own line, then words only: the lead on the left,
+//   the detail with a bold phrase and the button on the right, a brush swash
+//   bleeding off the right edge, and two client quotes on cream cards sliding
+//   in from the sides. No photos: Amija appears further down, in "Hi, I'm
+//   Amija", so this section stays about the visitor's brand.
+// All copy is draft.
 
 const words = ["remembered", "chosen", "trusted", "seen"];
 
@@ -62,7 +61,7 @@ const WhyItMatters = () => {
         />
         <div className="absolute inset-0 bg-white/70" />
       </div>
-      <div className="mx-auto max-w-[90rem] px-6 py-24 sm:px-10 md:px-14 md:py-section lg:px-20">
+      <div className="mx-auto max-w-[90rem] px-6 section-y sm:px-10 md:px-14 lg:px-20">
         {/* Statement with the typing word on its own line */}
         <Reveal>
           <h2 className="mx-auto max-w-[15em] text-center type-h2">
@@ -71,36 +70,12 @@ const WhyItMatters = () => {
           </h2>
         </Reveal>
 
-        <div className="relative mt-12 grid items-center gap-y-16 lg:mt-6 lg:grid-cols-12 lg:gap-x-10">
+        {/* The lead on the left, the detail and button on the right */}
+        <div className="relative mt-14 grid gap-y-8 lg:mt-20 lg:grid-cols-12 lg:gap-x-10">
           {/* Brush swash, bleeding off the right edge of the screen */}
-          <Swash id="swash-desktop" className="pointer-events-none absolute right-[calc(50%-50vw)] top-[6%] hidden h-10 w-[38%] text-gold lg:block" />
+          <Swash id="swash-desktop" className="pointer-events-none absolute right-[calc(50%-50vw)] top-0 hidden h-10 w-[38%] text-gold lg:block" />
 
-          {/* Photo pair: back photo, then the matted photo overlapping it */}
-          <Reveal className="relative mx-auto aspect-[6/7] w-full max-w-[30rem] lg:col-span-5 lg:max-w-none">
-            <div className="absolute left-0 top-0 aspect-[4/5] w-[56%] overflow-hidden bg-dark">
-              <Image
-                src={photoBack}
-                alt="Amija Wento at work"
-                fill
-                sizes="(min-width: 1024px) 22vw, 50vw"
-                className="object-cover object-top"
-              />
-            </div>
-            <div className="absolute bottom-0 right-[2%] w-[58%] border border-gold/60 bg-light p-[10px]">
-              <div className="relative aspect-[4/5] overflow-hidden bg-dark">
-                <Image
-                  src={photoFront}
-                  alt="Amija Wento with her laptop"
-                  fill
-                  sizes="(min-width: 1024px) 24vw, 55vw"
-                  className="object-cover object-top"
-                />
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Lead + body, all in the one colour */}
-          <Reveal delay={150} className="lg:col-span-6 lg:col-start-7 lg:pt-24">
+          <Reveal className="lg:col-span-6 lg:pt-20">
             {/* Mobile/tablet: the swash sits above the lead, bleeding right */}
             <Swash
               id="swash-mobile"
@@ -113,7 +88,10 @@ const WhyItMatters = () => {
                 quiet, lasting difference.
               </em>
             </p>
-            <div className="mt-10 max-w-[34rem] space-y-6 type-body">
+          </Reveal>
+
+          <Reveal delay={150} className="lg:col-span-5 lg:col-start-8 lg:pt-20">
+            <div className="max-w-[34rem] space-y-6 type-body">
               <p>
                 Sometimes that looks like three new clients walking through the
                 door in a single week. Other times, it&rsquo;s the relief of not
@@ -129,7 +107,7 @@ const WhyItMatters = () => {
                 showing up feels easier and true to your brand.
               </p>
             </div>
-            <Button href="/services" className="mt-12">
+            <Button href="/services" className="mt-10">
               See what&apos;s possible
             </Button>
           </Reveal>

@@ -104,7 +104,7 @@ const ContentFunnel = () => {
           <h2 id="funnel-heading" className="mt-5 type-h2">
             From scroll to sale
           </h2>
-          <p className="mt-8 max-w-[32rem] type-body text-light/85">
+          <p className="mt-12 max-w-[32rem] type-body text-light/85">
             Every post has a job. Some reach new people, some earn their
             trust, and some invite them to book. This is how a feed turns a
             stranger into a client.

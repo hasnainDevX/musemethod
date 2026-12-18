@@ -9,7 +9,9 @@ import portrait from "../assets/team/amija-laptop.jpg";
 //     and the rule along the bottom.
 //   - Soul Coast "Meet Camille" (measured at 1366px): a 429 x 582 portrait,
 //     a tilted two-strip film roll over its bottom corner, then a 508px text
-//     column (italic "Meet" line, serif heading, 14px body, button).
+//     column (italic "Meet" line, serif heading, 14px body, button). Below
+//     about 1180px the gap and both columns shrink so the text stays on
+//     screen; from 1366px it is the measured layout.
 //   - Just Psalm: a hand-drawn underline under one key phrase.
 // The film frames are tiny looping clips of Amija at work.
 
@@ -96,7 +98,7 @@ const Intro = () => {
         </div>
       </div>
 
-      <div className="mx-auto px-6 py-24 md:py-section lg:grid lg:grid-cols-[429px_508px] lg:items-start lg:justify-center lg:gap-x-[159px] lg:px-10">
+      <div className="mx-auto px-6 section-y lg:grid lg:grid-cols-[minmax(0,429px)_minmax(0,508px)] lg:items-start lg:justify-center lg:gap-x-[clamp(48px,11.6vw,159px)] lg:px-10">
         {/* Portrait + film strip */}
         <Reveal className="relative w-[72%] max-w-[429px] lg:w-full">
           <div className="relative aspect-[429/582]">

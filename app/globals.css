@@ -14,7 +14,7 @@
   /* Spacing rhythm (8px base): tight inside a group, wide between groups. */
   --spacing-tight: 1.75rem;   /* 28px: body -> its link */
   --spacing-group: 6.5rem;    /* 104px: headline -> body */
-  --spacing-section: 10rem;   /* 160px: section padding on desktop */
+  --spacing-section: 11.5rem; /* 184px: section padding on desktop */
 
   /* Each half of the marquee track is ~3450px; 135s keeps the same slow pace as before (~26px/s). */
   --animate-marquee: marquee 135s linear infinite;
@@ -56,6 +56,7 @@
 
 /* Big statements, page intros and closing lines: 40 / 48 / 60px */
 @utility type-display {
+  text-wrap: balance;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 2.5rem;
@@ -69,6 +70,7 @@
    mix", numbers): 18 / 20px, so they sit under a title instead of
    competing with it. Client words use type-quote. */
 @utility type-tagline {
+  text-wrap: balance;
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
@@ -79,6 +81,7 @@
 
 /* Section headings: 30 / 34 / 40px (the size the reference sites use) */
 @utility type-h2 {
+  text-wrap: balance;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 1.875rem;
@@ -90,6 +93,7 @@
 
 /* Card, item and question titles: 22 / 24px */
 @utility type-h3 {
+  text-wrap: balance;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 1.375rem;
@@ -99,6 +103,7 @@
 
 /* Quotes and italic asides: 22 / 26px Bodoni italic */
 @utility type-quote {
+  text-wrap: balance;
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
@@ -109,6 +114,7 @@
 
 /* Lead paragraph under a heading: 18 / 20px */
 @utility type-lead {
+  text-wrap: pretty;
   font-family: var(--font-body);
   font-weight: 300;
   font-size: 1.125rem;
@@ -118,6 +124,7 @@
 
 /* Paragraphs: 16 / 17px */
 @utility type-body {
+  text-wrap: pretty;
   font-family: var(--font-body);
   font-weight: 300;
   font-size: 1rem;
@@ -135,20 +142,20 @@
   text-transform: uppercase;
 }
 
-/* Section spacing on every page: 96 / 128 / 160px top and bottom,
+/* Section spacing on every page: 112 / 144 / 184px top and bottom,
    24 / 40 / 64px at the sides. */
 @utility section-y {
-  padding-block: 6rem;
-  @media (width >= 48rem) { padding-block: 8rem; }
+  padding-block: 7rem;
+  @media (width >= 48rem) { padding-block: 9rem; }
   @media (width >= 64rem) { padding-block: var(--spacing-section); }
 }
 /* A white or cream box of words over a photo (testimonials, calls to
-   action): 64 / 80 / 88px above and below, 28 / 64 / 80px at the sides, so
+   action): 72 / 96 / 104px above and below, 32 / 72 / 96px at the sides, so
    the box frames the words instead of crowding them. */
 @utility panel-pad {
-  padding: 4rem 1.75rem;
-  @media (width >= 48rem) { padding: 5rem 4rem; }
-  @media (width >= 64rem) { padding: 5.5rem 5rem; }
+  padding: 4.5rem 2rem;
+  @media (width >= 48rem) { padding: 6rem 4.5rem; }
+  @media (width >= 64rem) { padding: 6.5rem 6rem; }
 }
 @utility section-x {
   padding-inline: 1.5rem;

@@ -25,7 +25,7 @@ const ServicesCta = () => {
         >
           Ready to be seen for what your brand offers?
         </h2>
-        <p className="mx-auto mt-7 max-w-[420px] type-body">
+        <p className="mx-auto mt-10 max-w-[420px] type-body">
           Start with a free discovery call, and I will help you find the
           package that fits your brand.
         </p>

@@ -13,6 +13,13 @@ import ClosingCta from "./components/ClosingCta";
 import Footer from "./components/Footer";
 import Preloader from "./components/Preloader";
 
+// Home follows the questions a visitor asks in turn: is this for me (hero,
+// client types), what changes for my brand (WhyItMatters), what can you do
+// (Services), how does it work (Process), has it worked for brands like mine
+// (Testimonials), who will I work with (Intro, the one section about
+// Amija), what do you stand for (Philosophy), what else should I know
+// (services strip, FAQ), then the closing call to action.
+
 export default function Home() {
   return (
     <>
@@ -25,9 +32,9 @@ export default function Home() {
         <WhyItMatters />
         <Services />
         <Process />
-        <Philosophy />
-        <Intro />
         <Testimonials />
+        <Intro />
+        <Philosophy />
         <ServicesMarquee />
         <Faq />
         <ClosingCta />

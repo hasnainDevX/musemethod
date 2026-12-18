@@ -30,7 +30,7 @@ const Hero = () => {
 
         {/* Center Content */}
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-5 pb-16 text-center">
-          <h1 className="font-display text-5xl font-normal leading-tight tracking-tight text-light">
+          <h1 className="font-display text-[2.5rem] font-normal leading-tight tracking-tight text-light md:text-5xl">
             For The Brands Who Want More
           </h1>
 

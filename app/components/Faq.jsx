@@ -59,7 +59,7 @@ const Faq = () => {
         </h2>
       </Reveal>
 
-      <div className="mx-auto mt-10 max-w-[960px] md:mt-14">
+      <div className="mx-auto mt-14 max-w-[960px] md:mt-20">
         {faqs.map((item) => (
           <FaqItem key={item.q} question={item.q} answer={item.a} />
         ))}

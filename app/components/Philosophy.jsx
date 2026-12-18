@@ -28,7 +28,7 @@ const Philosophy = () => {
   return (
     <section
       aria-labelledby="philosophy-heading"
-      className="relative bg-deep px-6 py-24 text-light md:py-section"
+      className="relative bg-deep px-6 section-y text-light"
     >
       <div className="mx-auto max-w-[1140px] md:grid md:grid-cols-[minmax(0,440px)_minmax(0,560px)] md:justify-center md:gap-x-[clamp(48px,10vw,140px)]">
         <div className="relative">

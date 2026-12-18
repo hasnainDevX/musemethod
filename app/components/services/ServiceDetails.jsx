@@ -114,7 +114,7 @@ const ServiceDetails = () => {
               >
                 {offer.title}
               </h2>
-              <p className="mt-5 type-body">
+              <p className="mt-7 type-body">
                 {offer.body}
               </p>
               <ul className="mt-[30px] max-w-[340px] border-b border-dark">

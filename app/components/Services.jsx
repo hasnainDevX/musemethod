@@ -48,7 +48,7 @@ const Services = () => {
       className="relative scroll-mt-20 border-t border-black bg-white text-dark"
     >
       {/* 1. Service cards (Brand & Bloom layout) */}
-      <div className="border-t border-dark px-6 py-24 lg:px-16 lg:py-section">
+      <div className="border-t border-dark px-6 section-y lg:px-16">
         <Reveal className="text-center">
           <p className="type-label">
             Services

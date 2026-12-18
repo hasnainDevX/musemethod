@@ -38,7 +38,7 @@ const SoundLikeYou = () => {
   return (
     <section
       aria-labelledby="sound-heading"
-      className="border-t border-black bg-white px-6 py-24 text-dark lg:py-section"
+      className="border-t border-black bg-white px-6 section-y text-dark"
     >
       <div className="mx-auto max-w-[1041px]">
         <Reveal>
@@ -48,7 +48,7 @@ const SoundLikeYou = () => {
           >
             You don&apos;t need to be &ldquo;good at Instagram.&rdquo;
           </h2>
-          <p className="mt-10 text-center type-tagline lg:mt-6">
+          <p className="mt-10 text-center type-tagline">
             Muse Method is for business owners who&hellip;
           </p>
         </Reveal>

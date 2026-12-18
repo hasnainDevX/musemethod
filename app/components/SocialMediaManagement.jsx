@@ -14,7 +14,7 @@ const SocialMediaManagement = () => {
   return (
     <section
       aria-labelledby="smm-heading"
-      className="bg-light px-6 py-24 text-dark lg:px-[3vw] lg:py-section"
+      className="bg-light px-6 section-y text-dark lg:px-[3vw]"
     >
       <Reveal>
         <h2
