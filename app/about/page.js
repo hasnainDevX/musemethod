@@ -18,6 +18,7 @@ export const metadata = {
   title: "About | Muse Method",
   description:
     "I'm Amija Wento, the strategist behind Muse Method: social media management and content for beauty, fashion and lifestyle brands.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

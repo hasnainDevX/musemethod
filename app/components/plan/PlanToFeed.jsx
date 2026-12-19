@@ -15,7 +15,6 @@ import feedGrid from "../../assets/clients/skincare-feed.jpg";
 // on 17 Dec, with a plan and its feed as the before and after.
 // Drag the handle or anywhere on the grid (vertical swipes still scroll the
 // page on phones), or focus the handle and use the arrow keys.
-// Draft copy, for the final copy pass.
 
 const clamp = (n) => Math.min(100, Math.max(0, n));
 

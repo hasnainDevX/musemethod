@@ -12,8 +12,7 @@ import { useEffect, useRef, useState } from "react";
 // thinking, the job the content does, what we post there and which of our
 // services covers it. Choosing a layer jumps to it and the loop carries on
 // from there; it only pauses while a keyboard user is on a layer. With
-// reduced motion the dots are hidden and nothing steps on its own. Draft
-// copy, for the final copy pass.
+// reduced motion the dots are hidden and nothing steps on its own.
 
 const stages = [
   {

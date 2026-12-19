@@ -12,7 +12,7 @@ import bodyLotion from "../../assets/work/body-lotion-flower.jpg";
 // on the right; 02 has a 257x412 clip with its text beside it; 03 to 05 sit
 // in a row of three 257x412 clips with their text underneath. Every number
 // is a small italic over its media. Real client photos and Amija's own
-// footage only. Draft copy, for the final copy pass.
+// footage only.
 
 const Clip = ({ src, poster, label, className = "" }) => (
   <div className={`relative aspect-[257/412] overflow-hidden bg-dark ${className}`}>

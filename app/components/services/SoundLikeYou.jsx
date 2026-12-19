@@ -8,7 +8,6 @@ import Reveal from "../Reveal";
 // pastels) with the gold hairline frame, a gold italic numeral and cream
 // Montserrat lines. An italic aside, a small caption and a centred closing
 // line finish it.
-// Draft copy, for the final copy pass.
 
 const columns = [
   {

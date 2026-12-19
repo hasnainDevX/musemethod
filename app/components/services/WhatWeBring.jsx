@@ -6,7 +6,6 @@ import TypedLines from "./TypedLines";
 // package row (measured at 1366px): a small caps label, then four centred
 // lines in the brand's display serif (type-display), each with one word in
 // italic, typed in one after another.
-// Draft copy, for the final copy pass.
 
 const lines = [
   [{ text: "Thoughtful", italic: true }, { text: " Strategy" }],

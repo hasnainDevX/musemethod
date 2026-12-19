@@ -8,7 +8,6 @@
 // each week moves people one step closer to a booking. Nothing is random:
 // the same choices always give the same plan.
 //
-// Draft copy, for the final copy pass.
 
 export const STAGES = [
   {

@@ -9,7 +9,7 @@ import Parallax from "../Parallax";
 // (theirs is about a third black), with a two-line 81px serif title in
 // capitals centred on it and a 20px spaced-capitals link with an underline
 // 40px below. The photo drifts inside the panel as the page scrolls
-// (Parallax.jsx). Draft copy.
+// (Parallax.jsx).
 
 const PortfolioClosing = () => {
   return (

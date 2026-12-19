@@ -15,6 +15,7 @@ export const metadata = {
   title: "Book a Discovery Call | Muse Method",
   description:
     "Book a free discovery call with Muse Method: social media management and content for beauty, fashion and lifestyle brands.",
+  alternates: { canonical: "/booking" },
 };
 
 export default function BookingPage() {

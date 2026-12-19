@@ -52,7 +52,6 @@ import {
 // needed): Artem Podrez's dropper bottle, pexels.com/video/6801666. It is
 // cut to play forward then back, and its wall is widened on the left so the
 // bottle sits in the half the oxblood box leaves clear.
-// Draft copy, for the final copy pass.
 
 const SENTENCE_INDUSTRY = {
   beauty: "beauty & skincare",
@@ -383,7 +382,7 @@ const ContentPlanner = () => {
             </div>
             <div aria-hidden="true" className="pointer-events-none absolute inset-3 border border-gold/60" />
             <h2 id="plan-cta-heading" className="type-h2">
-              Rather I made them <span className="italic">for you?</span>
+              Would you rather I made them <span className="italic">for you?</span>
             </h2>
             <Button href="/booking" tone="dark" className="mt-10">
               Book a discovery call

@@ -20,7 +20,6 @@ import logoMark from "../assets/brand/logo-mark.png";
 // email address so the audit has somewhere to go. Until the keys are set,
 // it opens the visitor's email app with the request written out instead,
 // like the booking form.
-// Draft copy, for the final copy pass.
 
 const EMAIL = "musemethod.manager@gmail.com";
 const KEY = "mm-audit-popup";

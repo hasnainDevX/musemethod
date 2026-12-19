@@ -12,6 +12,13 @@ import ClosingCta from "./components/ClosingCta";
 import Footer from "./components/Footer";
 import Preloader from "./components/Preloader";
 
+export const metadata = {
+  title: "Muse Method | Social Media Management for Beauty, Fashion and Lifestyle Brands",
+  description:
+    "I'm Amija Wento. I plan, create and run Instagram for beauty, fashion and lifestyle brands, so your feed looks like your brand and brings in clients.",
+  alternates: { canonical: "/" },
+};
+
 // Home follows the questions a visitor asks in turn: is this for me (hero,
 // client types), what changes for my brand (WhyItMatters), what can you do
 // (Services), how does it work (Process), has it worked for brands like mine

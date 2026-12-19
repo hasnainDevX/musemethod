@@ -12,6 +12,7 @@ export const metadata = {
   title: "Plan Your Next Four Weeks | Muse Method",
   description:
     "A free four-week Instagram content plan for beauty, fashion and lifestyle businesses. Add it to your calendar, save it as a PDF or share it as a story.",
+  alternates: { canonical: "/plan" },
 };
 
 export default function PlanPage() {

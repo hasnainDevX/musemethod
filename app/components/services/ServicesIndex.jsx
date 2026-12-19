@@ -17,7 +17,6 @@ import marble from "../../assets/work/leather-pouch-marble.jpg";
 // from the expanding-panel services lists in Awwwards and Framer galleries,
 // with the brand's own moves: paper texture, Bodoni italic numbers, hairline
 // titles, the double frame. Below 1024px the panels stack and open on tap.
-// Draft copy, for the final copy pass.
 
 const items = [
   {

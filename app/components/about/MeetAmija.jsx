@@ -14,7 +14,6 @@ import laptop from "../../assets/team/amija-laptop.jpg";
 // on both sides of it (LNC Studio's about line, TextMarquee), and the text
 // starts below it. The right photo shows from 1280px; below 1024px both
 // photos sit side by side, staggered, above the words.
-// Draft copy, for the copy pass.
 
 const points = [
   "A clear strategy before a single post goes out",

@@ -24,6 +24,7 @@ export const metadata = {
   title: "Portfolio | Muse Method",
   description:
     "Selected work from Muse Method: social media strategy, content shoots and management for beauty, fashion and lifestyle brands.",
+  alternates: { canonical: "/portfolio" },
 };
 
 export default function PortfolioPage() {

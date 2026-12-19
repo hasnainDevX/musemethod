@@ -134,7 +134,11 @@ const Footer = () => {
 
       <div className="mt-[5px] flex min-h-[41px] items-center justify-center bg-light px-4 text-center font-body text-[8px] font-medium uppercase leading-[12.6px] tracking-[0.14em] text-dark">
         <p>
-          All rights reserved. Muse Method Agency &copy; {YEAR} &nbsp;|&nbsp; Website by Hasnain Webstudio
+          All rights reserved. Muse Method Agency &copy; {YEAR} &nbsp;|&nbsp;{" "}
+          <Link href="/privacy" className="underline-offset-2 transition-colors duration-300 hover:text-deep hover:underline motion-reduce:transition-none">
+            Privacy policy
+          </Link>{" "}
+          &nbsp;|&nbsp; Website by Hasnain Webstudio
         </p>
       </div>
     </footer>

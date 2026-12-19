@@ -6,7 +6,7 @@ import Button from "../Button";
 // the top, an 857px white box with a 1px rule: a two-line 40px serif
 // heading, a 17px line and an outlined button. The photo is Amija at her
 // laptop, cropped to her hand on the keys, since this band is about the
-// first conversation. Draft copy.
+// first conversation.
 
 const WorkCta = () => {
   return (

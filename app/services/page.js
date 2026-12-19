@@ -20,6 +20,7 @@ export const metadata = {
   title: "Services | Muse Method",
   description:
     "Social media management, done-for-you content, content shoots, strategy and audits for beauty, fashion and lifestyle brands.",
+  alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {

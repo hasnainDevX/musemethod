@@ -8,7 +8,7 @@ import portrait from "../../assets/team/amija-portrait.jpg";
 // two-line heading centred 90px from the top, its last word in capitals;
 // three 356x469 frames 20px apart, the middle one a clip, rising under the
 // heading's second line by 39px; then a 15px capitals line and a solid
-// oxblood button. Draft copy, for the final copy pass.
+// oxblood button.
 
 const AboutIntro = () => {
   return (

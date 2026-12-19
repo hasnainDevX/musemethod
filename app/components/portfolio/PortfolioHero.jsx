@@ -19,7 +19,7 @@ import swimwear from "../../assets/work/sunscreen-swimwear.jpg";
 // loop (theirs moves ~71px a second; 14 photos x 268px in 53s matches it).
 // Below it, a 28px light serif statement on the left with one word in
 // italics, and 170px lower on the right a 16px paragraph and an outlined
-// button with an arrow. Real Muse Method shoot photos only. Draft copy.
+// button with an arrow. Real Muse Method shoot photos only.
 
 const photos = [
   { src: brewBox, alt: "An iced latte held up in front of a coffee shop sign" },
