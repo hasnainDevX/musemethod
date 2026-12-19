@@ -8,6 +8,7 @@ import Reveal from "../Reveal";
 import Parallax from "../Parallax";
 import ShareDialog from "./ShareDialog";
 import PlanSheet from "./PlanSheet";
+import PlanToFeed from "./PlanToFeed";
 import paper from "../../assets/textures/paper-fibre.jpeg";
 import weave from "../../assets/textures/canvas.png";
 import necklace from "../../assets/work/necklace-pouch.jpg";
@@ -39,7 +40,9 @@ import {
 //    side by side, each under a photo from the chosen industry, a post
 //    per row: day, format, title, stage. The ideas themselves go in the PDF
 //    and calendar file. Below, the three ways to keep it.
-// 3. Two photos with a woven oxblood box over them (avispastudios), the
+// 3. From plan to feed (PlanToFeed): one of Amija's real plans over the
+//    feed it became, with a handle to drag between them.
+// 4. Two photos with a woven oxblood box over them (avispastudios), the
 //    call to book: content being shot.
 // The fashion weeks use Amija's own leather and jewellery shoot (the same
 // shoot as her jewellery feed on the portfolio). The other weeks and the
@@ -364,7 +367,10 @@ const ContentPlanner = () => {
         </div>
       </section>
 
-      {/* 3. Two photos, a woven oxblood box over them */}
+      {/* 3. A real plan and the feed it became */}
+      <PlanToFeed />
+
+      {/* 4. Two photos, a woven oxblood box over them */}
       <section aria-labelledby="plan-cta-heading" className="relative isolate bg-white px-6 section-y">
         <div className="relative mx-auto max-w-[1200px]">
           <div className="grid grid-cols-2 gap-3 sm:gap-5">

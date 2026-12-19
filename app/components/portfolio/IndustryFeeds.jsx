@@ -243,8 +243,9 @@ const IndustryFeeds = () => {
 
   return (
     <section
+      id="feeds"
       aria-labelledby="feeds-heading"
-      className="relative overflow-hidden border-y border-black bg-white px-6 pb-28 text-dark md:pb-36 lg:pb-section"
+      className="relative scroll-mt-[var(--nav-h,0px)] overflow-hidden border-y border-black bg-white px-6 pb-28 text-dark md:pb-36 lg:pb-section"
     >
       {/* The tags, hanging from the top edge */}
       <div className="mx-auto flex max-w-[760px] items-start justify-center gap-2 sm:gap-5 md:gap-8">
