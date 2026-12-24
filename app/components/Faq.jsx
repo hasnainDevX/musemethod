@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     q: "How much do your services cost?",
-    a: "Done-for-you content starts at $225, content strategy at $250, brand strategy at $300 and social media management at $425 a month. Instagram audits are around $75 and consulting calls around $55.",
+    a: "Done-for-you content starts at $225, content strategy at $275, brand strategy at $350 and social media management at $525 a month. Instagram audits are around $75 and consulting calls around $55.",
   },
   {
     q: "Do I need to film my own content?",

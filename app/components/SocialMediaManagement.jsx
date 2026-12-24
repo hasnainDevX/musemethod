@@ -56,7 +56,7 @@ const SocialMediaManagement = () => {
             monthly content calendar, three posts a week, stories, captions,
             engagement with your audience and a monthly report with a
             walk-through call, so your feed communicates what your brand
-            offers while you run the business. Packages start at $425 a
+            offers while you run the business. Packages start at $525 a
             month.
           </p>
           <Button href="/booking" className="mt-8">

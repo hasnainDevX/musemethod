@@ -180,10 +180,12 @@ Also from his earlier references: space, strong typography, high-quality imagery
 
 Done: titles and descriptions, favicon and icons, link previews, sitemap and robots, 404 page, privacy page, lighter videos, Elfsight widget `55007c4f-6e67-4e86-b3c7-734e9d055faf` (in Muhammad's account), EmailJS keys in `.env.local` (24 Dec 2026; still to add on Vercel).
 
+Amija's answers (her email, 23 Dec 2026):
+- The skincare and haircare items are sample content for her UGC portfolio, not a client. The jewellery and leather pouch content was free UGC she made for Slide Jewelry. The Portfolio feeds say so.
+- The phone number +1 480 252 5744 is published (footer).
+- Prices from her Canva "Pricing and service guide" (24 Dec 2026): management from $525 a month, done-for-you from $225, content strategy from $275, brand strategy from $350, Instagram audit about $75, consulting call about $55. UGC from her "Content Shoot Service Guide": videos from $125, photos from $75.
+
 Waiting on Amija:
-- whether the skincare and jewellery feeds are real clients, their names, and the leather brand's name
-- whether the prices are current: management from $425 a month, done-for-you from $225, UGC videos from $125, UGC photos from $75
-- whether to publish +1 480 252 5744
 - reading the privacy page
 
 The footer year is fixed at 2026. Change it if launch is in 2027.

@@ -17,7 +17,7 @@ const offers = [
   {
     id: "management",
     title: "Social Media Management",
-    body: "Your Instagram, planned, created and run for you, so your feed communicates what your brand offers while you run the business. Packages start at $425 a month.",
+    body: "Your Instagram, planned, created and run for you, so your feed communicates what your brand offers while you run the business. Packages start at $525 a month.",
     includes: [
       "Social media strategy",
       "Monthly content calendar",
@@ -65,7 +65,7 @@ const offers = [
   {
     id: "strategy",
     title: "Content + Brand Strategy",
-    body: "A clear plan to build from. Content strategy starts at $250 and brand strategy at $300, and both finish with a live walk-through call.",
+    body: "A clear plan to build from. Content strategy starts at $275 and brand strategy at $350, and both finish with a live walk-through call.",
     includes: [
       "Content pillars + platform plan",
       "Feed mockup + 30-day calendar",
