@@ -185,8 +185,11 @@ Amija's answers (her email, 23 Dec 2026):
 - The phone number +1 480 252 5744 is published (footer).
 - Prices from her Canva "Pricing and service guide" (24 Dec 2026): management from $525 a month, done-for-you from $225, content strategy from $275, brand strategy from $350, Instagram audit about $75, consulting call about $55. UGC from her "Content Shoot Service Guide": videos from $125, photos from $75.
 
-Waiting on Amija:
-- reading the privacy page
+- She read the privacy page and said it looks good. Slide Jewelry can be named. ThriftyGirl stays as it is: whether it is a client or sample work was asked, and Muhammad said it doesn't matter (relayed by Muhammad, after 24 Dec 2026).
+
+Nothing is waiting on Amija. Development is done. Domain and hosting setup (with the EmailJS keys on Vercel and a test email from the live site) is the separate last phase, not development: don't list it as unfinished site work.
+
+Mildred's picture on Portfolio is her own Instagram feed on a phone, from slide 8 of her deck. Never use the deck cover's tablet photo (it shows another creator's feed) or the mood board (other people's photos).
 
 The footer year is fixed at 2026. Change it if launch is in 2027.
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import mildredBoard from "../../assets/clients/mildred-mood-board.jpg";
+import mildredFeed from "../../assets/clients/mildred-instagram-feed.jpg";
 import niyaFeed from "../../assets/clients/niyas-takeout-feed-grid.jpg";
 import paper from "../../assets/textures/paper-fibre.jpeg";
 
@@ -18,7 +18,8 @@ import paper from "../../assets/textures/paper-fibre.jpeg";
 // project shows its own photo above its text.
 //
 // Both projects are Amija's real client work (her Drive, 18 Dec 2026): the
-// mood board from Mildred Estrada's brand strategy deck and the Instagram
+// Instagram feed Amija audited for Mildred Estrada's brand strategy (shown
+// whole, "contain", on white; it is Mildred's own feed) and the Instagram
 // grid she planned for Niya's Takeout (pictures in place of the text-heavy
 // deck cover and Notion portal, 24 Dec 2026). Titles are plain sentence-case
 // serif; the old spaced capitals with "+ Muse Method" were hard to read. More projects go in here as clients say yes.
@@ -30,8 +31,9 @@ const projects = [
     name: "Mildred Estrada",
     line: "A brand strategy for a model and creator: her brand overview, an audit of her visual identity, the audience she speaks to and a content direction that keeps her authentic.",
     link: "See more of my work",
-    photo: mildredBoard,
-    alt: "The mood board from the brand strategy deck Amija Wento made for Mildred Estrada: cameras, a studio shoot, makeup, magazines and close-ups of eyes",
+    photo: mildredFeed,
+    alt: "Mildred Estrada's Instagram feed on a phone, from the visual identity audit in the brand strategy Amija Wento made for her",
+    contain: true,
   },
   {
     name: "Niya’s Takeout",
@@ -88,7 +90,7 @@ const PortfolioProjects = () => {
               <div
                 key={i}
                 className={`absolute inset-0 transition-opacity duration-700 ease-brand motion-reduce:transition-none ${
-                  project.contain ? "bg-[#F2ECE0]" : ""
+                  project.contain ? "bg-white" : ""
                 } ${i === active ? "opacity-100" : "opacity-0"}`}
               >
                 <Image
@@ -96,7 +98,7 @@ const PortfolioProjects = () => {
                   alt=""
                   fill
                   sizes="672px"
-                  className={project.contain ? "object-contain" : "object-cover object-top"}
+                  className={project.contain ? "object-contain py-6" : "object-cover object-top"}
                 />
               </div>
             ))}
@@ -114,8 +116,8 @@ const PortfolioProjects = () => {
             >
               {/* Phones and tablets: each project carries its own photo */}
               <div
-                className={`relative mb-8 overflow-hidden border border-dark lg:hidden ${
-                  project.contain ? "aspect-[16/9] bg-[#F2ECE0]" : "aspect-[672/614] bg-dark"
+                className={`relative mb-8 aspect-[672/614] overflow-hidden border border-dark lg:hidden ${
+                  project.contain ? "bg-white" : "bg-dark"
                 }`}
               >
                 <Image
@@ -123,7 +125,7 @@ const PortfolioProjects = () => {
                   alt={project.alt}
                   fill
                   sizes="(min-width: 640px) 600px, 90vw"
-                  className={project.contain ? "object-contain" : "object-cover object-top"}
+                  className={project.contain ? "object-contain py-6" : "object-cover object-top"}
                 />
               </div>
 
