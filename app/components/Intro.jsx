@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Button from "./Button";
 import Reveal from "./Reveal";
-import GridLines from "./GridLines";
 import portrait from "../assets/team/amija-laptop.jpg";
 
 // About, built from three references:
@@ -75,8 +74,8 @@ const Underlined = ({ children }) => (
 const BandHalf = ({ hidden }) => (
   <span aria-hidden={hidden || undefined} className="flex shrink-0">
     {[0, 1, 2, 3].map((n) => (
-      <span key={n} className="whitespace-nowrap pr-[0.6em]">
-        {BAND} &nbsp;&mdash;
+      <span key={n} className="whitespace-nowrap pr-[1.6em]">
+        {BAND}
       </span>
     ))}
   </span>
@@ -87,11 +86,10 @@ const Intro = () => {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative isolate scroll-mt-20 overflow-x-clip border-b border-black bg-white text-dark"
+      className="relative isolate scroll-mt-20 overflow-x-clip border-b border-black bg-white text-black"
     >
-      <GridLines />
       {/* Lunaria-style marquee band */}
-      <div aria-hidden="true" className="overflow-hidden bg-deep py-[18px] text-light">
+      <div aria-hidden="true" className="overflow-hidden bg-deep py-[18px] text-white">
         <div className="flex w-max animate-[marquee_70s_linear_infinite] font-body text-[22px] font-light leading-none motion-reduce:animate-none md:text-[30px]">
           <BandHalf />
           <BandHalf hidden />
@@ -118,20 +116,20 @@ const Intro = () => {
 
         {/* Text */}
         <Reveal delay={150} className="mt-28 lg:mt-0 lg:pt-[31px]">
-          <p className="type-tagline leading-none text-deep">
+          <p className="type-tagline leading-none text-black">
             Hi, I&rsquo;m Amija
           </p>
           <h2
             id="about-heading"
-            className="mt-3 max-w-[30rem] type-h2 text-deep"
+            className="mt-3 max-w-[30rem] type-h2 text-black"
           >
             Your brand deserves to be seen.
           </h2>
-          <p className="mt-5 type-label text-dark">
-            Founder, Muse Method Agency &middot; Social media strategist
+          <p className="mt-5 type-label text-black">
+            Founder of Muse Method Agency and social media strategist
           </p>
 
-          <div className="mt-10 space-y-6 type-body text-dark">
+          <div className="mt-10 space-y-6 type-body text-black">
             <p>
               I started Muse Method with one mission: to help small businesses
               like yours elevate their social media presence, in a way that
@@ -149,7 +147,7 @@ const Intro = () => {
               presence, so your brand shows up consistently and looks the way
               it should.
             </p>
-            <p className="font-semibold text-deep">
+            <p className="font-semibold text-black">
               No matter how big or small your business is, it deserves a social
               media presence that feels like you.
             </p>
@@ -157,7 +155,6 @@ const Intro = () => {
 
           <Button href="/booking" className="mt-12">
             Let&apos;s begin your story
-            <span aria-hidden="true">→</span>
           </Button>
         </Reveal>
       </div>

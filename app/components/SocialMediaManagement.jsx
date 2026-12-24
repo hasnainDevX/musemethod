@@ -14,14 +14,14 @@ const SocialMediaManagement = () => {
   return (
     <section
       aria-labelledby="smm-heading"
-      className="bg-light px-6 section-y text-dark lg:px-[3vw]"
+      className="bg-white px-6 section-y text-black lg:px-[3vw]"
     >
       <Reveal>
         <h2
           id="smm-heading"
           className="type-display"
         >
-          <em className="italic">Meet:</em> Social Media{" "}
+          Meet: Social Media{" "}
           <br className="hidden lg:block" />
           Management
         </h2>

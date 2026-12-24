@@ -11,7 +11,7 @@ const ServicesHero = () => {
   return (
     <section
       aria-labelledby="services-page-heading"
-      className="relative isolate flex h-[calc(100svh-var(--announce,36px))] min-h-[600px] w-full flex-col overflow-hidden bg-dark text-light"
+      className="relative isolate flex h-[calc(100svh-var(--announce,36px))] min-h-[600px] w-full flex-col overflow-hidden bg-dark text-white"
     >
       <video
         src="/videos/amija-logo-laptop.mp4"
@@ -31,7 +31,7 @@ const ServicesHero = () => {
       <div className="flex flex-1 flex-col items-center justify-center px-6 pb-24 text-center">
         <h1
           id="services-page-heading"
-          className="font-display text-[38px] font-normal leading-[1.08] tracking-[-0.03em] md:text-[4.1vw] md:leading-[1.02] xl:text-[60px]"
+          className="font-display text-[38px] font-semibold leading-[1.08] tracking-[-0.03em] md:text-[4.1vw] md:leading-[1.02] xl:text-[60px]"
         >
           For The Brands Ready To Grow{" "}
           <br className="hidden md:block" />

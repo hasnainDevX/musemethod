@@ -1,18 +1,8 @@
 "use client";
-
 import { useState } from "react";
 import Image from "next/image";
 import Button from "./Button";
 
-// Testimonials, laid out like Serié Beauty's "Client Love" (measured at
-// 1366px): a 612px window onto a photo fixed to the viewport under a 15% wash,
-// and a centred 856px white box with a 1px rule: heading, a fixed-height quote
-// area so the box never jumps, the client's name, and two arrow buttons.
-// Slides crossfade.
-//
-// Real client words, sent by Amija on 18 Dec 2026, trimmed to whole
-// sentences (Mildred's second one drops its opening clause). Each page uses
-// different sentences, so no line repeats where two sections meet.
 const testimonials = [
   {
     quote:
@@ -61,12 +51,12 @@ const Testimonials = () => {
       </div>
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/15" />
 
-      <div className="mx-auto max-w-[760px] border border-dark/60 bg-white panel-pad">
+      <div className="mx-auto max-w-[900px] border border-black bg-white px-8 py-14 sm:px-14 lg:px-20">
         <h2
           id="testimonials-heading"
-          className="type-h2 text-dark"
+          className="type-h2 text-black"
         >
-          Client <em className="italic">Love</em>
+          Client Love
         </h2>
 
         {/* All slides share one grid cell, so the box keeps the tallest height */}
@@ -79,17 +69,17 @@ const Testimonials = () => {
                 i === active ? "opacity-100" : "pointer-events-none opacity-0"
               }`}
             >
-              <blockquote className="mx-auto mt-7 flex min-h-[158px] max-w-[540px] items-center justify-center type-quote text-dark">
+              <blockquote className="mx-auto mt-6 flex min-h-[112px] max-w-[680px] text-lg items-center justify-center text-black">
                 <p>{t.quote}</p>
               </blockquote>
-              <figcaption className="mt-6 type-label text-dark">
+              <figcaption className="mt-6 type-label text-black">
                 {t.name}
               </figcaption>
             </figure>
           ))}
         </div>
 
-        <div className="mt-4 flex justify-center gap-1 text-dark">
+        <div className="mt-4 flex justify-center gap-1 text-black">
           <button
             type="button"
             onClick={() => go(-1)}
@@ -108,7 +98,7 @@ const Testimonials = () => {
           </button>
         </div>
 
-        <Button href="/booking" className="mt-8">
+        <Button href="/booking" className="mt-6">
           Start your own story
         </Button>
       </div>

@@ -37,7 +37,7 @@ const SoundLikeYou = () => {
   return (
     <section
       aria-labelledby="sound-heading"
-      className="border-t border-black bg-white px-6 section-y text-dark"
+      className="border-t border-black bg-white px-6 section-y text-black"
     >
       <div className="mx-auto max-w-[1041px]">
         <Reveal>
@@ -60,19 +60,13 @@ const SoundLikeYou = () => {
                   as="li"
                   key={note.text}
                   delay={(c + n * 3) * 80}
-                  className="relative bg-deep px-9 pt-8 pb-10 text-light"
+                  className="relative bg-deep px-9 pt-8 pb-10 text-white"
                 >
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-[10px] border border-gold/60"
                   />
-                  <span
-                    aria-hidden="true"
-                    className="relative block type-tagline leading-none text-gold"
-                  >
-                    {note.n}
-                  </span>
-                  <p className="relative mt-6 type-lead">
+                  <p className="relative type-lead">
                     {note.text}
                   </p>
                 </Reveal>
@@ -81,7 +75,7 @@ const SoundLikeYou = () => {
           ))}
         </div>
 
-        <p className="mt-10 text-right type-tagline leading-none text-deep lg:mt-8 lg:mr-[20px]">
+        <p className="mt-10 text-right type-tagline leading-none text-black lg:mt-8 lg:mr-[20px]">
           sound like you?
         </p>
 
@@ -91,7 +85,7 @@ const SoundLikeYou = () => {
           </p>
           <p className="mx-auto mt-6 max-w-[820px] type-h2">
             You&apos;re ready to give your Instagram the care your{" "}
-            <em className="italic">business deserves</em>.
+            business deserves.
           </p>
           <Button href="/booking" className="mt-10">
             Start your brand&apos;s next chapter

@@ -6,11 +6,11 @@ import Link from "next/link";
 // for dark photos and oxblood bands (where the oxblood box would vanish),
 // and turns cream on hover. `tone="fill"` is the same as the default. Without an href it is a
 // real <button> (type="button" unless given, e.g. "submit" in a form).
-const DEFAULT = "border-deep bg-deep text-light hover:border-dark hover:bg-dark";
+const DEFAULT = "border-deep bg-deep text-white hover:border-dark hover:bg-dark";
 const TONES = {
   light: DEFAULT,
   fill: DEFAULT,
-  dark: "border-light bg-deep text-light hover:bg-light hover:text-dark",
+  dark: "border-light bg-deep text-white hover:bg-light hover:text-black",
 };
 
 const Button = ({ href, children, tone = "light", className = "", type = "button", ...rest }) => {

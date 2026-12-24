@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Brand tokens (Muse Method brand kit). Use as bg-light, text-dark, border-gold/30, etc. */
+/* Brand tokens (Muse Method brand kit). Use as bg-light, bg-dark, border-gold/30, etc. Text is only ever text-black or text-white (dark and light are backgrounds, not text colours, for contrast). */
 @theme {
   --color-dark: #362017;        /* dark brown base */
   --color-deep: #3D0F13;        /* deep oxblood */
@@ -17,6 +17,10 @@
   --spacing-section: 11.5rem; /* 184px: section padding on desktop */
 
   /* Each half of the marquee track is ~3450px; 135s keeps the same slow pace as before (~26px/s). */
+  /* One easing curve for everything that eases out (a soft exponential
+     ease-out). On-screen loops keep their own ease-in-out. */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+
   --animate-marquee: marquee 135s linear infinite;
   --animate-caret: caret 1.1s steps(1) infinite;
   /* 4 photos x 6s; each fades in over the one before (Services photo column) */
@@ -32,15 +36,15 @@
 /* BRAND RULES, every page and every new section (one look: calm,
    editorial luxury; never playful scrapbook, never plain corporate):
    - Colours: cream (light) and white for grounds, oxblood (deep) for
-     statement bands, dark brown (dark) for text, dark bands and photo
-     washes. Gold only for hairlines, small marks and hover. Black is for
-     the logo only.
+     statement bands, dark brown (dark) for dark bands. Text is black or
+     white only; photo washes are bg-black/NN. Gold only for hairlines,
+     small marks and hover. All rules: DESIGN-RULES.md.
    - Shapes: square corners. Photos and cards sit straight, never tilted.
      No drop shadows on photos or cards.
    - The one frame: a thin hairline inset in a card or around a photo mat
      (gold on cream, cream on photos). No scalloped, stamp or film frames.
    - Type: the type-* utilities below. Client words are type-quote; other italic lines are type-tagline.
-   - Buttons: the shared Button, solid oxblood with cream caps (a cream border on dark photos and oxblood bands). Text links: type-label with a gold underline.
+   - Buttons: the shared Button, solid oxblood with white caps (a cream border on dark photos and oxblood bands). Text links: type-label with a gold underline.
    - Bullets: a short gold hairline, not icons or arrows.
    - Spacing: section-y. Textures: subtle paper, linen or stone only. */
 
@@ -58,22 +62,22 @@
 @utility type-display {
   text-wrap: balance;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 600;
   font-size: 2.5rem;
   line-height: 1.1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   @media (width >= 48rem) { font-size: 3rem; }
   @media (width >= 64rem) { font-size: 3.75rem; }
 }
 
-/* Short italic lines that are not client words (taglines, "choose your
+/* Short serif lines that are not client words (upright since 24 Dec 2026:
+   italics read badly) (taglines, "choose your
    mix", numbers): 18 / 20px, so they sit under a title instead of
    competing with it. Client words use type-quote. */
 @utility type-tagline {
   text-wrap: balance;
   font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
+    font-weight: 600;
   font-size: 1.125rem;
   line-height: 1.4;
   @media (width >= 64rem) { font-size: 1.25rem; }
@@ -83,10 +87,10 @@
 @utility type-h2 {
   text-wrap: balance;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 600;
   font-size: 1.875rem;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   @media (width >= 48rem) { font-size: 2.125rem; }
   @media (width >= 64rem) { font-size: 2.5rem; }
 }
@@ -95,18 +99,17 @@
 @utility type-h3 {
   text-wrap: balance;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 600;
   font-size: 1.375rem;
   line-height: 1.25;
   @media (width >= 64rem) { font-size: 1.5rem; }
 }
 
-/* Quotes and italic asides: 22 / 26px Bodoni italic */
+/* Quotes and asides: 22 / 26px Bodoni, upright and 500 so it reads */
 @utility type-quote {
   text-wrap: balance;
   font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
+    font-weight: 600;
   font-size: 1.375rem;
   line-height: 1.35;
   @media (width >= 64rem) { font-size: 1.625rem; }
@@ -133,6 +136,8 @@
 }
 
 /* Small capital labels, names and list items: 12px, +0.14em */
+blockquote, figcaption { text-wrap: pretty; }
+
 @utility type-label {
   font-family: var(--font-body);
   font-weight: 500;
@@ -163,15 +168,25 @@
   @media (width >= 64rem) { padding-inline: 4rem; }
 }
 
+/* Bodoni's hairlines vanish at 300/400, so any Bodoni text without its
+   own weight class is 600. Zero specificity: a font-* class still wins. */
+:where(.font-display) { font-weight: 600; }
+
 body {
-  background-color: var(--color-light);
-  color: var(--color-dark);
+  background-color: var(--color-white);
+  color: var(--color-black);
   font-family: var(--font-body);
   font-size: 1rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Nav Inquire button on hover: an oxblood ring swells out and fades */
+@keyframes nav-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(61 15 19 / 0.5); }
+  100% { box-shadow: 0 0 0 12px rgb(61 15 19 / 0); }
 }
 
 @keyframes marquee {
@@ -220,8 +235,8 @@ body {
 @keyframes preloader-fade { from { opacity: 0; transform: translateY(6px); } }
 @keyframes preloader-lift { to { transform: translateY(-100%); } }
 @keyframes preloader-out { to { opacity: 0; visibility: hidden; } }
-.preloader-mark { animation: preloader-mark 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both; }
-.preloader-letter { animation: preloader-letter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.preloader-mark { animation: preloader-mark 0.9s var(--ease-brand) 0.15s both; }
+.preloader-letter { animation: preloader-letter 0.8s var(--ease-brand) both; }
 .preloader-line { animation: preloader-line 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.6s both; }
 .preloader-fade { animation: preloader-fade 0.8s ease-out 1.15s both; }
 .preloader-curtain { animation: preloader-lift 0.75s cubic-bezier(0.76, 0, 0.24, 1) 2.1s both; }
@@ -247,16 +262,6 @@ body {
   @page { size: A4; margin: 14mm; }
   body:has(> .plan-sheet) > :not(.plan-sheet) { display: none !important; }
   .plan-sheet { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-}
-
-/* A gold dot falling through the content funnel (ContentFunnel.jsx). Its
-   start and end across the funnel come in as --x0 and --x1 (percent of the
-   funnel's width, read through cqw) and its depth as --y1. */
-@keyframes funnel-drop {
-  0%   { transform: translate(calc(var(--x0) * 1cqw), -10px); opacity: 0; }
-  12%  { opacity: 1; }
-  82%  { opacity: 1; }
-  100% { transform: translate(calc(var(--x1) * 1cqw), var(--y1)); opacity: 0; }
 }
 
 /* The page scrollbar: a slim oxblood bar on a cream track, square like the
@@ -301,36 +306,7 @@ html::-webkit-scrollbar-thumb:hover {
   to   { opacity: 1; transform: none; }
 }
 
-/* Scroll reveal (used by components/Reveal.jsx) */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 900ms ease,
-    transform 1100ms cubic-bezier(0.2, 0.6, 0.2, 1);
-}
-
-/* Slide in from a side instead of rising (Reveal className) */
-.reveal.reveal-left { transform: translateX(-64px); }
-.reveal.reveal-right { transform: translateX(64px); }
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .reveal.reveal-left,
-  .reveal.reveal-right {
-    transform: none;
-  }
-
   .animate-marquee,
   .animate-caret,
   .animate-crossfade {

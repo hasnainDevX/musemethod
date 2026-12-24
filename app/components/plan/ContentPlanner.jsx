@@ -150,7 +150,7 @@ const Swatch = ({ color }) => (
 // A pick in the sentence: the word as text (so it sizes to fit), with an
 // invisible native select over it, so it works by tap, click and keyboard
 const Pick = ({ label, value, onChange, options }) => (
-  <span className="relative my-[0.1em] inline-block whitespace-nowrap border border-gold py-[0.12em] pl-[0.5em] pr-[1.25em] leading-[1.35] italic text-light transition-colors duration-300 hover:bg-black/25 has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-offset-4 has-[select:focus-visible]:outline-light motion-reduce:transition-none">
+  <span className="relative my-[0.1em] inline-block whitespace-nowrap border border-gold py-[0.18em] pl-[0.5em] pr-[1.25em] leading-[1.35] text-white transition-colors duration-300 hover:bg-black/25 has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-offset-4 has-[select:focus-visible]:outline-light motion-reduce:transition-none">
     {options.find((o) => String(o.value) === String(value))?.label}
     <svg aria-hidden="true" viewBox="0 0 12 8" className="absolute right-[0.45em] top-1/2 w-[0.4em] -translate-y-1/2 fill-none stroke-gold">
       <path d="M1 1.5l5 5 5-5" strokeWidth="1.4" />
@@ -159,7 +159,7 @@ const Pick = ({ label, value, onChange, options }) => (
       aria-label={label}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="absolute inset-0 size-full cursor-pointer appearance-none text-dark opacity-0"
+      className="absolute inset-0 size-full cursor-pointer appearance-none text-black opacity-0"
     >
       {options.map((o) => (
         <option key={o.value} value={o.value}>
@@ -225,7 +225,7 @@ const ContentPlanner = () => {
     <>
       {/* 1. Hero: a photo panel, one screen tall, the sentence on it */}
       <section aria-labelledby="plan-heading" className="bg-white px-4 py-4 md:py-6 lg:px-16">
-        <div className="relative isolate mx-auto flex h-[calc(100svh-65px-var(--announce,27px)-32px)] min-h-[540px] max-w-[1260px] flex-col items-center justify-center overflow-hidden rounded-3xl bg-dark px-6 text-center text-light md:h-[calc(100svh-58px-var(--announce,27px)-48px)]">
+        <div className="relative isolate mx-auto flex h-[calc(100svh-65px-var(--announce,27px)-32px)] min-h-[540px] max-w-[1260px] flex-col items-center justify-center overflow-hidden rounded-3xl bg-dark px-6 text-center text-white md:h-[calc(100svh-58px-var(--announce,27px)-48px)]">
           <Parallax extra={0.3}>
             <Image src={necklace} alt="" fill preload sizes="(min-width: 1352px) 1260px, 100vw" className="object-cover" />
           </Parallax>
@@ -278,18 +278,18 @@ const ContentPlanner = () => {
       {/* 2. The month */}
       <section
         aria-labelledby="month-heading"
-        className="relative isolate border-y border-black px-6 section-y text-dark lg:px-[86px]"
+        className="relative isolate border-y border-black px-6 section-y text-black lg:px-[86px]"
       >
-        <Paper wash="bg-light/75" />
+        <Paper wash="bg-white/80" />
         <div className="mx-auto max-w-[1200px]">
           <div className="flex flex-col gap-14 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="type-label">
+              <h2 id="month-heading" className="type-h2" aria-live="polite">
+                Your month, {plan.total} posts
+              </h2>
+              <p className="mt-4 type-body">
                 {start ? `${dayMonth.format(start)} to ${dayMonth.format(addDays(start, 27))}` : "Starting on Monday"}
               </p>
-              <h2 id="month-heading" className="mt-6 type-h2" aria-live="polite">
-                Your month, <span className="italic text-deep">{plan.total} posts</span>
-              </h2>
             </div>
 
             {/* How many posts each funnel stage gets */}
@@ -313,12 +313,12 @@ const ContentPlanner = () => {
                 <Framed
                   src={photos[w]}
                   sizes="(min-width: 1280px) 270px, (min-width: 768px) 45vw, 100vw"
-                  className="relative aspect-[4/3] w-full motion-safe:animate-[plan-in_0.8s_cubic-bezier(0.22,1,0.36,1)_both]"
+                  className="relative aspect-[4/3] w-full motion-safe:animate-[plan-in_0.8s_var(--ease-brand)_both]"
                 />
                 <div className="mt-8 border-b border-gold pb-5">
                   <h3 className="type-h3">Week {WEEK_WORDS[w]}</h3>
                   {week.start && (
-                    <p className="mt-2 type-label text-dark/75">
+                    <p className="mt-2 type-label text-black">
                       {dayOnly.format(week.start)} to {dayMonth.format(addDays(week.start, 6))}
                     </p>
                   )}
@@ -329,7 +329,7 @@ const ContentPlanner = () => {
                     return (
                       <li
                         key={post.id}
-                        className="border-b border-dark/15 py-7 motion-safe:animate-[plan-in_0.7s_cubic-bezier(0.22,1,0.36,1)_both]"
+                        className="border-b border-dark/15 py-7 motion-safe:animate-[plan-in_0.7s_var(--ease-brand)_both]"
                         style={{ animationDelay: `${w * 70 + i * 45}ms` }}
                       >
                         <p className="flex items-center justify-between gap-3 type-label">
@@ -337,7 +337,7 @@ const ContentPlanner = () => {
                             {DAY_NAMES[post.dayOfWeek]}
                             {post.date && ` ${dayOnly.format(post.date)}`}
                           </span>
-                          <span className="text-dark/75">{post.format}</span>
+                          <span className="text-black">{post.format}</span>
                         </p>
                         <h4 className="mt-3 font-display text-[20px] leading-[1.3]">{post.title}</h4>
                         <p className="mt-4 flex items-center gap-2.5 type-label">
@@ -376,13 +376,13 @@ const ContentPlanner = () => {
             <Framed src={CTA_PHOTO} sizes="(min-width: 1280px) 590px, 50vw" className="relative aspect-[4/5] lg:aspect-[6/5]" inset="inset-3 lg:inset-5" />
             <Framed video={CTA_CLIP} className="relative aspect-[4/5] lg:aspect-[6/5]" inset="inset-3 lg:inset-5" />
           </div>
-          <Reveal className="relative isolate mx-auto -mt-24 w-[calc(100%-16px)] max-w-[600px] px-5 py-16 text-center text-light sm:px-16 md:-mt-40 lg:absolute lg:left-1/2 lg:top-1/2 lg:mt-0 lg:w-full lg:-translate-x-1/2 lg:-translate-y-1/2 lg:px-20 lg:py-[88px]">
+          <Reveal className="relative isolate mx-auto -mt-24 w-[calc(100%-16px)] max-w-[600px] px-5 py-16 text-center text-white sm:px-16 md:-mt-40 lg:absolute lg:left-1/2 lg:top-1/2 lg:mt-0 lg:w-full lg:-translate-x-1/2 lg:-translate-y-1/2 lg:px-20 lg:py-[88px]">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-deep">
               <Image src={weave} alt="" fill sizes="600px" className="object-cover contrast-[2.2] mix-blend-multiply" />
             </div>
             <div aria-hidden="true" className="pointer-events-none absolute inset-3 border border-gold/60" />
             <h2 id="plan-cta-heading" className="type-h2">
-              Would you rather I made them <span className="italic">for you?</span>
+              Would you rather I made them for you?
             </h2>
             <Button href="/booking" tone="dark" className="mt-10">
               Book a discovery call

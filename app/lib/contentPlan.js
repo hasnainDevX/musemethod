@@ -87,7 +87,7 @@ const SHARED = {
   connect: [
     ["Stories", "A day with the team", "Five frames from opening to close. No editing needed."],
     ["Carousel", "Meet the founder", "Why you started, in five slides and one photo of you."],
-    ["Photo", "Your space, in good light", "One quiet photo of where the work happens."],
+    ["Photo", "Your space, in good light", "One calm photo of where the work happens."],
     ["Stories", "This or that", "Two options and a poll. One tap for them, a lesson for you."],
     ["Carousel", "Things we say no to", "Five things you will never do, and the reason for each."],
   ],

@@ -69,7 +69,7 @@ const icons = [
 
 const Footer = () => {
   return (
-    <footer className="bg-deep text-light">
+    <footer className="bg-deep text-white">
       {/* Feed strip */}
       <div className="flex justify-center gap-[5px] overflow-hidden border-t-[5px] border-deep">
         {tiles.map((tile, i) => (
@@ -116,7 +116,7 @@ const Footer = () => {
           ))}
         </ul>
 
-        <address className="mx-auto w-[230px] text-center font-body text-[11px] font-light not-italic leading-[18px] text-light-muted md:mt-[13px] md:mr-[15px]">
+        <address className="mx-auto w-[230px] text-center font-body text-[11px] font-normal not-italic leading-[18px] text-white md:mt-[13px] md:mr-[15px]">
           Muse Method Agency
           <br />
           <a href={`mailto:${EMAIL}`} className="transition-colors duration-300 hover:text-gold motion-reduce:transition-none">{EMAIL}</a>
@@ -127,18 +127,21 @@ const Footer = () => {
 
       <p
         aria-hidden="true"
-        className="mt-12 select-none overflow-hidden whitespace-nowrap text-center font-display text-[min(15.7vw,214px)] font-normal italic leading-[0.9] text-light/40"
+        className="mt-12 select-none overflow-hidden whitespace-nowrap text-center font-display text-[min(15.7vw,214px)] font-normal italic leading-[0.9] text-white"
       >
         Muse Method
       </p>
 
-      <div className="mt-[5px] flex min-h-[41px] items-center justify-center bg-light px-4 text-center font-body text-[8px] font-medium uppercase leading-[12.6px] tracking-[0.14em] text-dark">
+      <div className="mt-[5px] flex min-h-[41px] items-center justify-center bg-white px-4 text-center font-body text-[11px] font-medium uppercase leading-[16px] tracking-[0.12em] text-black">
         <p>
           All rights reserved. Muse Method Agency &copy; {YEAR} &nbsp;|&nbsp;{" "}
           <Link href="/privacy" className="underline-offset-2 transition-colors duration-300 hover:text-deep hover:underline motion-reduce:transition-none">
             Privacy policy
           </Link>{" "}
-          &nbsp;|&nbsp; Website by Hasnain Webstudio
+          &nbsp;|&nbsp; Website designed by{" "}
+          <a href="https://hasnainwebstudio.com" target="_blank" rel="noopener" className="underline-offset-2 transition-colors duration-300 hover:text-deep hover:underline motion-reduce:transition-none">
+            Hasnain Webstudio
+          </a>
         </p>
       </div>
     </footer>

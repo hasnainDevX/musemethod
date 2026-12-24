@@ -39,7 +39,7 @@ const LINKS = [
 // Desktop links: a hairline draws in under a link on hover or keyboard
 // focus, and stays under the page you are on.
 const UNDERLINE =
-  "relative py-1 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.2,0.6,0.2,1)] hover:after:scale-x-100 focus-visible:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none";
+  "relative py-1 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 after:ease-brand hover:after:scale-x-100 focus-visible:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none";
 
 // Next's Link does nothing when the address already ends in the same #hash
 // (click About, scroll back up, click About again). For a link to the page
@@ -125,9 +125,9 @@ const SiteNav = ({ variant = "overlay", className = "", floating = false, shown 
         bar
           ? `${
               floating
-                ? `fixed inset-x-0 top-0 transition-transform duration-500 ease-[cubic-bezier(0.2,0.6,0.2,1)] motion-reduce:transition-none ${shown ? "translate-y-0" : "-translate-y-full"}`
+                ? `fixed inset-x-0 top-0 transition-transform duration-500 ease-brand motion-reduce:transition-none ${shown ? "translate-y-0" : "-translate-y-full"}`
                 : "sticky top-0"
-            } z-40 w-full border-b border-dark/15 bg-white text-dark ${className}`
+            } z-40 w-full border-b border-black bg-white text-black ${className}`
           : `w-full ${className}`
       }
     >
@@ -164,7 +164,7 @@ const SiteNav = ({ variant = "overlay", className = "", floating = false, shown 
         </Link>
 
         <div
-          className={`hidden items-center gap-12 font-body text-xs uppercase tracking-wider md:flex ${bar ? "text-black" : "text-light"}`}
+          className={`hidden items-center gap-12 font-body text-[13px] font-medium uppercase tracking-[0.12em] md:flex ${bar ? "text-black" : "text-white"}`}
         >
           {LINKS.map((link) => (
             <Link
@@ -174,7 +174,7 @@ const SiteNav = ({ variant = "overlay", className = "", floating = false, shown 
               onClick={(e) => scrollOnPage(e, link.href)}
               className={
                 bar && link.label === "Inquire"
-                  ? "inline-flex h-[30px] items-center bg-deep px-6 text-light transition-colors duration-300 hover:bg-dark motion-reduce:transition-none"
+                  ? "inline-flex h-[30px] items-center bg-deep px-6 text-white transition-colors duration-300 hover:bg-dark hover:animate-[nav-pulse_1.4s_var(--ease-brand)_infinite] focus-visible:animate-[nav-pulse_1.4s_var(--ease-brand)_infinite] motion-reduce:transition-none motion-reduce:hover:animate-none motion-reduce:focus-visible:animate-none"
                   : UNDERLINE
               }
             >
@@ -205,10 +205,10 @@ const SiteNav = ({ variant = "overlay", className = "", floating = false, shown 
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className={`fixed inset-0 z-50 flex flex-col items-center overflow-x-hidden overflow-y-auto bg-[color-mix(in_srgb,var(--color-deep)_56%,black)] text-light md:hidden ${
+            className={`fixed inset-0 z-50 flex flex-col items-center overflow-x-hidden overflow-y-auto bg-[color-mix(in_srgb,var(--color-deep)_56%,black)] text-white md:hidden ${
               closing
                 ? "motion-safe:animate-[menu-out_350ms_cubic-bezier(0.4,0,0.6,1)_forwards]"
-                : "motion-safe:animate-[menu-in_450ms_cubic-bezier(0.2,0.6,0.2,1)]"
+                : "motion-safe:animate-[menu-in_450ms_var(--ease-brand)]"
             }`}
           >
             <button
@@ -234,7 +234,7 @@ const SiteNav = ({ variant = "overlay", className = "", floating = false, shown 
               {LINKS.map((link, i) => (
                 <li
                   key={link.label}
-                  className="border-t border-light first:border-t-0 motion-safe:animate-[menu-item-in_600ms_cubic-bezier(0.2,0.6,0.2,1)_both]"
+                  className="border-t border-light first:border-t-0 motion-safe:animate-[menu-item-in_600ms_var(--ease-brand)_both]"
                   style={{ animationDelay: `${150 + i * 60}ms` }}
                 >
                   <Link
@@ -244,7 +244,7 @@ const SiteNav = ({ variant = "overlay", className = "", floating = false, shown 
                       closeMenu(false);
                       scrollOnPage(e, link.href);
                     }}
-                    className={`flex h-[min(8.4svh,80px)] min-h-[60px] items-center justify-center font-display text-[34px] font-normal leading-none tracking-[-0.02em] ${i % 2 ? "italic" : ""}`}
+                    className={`flex h-[min(8.4svh,80px)] min-h-[60px] items-center justify-center font-display text-[34px] font-semibold leading-none tracking-[-0.02em] ${i % 2 ? "italic" : ""}`}
                   >
                     {link.label}
                   </Link>
@@ -254,7 +254,7 @@ const SiteNav = ({ variant = "overlay", className = "", floating = false, shown 
 
             <p
               aria-hidden="true"
-              className="mt-auto shrink-0 whitespace-nowrap pt-10 pb-[5svh] font-display text-[19.5vw] font-normal italic leading-none tracking-[-0.03em] motion-safe:animate-[menu-item-in_800ms_cubic-bezier(0.2,0.6,0.2,1)_500ms_both]"
+              className="mt-auto shrink-0 whitespace-nowrap pt-10 pb-[5svh] font-display text-[19.5vw] font-normal italic leading-none tracking-[-0.03em] motion-safe:animate-[menu-item-in_800ms_var(--ease-brand)_500ms_both]"
             >
               Muse Method
             </p>

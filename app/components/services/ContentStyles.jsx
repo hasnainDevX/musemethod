@@ -39,19 +39,10 @@ const Text = ({ title, line, body, forWho, className = "" }) => (
       {line}
     </p>
     <p className="mt-5 type-body">{body}</p>
-    <p className="mt-6 border-t border-dark/40 pt-4 type-body italic">
+    <p className="mt-6 border-t border-dark/40 pt-4 type-body">
       {forWho}
     </p>
   </div>
-);
-
-const StyleNumber = ({ n, className = "" }) => (
-  <p
-    aria-hidden="true"
-    className={`type-tagline leading-none ${className}`}
-  >
-    0{n}
-  </p>
 );
 
 const row = [
@@ -67,7 +58,7 @@ const row = [
   {
     title: "UGC Videos",
     line: "Content that feels like a friend's recommendation.",
-    body: "Natural, real-life videos and photos of your products in use, made for your feed and for ads.",
+    body: "Natural, everyday videos and photos of your products in use, made for your feed and for ads.",
     forWho: "For products people should see in hand.",
     src: "/videos/card-creator-kit-flatlay.mp4",
     poster: "/videos/creator-kit-flatlay-poster.jpg",
@@ -88,7 +79,7 @@ const ContentStyles = () => {
   return (
     <section
       aria-labelledby="styles-heading"
-      className="bg-light px-6 section-y text-dark"
+      className="bg-white px-6 section-y text-black"
     >
       <div className="mx-auto max-w-[1102px]">
         {/* Heading, paragraph, aside */}
@@ -98,9 +89,9 @@ const ContentStyles = () => {
               id="styles-heading"
               className="type-h2"
             >
-              Ways to tell your brand&apos;s <em className="italic">story</em>.
+              Ways to tell your brand&apos;s story.
             </h2>
-            <p className="mt-6 type-tagline leading-none text-deep lg:mt-10 lg:ml-[92px]">
+            <p className="mt-6 type-tagline leading-none text-black lg:mt-10 lg:ml-[92px]">
               choose your mix
             </p>
           </Reveal>
@@ -123,8 +114,7 @@ const ContentStyles = () => {
             className="lg:mt-[111px] lg:w-[356px]"
           />
           <div className="mt-10 lg:mt-0 lg:w-[675px]">
-            <StyleNumber n={1} className="text-right" />
-            <div className="mt-4 grid grid-cols-3 gap-3 lg:mt-[19px] lg:gap-6">
+            <div className="grid grid-cols-3 gap-3 lg:gap-6">
               {[
                 [brewBox, "Iced coffee in a branded box, shot for a client"],
                 [amber, "An amber flatlay with jewellery, shot for a client"],
@@ -144,15 +134,13 @@ const ContentStyles = () => {
           </div>
         </div>
 
-        {/* 02: clip left, text beside it */}
+        {/* Second style: clip left, text beside it */}
         <div className="mt-24 lg:mt-[156px] lg:flex lg:items-start lg:gap-[72px] lg:pl-[245px]">
           <div className="w-full max-w-[320px] lg:w-[257px] lg:shrink-0">
-            <StyleNumber n={2} />
             <Clip
               src="/videos/process-amija-desk-working.mp4"
               poster="/videos/process-amija-desk-working.jpg"
               label="Amija working on her laptop at a sunlit desk"
-              className="mt-4 lg:mt-[18px]"
             />
           </div>
           <Text
@@ -164,16 +152,15 @@ const ContentStyles = () => {
           />
         </div>
 
-        {/* 03 to 05: three clips in a row, text underneath */}
+        {/* Last three styles: clips in a row, text underneath */}
         <ul className="mx-auto mt-24 grid max-w-[923px] gap-16 sm:grid-cols-2 lg:mt-[156px] lg:grid-cols-3 lg:gap-x-[76px]">
           {row.map((item, i) => (
             <li key={item.title}>
-              <StyleNumber n={i + 3} />
               <Clip
                 src={item.src}
                 poster={item.poster}
                 label={item.label}
-                className="mt-4 max-w-[320px] lg:mt-[18px] lg:max-w-none"
+                className="max-w-[320px] lg:max-w-none"
               />
               <Text
                 title={item.title}

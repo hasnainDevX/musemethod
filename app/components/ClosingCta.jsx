@@ -12,8 +12,8 @@ const PHRASE = "Book a free discovery call with Muse Method";
 const MarqueeHalf = ({ hidden }) => (
   <span aria-hidden={hidden || undefined} className="flex shrink-0">
     {[0, 1].map((n) => (
-      <span key={n} className="whitespace-nowrap pr-[0.5em]">
-        {PHRASE} &nbsp;-
+      <span key={n} className="whitespace-nowrap pr-[1.2em]">
+        {PHRASE}
       </span>
     ))}
   </span>
@@ -24,7 +24,7 @@ const ClosingCta = () => {
     <section
       id="inquire"
       aria-labelledby="cta-heading"
-      className="relative isolate flex scroll-mt-20 flex-col items-center overflow-hidden py-32 text-light md:py-44"
+      className="relative isolate flex scroll-mt-20 flex-col items-center overflow-hidden py-32 text-white md:py-44"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <video

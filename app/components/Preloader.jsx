@@ -57,9 +57,9 @@ const Preloader = () => {
     <div ref={root} aria-hidden="true" className="fixed inset-0 z-[70] overflow-hidden">
       <div className="preloader-curtain-back absolute inset-0 bg-deep" />
 
-      <div className="preloader-curtain absolute inset-0 isolate flex flex-col items-center justify-center px-6 text-dark">
+      <div className="preloader-curtain absolute inset-0 isolate flex flex-col items-center justify-center px-6 text-black">
         <Image src={paper} alt="" fill preload sizes="100vw" className="-z-10 object-cover" />
-        <div className="absolute inset-0 -z-10 bg-light/70" />
+        <div className="absolute inset-0 -z-10 bg-white/80" />
 
         <div className="preloader-mark w-[76px] md:w-[96px]">
           <Image src={logoMark} alt="" preload sizes="96px" className="h-auto w-full" />
@@ -68,14 +68,14 @@ const Preloader = () => {
         <p className="mt-9 overflow-hidden px-[0.08em] pb-[0.1em] font-display text-[42px] leading-none md:text-[64px]">
           <Letters text="Muse" start={0.55} />
           <span className="inline-block w-[0.28em]" />
-          <Letters text="Method" start={0.8} className="italic text-deep" />
+          <Letters text="Method" start={0.8} className="italic text-black" />
         </p>
 
         <span className="mt-7 block h-px w-[min(280px,62vw)] bg-dark/15">
           <span className="preloader-line block h-full origin-left bg-gold" />
         </span>
 
-        <p className="preloader-fade mt-6 type-label text-dark/80">Social media management</p>
+        <p className="preloader-fade mt-6 type-label text-black">Social media management</p>
       </div>
     </div>
   );

@@ -61,7 +61,7 @@ const items = [
   },
 ];
 
-const EASE = "ease-[cubic-bezier(0.2,0.6,0.2,1)]";
+const EASE = "ease-brand";
 
 const ServicesIndex = () => {
   const [active, setActive] = useState(0);
@@ -80,7 +80,7 @@ const ServicesIndex = () => {
   return (
     <section
       aria-labelledby="services-index-heading"
-      className="relative isolate overflow-hidden bg-light px-6 section-y text-dark"
+      className="relative isolate overflow-hidden bg-white px-6 section-y text-black"
     >
       {/* Warm paper texture behind everything */}
       <Image
@@ -93,17 +93,12 @@ const ServicesIndex = () => {
 
       <div className="mx-auto max-w-[1140px]">
         <header className="text-center">
-          <p className="flex items-center justify-center gap-4 type-label text-dark-muted">
-            <span aria-hidden="true" className="h-px w-10 bg-gold" />
-            Five ways to work together
-            <span aria-hidden="true" className="h-px w-10 bg-gold" />
-          </p>
           <h2
             id="services-index-heading"
-            className="mt-5 type-h2"
+            className="type-h2"
           >
             Pick your{" "}
-            <span className="font-display font-normal italic text-deep">starting point</span>
+            starting point
           </h2>
         </header>
 
@@ -143,14 +138,6 @@ const ServicesIndex = () => {
                   }`}
                 />
 
-                {/* The thin cream frame inset in the open panel */}
-                <span
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute inset-[14px] border border-light/55 transition-opacity duration-700 motion-reduce:transition-none ${
-                    open ? "opacity-100 delay-200" : "opacity-0"
-                  }`}
-                />
-
                 {/* Opens the panel by click, tap or keyboard */}
                 <button
                   type="button"
@@ -166,11 +153,10 @@ const ServicesIndex = () => {
                 {/* Closed label: number, and the name running up the strip */}
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute inset-0 flex items-center gap-4 px-6 text-light transition-opacity duration-500 motion-reduce:transition-none lg:flex-col lg:items-center lg:justify-between lg:px-0 lg:py-8 ${
+                  className={`pointer-events-none absolute inset-0 flex items-center gap-4 px-6 text-white transition-opacity duration-500 motion-reduce:transition-none lg:flex-col lg:items-center lg:justify-between lg:px-0 lg:py-8 ${
                     open ? "opacity-0" : "opacity-100 delay-300"
                   }`}
                 >
-                  <span className="font-display text-[20px] italic leading-none">0{i + 1}</span>
                   <span className="whitespace-nowrap type-label lg:rotate-180 lg:[writing-mode:vertical-rl]">
                     {item.title}
                   </span>
@@ -180,7 +166,7 @@ const ServicesIndex = () => {
                 <div
                   id={`pick-${item.id}`}
                   inert={!open}
-                  className={`absolute inset-x-0 bottom-0 z-20 px-8 pb-9 text-light transition-[opacity,translate] duration-700 motion-reduce:transition-none lg:min-w-[560px] lg:px-11 lg:pb-11 ${EASE} ${
+                  className={`absolute inset-x-0 bottom-0 z-20 px-8 pb-9 text-white transition-[opacity,translate] duration-700 motion-reduce:transition-none lg:min-w-[560px] lg:px-11 lg:pb-11 ${EASE} ${
                     open ? "translate-y-0 opacity-100 delay-200" : "pointer-events-none translate-y-3 opacity-0"
                   }`}
                 >

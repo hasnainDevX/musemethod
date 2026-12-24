@@ -1,6 +1,6 @@
 // White band between Testimonials and FAQ: the full list of services from the
-// guides running slowly across in Bodoni, alternating roman and italic, with a
-// small gold diamond between each. Only the first copy is read by screen
+// guides running slowly across in upright Bodoni (no italics, 24 Dec 2026), with
+// open space between each (no dots or marks, 24 Dec 2026). Only the first copy is read by screen
 // readers; the second copy makes the loop seamless (see @keyframes marquee).
 
 const services = [
@@ -17,13 +17,9 @@ const services = [
 
 const Half = ({ hidden }) => (
   <span aria-hidden={hidden || undefined} className="flex shrink-0 items-center">
-    {services.map((service, i) => (
+    {services.map((service) => (
       <span key={service} className="flex items-center whitespace-nowrap">
-        <span className={i % 2 ? "italic" : ""}>{service}</span>
-        <span
-          aria-hidden="true"
-          className="mx-[0.55em] inline-block size-[0.13em] rotate-45 bg-gold"
-        />
+        <span className="pr-[1.4em]">{service}</span>
       </span>
     ))}
   </span>
@@ -31,8 +27,8 @@ const Half = ({ hidden }) => (
 
 const ServicesMarquee = () => {
   return (
-    <section aria-label="My services" className="relative overflow-hidden bg-white py-6 text-dark md:py-10">
-      <div className="flex w-max animate-[marquee_120s_linear_infinite] font-display text-[40px] font-normal leading-none tracking-[-0.01em] motion-reduce:animate-none md:text-[3vw]">
+    <section aria-label="My services" className="relative overflow-hidden bg-white py-6 text-black md:py-10">
+      <div className="flex w-max animate-[marquee_120s_linear_infinite] font-display text-[40px] font-semibold leading-none tracking-[-0.01em] motion-reduce:animate-none md:text-[3vw]">
         <Half />
         <Half hidden />
       </div>

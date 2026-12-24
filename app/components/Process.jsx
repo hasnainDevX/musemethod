@@ -4,22 +4,22 @@ const steps = [
   {
     lead: "Every service starts with an audit.",
     body: "It gives me a clear foundation to build a tailored strategy, one that supports both your brand and your business.",
-    label: "01 · The audit",
+    label: "The audit",
   },
   {
     lead: "Strategy first, so every post has a reason.",
     body: "Every content idea and caption grows from an in-depth strategy deck, which keeps your content valuable and consistent.",
-    label: "02 · The strategy",
+    label: "The strategy",
   },
   {
     lead: "Everything in one place, so you are never left guessing.",
     body: "Every step is intentional and clearly mapped out, and your client portal keeps it all organized from start to finish.",
-    label: "03 · The client portal",
+    label: "The client portal",
   },
   {
     lead: "Reporting shows what is working.",
     body: "It is the most valuable part of the process: it tells me whether my work is supporting your business, and I adjust the approach to fit what your brand needs.",
-    label: "04 · The monthly report",
+    label: "The monthly report",
   },
 ];
 
@@ -29,7 +29,7 @@ const Process = () => {
   return (
     <section
       aria-labelledby="process-heading"
-      className="relative isolate text-light"
+      className="relative isolate text-white"
       style={{ height: `${steps.length * 100}svh` }}
     >
       {/* The scene behind the cards: arrives with the section, then holds.
@@ -55,7 +55,7 @@ const Process = () => {
             phones */}
         <h2
           id="process-heading"
-          className="absolute inset-x-0 top-[7svh] text-center font-display text-[19vw] uppercase leading-[0.8] text-white/85 lg:top-[4svh] lg:whitespace-nowrap lg:text-[13vw]"
+          className="absolute inset-x-0 top-[7svh] text-center font-display text-[19vw] uppercase leading-[0.8] text-white lg:top-[4svh] lg:whitespace-nowrap lg:text-[13vw]"
         >
           The{" "}
           <br className="lg:hidden" />
@@ -90,7 +90,7 @@ const Process = () => {
           >
             <div className="relative mx-auto h-full max-w-[1366px]">
               <article
-                className={`pointer-events-auto absolute top-[56%] right-5 left-5 flex -translate-y-1/2 flex-col items-center justify-center bg-light text-deep px-9 py-12 text-center lg:top-[58%] lg:right-auto lg:left-1/2 lg:min-h-[min(25.9vw,354px)] lg:w-[37.26%] lg:-translate-x-1/2 lg:px-[min(4.7vw,64px)] lg:py-[min(4vw,56px)]`}
+                className={`pointer-events-auto absolute top-[56%] right-5 left-5 flex -translate-y-1/2 flex-col items-center justify-center bg-white text-black px-9 py-12 text-center lg:top-[58%] lg:right-auto lg:left-1/2 lg:min-h-[min(25.9vw,354px)] lg:w-[37.26%] lg:-translate-x-1/2 lg:px-[min(4.7vw,64px)] lg:py-[min(4vw,56px)]`}
               >
                 {/* Double gold hairline frame inside the card */}
                 <span aria-hidden="true" className="pointer-events-none absolute inset-[10px] border border-gold/60" />

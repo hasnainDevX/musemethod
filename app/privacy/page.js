@@ -88,7 +88,7 @@ export default function PrivacyPage() {
       <main className="flex min-h-screen flex-col">
         <section
           aria-labelledby="privacy-heading"
-          className="relative isolate border-b border-black px-6 section-y text-dark"
+          className="relative isolate border-b border-black px-6 section-y text-black"
         >
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
             <Image src={paper} alt="" fill sizes="100vw" className="object-cover" />
@@ -96,7 +96,7 @@ export default function PrivacyPage() {
           </div>
 
           <div className="mx-auto max-w-[640px]">
-            <p className="type-label text-dark-muted">Last updated {UPDATED}</p>
+            <p className="type-label text-black">Last updated {UPDATED}</p>
             <h1 id="privacy-heading" className="mt-6 type-h2">
               Privacy policy
             </h1>

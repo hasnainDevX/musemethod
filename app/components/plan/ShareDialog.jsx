@@ -102,7 +102,7 @@ const ShareDialog = ({ plan, onClose }) => {
         aria-modal="true"
         aria-labelledby="share-heading"
         onKeyDown={onKeyDown}
-        className="relative flex max-h-[94svh] w-full max-w-[760px] flex-col items-center gap-8 overflow-y-auto bg-white px-6 py-10 text-dark md:flex-row md:gap-12 md:p-12"
+        className="relative flex max-h-[94svh] w-full max-w-[760px] flex-col items-center gap-8 overflow-y-auto bg-white px-6 py-10 text-black md:flex-row md:gap-12 md:p-12"
       >
         <button
           ref={closeButton}
@@ -122,14 +122,14 @@ const ShareDialog = ({ plan, onClose }) => {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={card.url} alt="Your plan as a story card" className="size-full" />
           ) : (
-            <p className="absolute inset-0 grid place-items-center px-6 text-center type-label text-dark-muted">
+            <p className="absolute inset-0 grid place-items-center px-6 text-center type-label text-black">
               {failed ? "The card could not be made here" : "Making your card"}
             </p>
           )}
         </div>
 
         <div className="text-center md:text-left">
-          <p className="type-label text-dark-muted">Your plan, as a story</p>
+          <p className="type-label text-black">Your plan, as a story</p>
           <h2 id="share-heading" className="mt-4 type-h3">
             Share your next four weeks
           </h2>

@@ -2,6 +2,7 @@ import AnnouncementBar from "../components/AnnouncementBar";
 import SiteNav from "../components/SiteNav";
 import AboutIntro from "../components/about/AboutIntro";
 import MeetAmija from "../components/about/MeetAmija";
+import ContentFunnel from "../components/services/ContentFunnel";
 import Process from "../components/Process";
 import Philosophy from "../components/Philosophy";
 import Testimonials from "../components/Testimonials";
@@ -11,7 +12,8 @@ import Footer from "../components/Footer";
 // SiteNav). Opens like Occasions by Nicole's about page with "The Strategist
 // Behind the CONTENT", then "Hi, I'm Amija" (Aligned Operations Co.'s
 // about split), the homepage's process section, "My philosophy" (Soul
-// Coast Creative's band; moved here from the homepage) and client love.
+// Coast Creative's band; moved here from the homepage), client love and
+// the "From scroll to sale" funnel (moved here from Services, 24 Dec 2026).
 // The Process sits between the two oxblood sections so they don't merge.
 
 export const metadata = {
@@ -33,6 +35,7 @@ export default function AboutPage() {
         <Process />
         <Philosophy />
         <Testimonials />
+        <ContentFunnel />
       </main>
       <Footer />
     </>

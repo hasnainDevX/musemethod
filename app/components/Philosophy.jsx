@@ -28,7 +28,7 @@ const Philosophy = () => {
   return (
     <section
       aria-labelledby="philosophy-heading"
-      className="relative bg-deep px-6 section-y text-light"
+      className="relative bg-deep px-6 section-y text-white"
     >
       <div className="mx-auto max-w-[1140px] md:grid md:grid-cols-[minmax(0,440px)_minmax(0,560px)] md:justify-center md:gap-x-[clamp(48px,10vw,140px)]">
         <div className="relative">
@@ -37,7 +37,7 @@ const Philosophy = () => {
           <Reveal>
             <h2
               id="philosophy-heading"
-              className="type-display italic leading-none text-gold md:ml-5 md:whitespace-nowrap"
+              className="type-display leading-none text-white md:ml-5 md:whitespace-nowrap"
             >
               My philosophy
             </h2>
@@ -59,7 +59,7 @@ const Philosophy = () => {
               <h3 className="type-label">
                 {value.title}
               </h3>
-              <p className="mt-4 type-body text-light">
+              <p className="mt-4 type-body text-white">
                 {value.body}
               </p>
             </Reveal>

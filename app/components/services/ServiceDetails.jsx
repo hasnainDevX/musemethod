@@ -98,7 +98,7 @@ const offers = [
 
 const ServiceDetails = () => {
   return (
-    <section aria-label="Services and packages" className="bg-white text-dark">
+    <section aria-label="Services and packages" className="bg-white text-black">
       {offers.map((offer, i) => (
         <article
           key={offer.id}
@@ -106,7 +106,7 @@ const ServiceDetails = () => {
           aria-labelledby={`${offer.id}-title`}
           className="scroll-mt-6"
         >
-          <div className="mx-auto grid max-w-[923px] gap-12 px-6 py-24 lg:grid-cols-[412px_376px] lg:items-center lg:justify-between lg:gap-x-[135px] lg:px-0 lg:py-[128px]">
+          <div className="mx-auto grid max-w-[1180px] gap-12 px-6 py-24 lg:grid-cols-[minmax(0,500px)_minmax(0,520px)] lg:items-center lg:justify-between lg:gap-x-[96px] lg:px-16 lg:py-[128px]">
             <div className={i % 2 ? "lg:order-2" : ""}>
               <h2
                 id={`${offer.id}-title`}
@@ -117,11 +117,11 @@ const ServiceDetails = () => {
               <p className="mt-7 type-body">
                 {offer.body}
               </p>
-              <ul className="mt-[30px] max-w-[340px] border-b border-dark">
+              <ul className="mt-[30px] max-w-[440px] border-b border-black">
                 {offer.includes.map((item) => (
                   <li
                     key={item}
-                    className="flex min-h-[43px] items-center border-t border-dark py-2 type-label"
+                    className="flex min-h-[43px] items-center border-t border-black py-2 type-label"
                   >
                     {item}
                   </li>
@@ -145,7 +145,7 @@ const ServiceDetails = () => {
             </div>
 
             <div
-              className={`relative aspect-[376/412] w-full max-w-[376px] border border-dark ${i % 2 ? "lg:order-1" : ""}`}
+              className={`relative aspect-[376/412] w-full max-w-[520px] border border-black ${i % 2 ? "lg:order-1" : ""}`}
             >
               <Image
                 src={offer.photo}
@@ -156,7 +156,7 @@ const ServiceDetails = () => {
               />
             </div>
           </div>
-          <hr className="mx-auto h-px w-[731px] max-w-[calc(100%-48px)] border-0 bg-black/45" />
+          <hr className="mx-auto h-px w-[1052px] max-w-[calc(100%-48px)] border-0 bg-black/45" />
         </article>
       ))}
     </section>

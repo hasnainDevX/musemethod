@@ -30,14 +30,14 @@ const Hero = () => {
 
         {/* Center Content */}
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-5 pb-16 text-center">
-          <h1 className="font-display text-[2.5rem] font-normal leading-tight tracking-tight text-light md:text-5xl">
+          <h1 className="font-display text-[2.5rem] font-semibold leading-tight tracking-tight text-white md:text-5xl">
             For The Brands Who Want More
           </h1>
 
-          <p className="mt-3 max-w-2xl font-body text-xs uppercase leading-relaxed tracking-wide text-light md:text-base">
-            Social Media Management & Content{" "}
+          <p className="mt-4 max-w-2xl font-body text-[15px] font-light leading-relaxed text-white md:text-lg">
+            Social media management and content{" "}
             <br className="hidden sm:block" />
-            Creation for Beauty, Fashion & Lifestyle Brands
+            creation for beauty, fashion and lifestyle brands
           </p>
 
           <Button href="/booking" tone="dark" className="mt-8">
@@ -49,7 +49,7 @@ const Hero = () => {
             and sitting on the bottom edge (it was 456px wide on a 375px
             screen and mostly below the fold). */}
         <div className="absolute bottom-0 left-0 z-10 w-full overflow-hidden pointer-events-none md:-bottom-[5%]">
-          <p className="mb-0 whitespace-nowrap text-center font-display text-[16.4vw] md:text-[clamp(5rem,15vw,15rem)] italic font-normal leading-[0.85] tracking-tight text-light">
+          <p className="mb-0 whitespace-nowrap text-center font-display text-[16.4vw] md:text-[clamp(5rem,15vw,15rem)] italic font-normal leading-[0.85] tracking-tight text-white">
             Muse Method
           </p>
         </div>

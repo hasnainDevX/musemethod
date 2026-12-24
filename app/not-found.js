@@ -17,7 +17,7 @@ export default function NotFound() {
       <main className="flex flex-col">
         <section
           aria-labelledby="not-found-heading"
-          className="relative isolate grid min-h-[78svh] place-items-center border-b border-black px-6 section-y text-center text-dark"
+          className="relative isolate grid min-h-[78svh] place-items-center border-b border-black px-6 section-y text-center text-black"
         >
           <Image
             src="/videos/amija-typing-closeup-poster.jpg"
@@ -30,7 +30,7 @@ export default function NotFound() {
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/15" />
 
           <div className="mx-auto w-full max-w-[760px] border border-dark/60 bg-white panel-pad">
-            <p className="type-label text-dark-muted">Page not found</p>
+            <p className="type-label text-black">Page not found</p>
             <h1 id="not-found-heading" className="mx-auto mt-6 max-w-[560px] type-h2">
               This page has moved on
             </h1>
@@ -45,7 +45,7 @@ export default function NotFound() {
             <p className="mt-8">
               <Link
                 href="/plan"
-                className="inline-block border-b border-gold pb-1 type-label text-deep transition-colors duration-300 hover:border-deep motion-reduce:transition-none"
+                className="inline-block border-b border-gold pb-1 type-label text-black transition-colors duration-300 hover:border-deep motion-reduce:transition-none"
               >
                 Plan your next four weeks
               </Link>

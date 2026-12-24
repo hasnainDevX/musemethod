@@ -6,6 +6,7 @@ import Button from "../Button";
 import TextMarquee from "../TextMarquee";
 import { emailReady, sendEmail } from "../../lib/sendEmail";
 import paper from "../../assets/textures/paper-fibre.jpeg";
+import deskCoffee from "../../assets/team/amija-desk-coffee.jpg";
 
 // The inquiry page, laid out like LNC Studio's contact page (measured at
 // 1366px): one calm section with a tall picture set in from the left edge
@@ -32,14 +33,14 @@ const SERVICES = [
   "Not sure yet",
 ];
 
-const label = "block type-label text-dark";
-const subLabel = "block font-body text-[14px] font-light text-dark";
+const label = "block type-label text-black";
+const subLabel = "block font-body text-[14px] font-normal text-black";
 const field =
-  "mt-2 block w-full rounded-none border-0 border-b border-dark/70 bg-transparent px-0 py-2.5 font-body text-base font-light text-dark outline-none transition-colors duration-300 placeholder:text-dark/60 focus:border-deep motion-reduce:transition-none";
+  "mt-2 block w-full rounded-none border-0 border-b border-dark/70 bg-transparent px-0 py-2.5 font-body text-base font-normal text-black outline-none transition-colors duration-300 placeholder:text-black/60 focus:border-deep motion-reduce:transition-none";
 // The visible "(required)" note; the field's own required attribute is what
 // screen readers announce
 const Required = () => (
-  <span aria-hidden="true" className="ml-1.5 font-body text-[12px] font-light normal-case tracking-normal text-dark/70">
+  <span aria-hidden="true" className="ml-1.5 font-body text-[12px] font-normal normal-case tracking-normal text-black">
     (required)
   </span>
 );
@@ -52,7 +53,7 @@ const Select = ({ id, name, required, placeholder, children }) => (
       name={name}
       required={required}
       defaultValue=""
-      className={`${field} cursor-pointer appearance-none pr-8 invalid:text-dark/60`}
+      className={`${field} cursor-pointer appearance-none pr-8 invalid:text-black`}
     >
       <option value="" disabled>
         {placeholder}
@@ -62,7 +63,7 @@ const Select = ({ id, name, required, placeholder, children }) => (
     <svg
       aria-hidden="true"
       viewBox="0 0 12 8"
-      className="pointer-events-none absolute bottom-4 right-1 w-3 fill-none stroke-dark"
+      className="pointer-events-none absolute bottom-4 right-1 w-3 fill-none stroke-black"
     >
       <path d="M1 1.5l5 5 5-5" strokeWidth="1" />
     </svg>
@@ -131,7 +132,7 @@ const BookingForm = () => {
     <section
       id="booking-form"
       aria-labelledby="booking-form-heading"
-      className="relative isolate scroll-mt-20 overflow-hidden text-dark"
+      className="relative isolate scroll-mt-20 overflow-hidden text-black"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <Image src={paper} alt="" fill sizes="100vw" className="object-cover" />
@@ -154,15 +155,17 @@ const BookingForm = () => {
           aria-hidden="true"
           className="relative z-10 ml-[10%] mr-[22%] mt-14 aspect-[4/5] overflow-hidden bg-dark sm:ml-[12%] sm:mr-[36%] lg:ml-[11.6vw] lg:mr-0 lg:mt-[104px] lg:aspect-auto lg:min-h-[760px]"
         >
-          <video
-            src="/videos/process-amija-workspace-walk.mp4"
-            poster="/videos/process-amija-workspace-walk.jpg"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="absolute inset-0 size-full object-cover"
+          {/* A still of Amija at her sunlit desk with a coffee, from her
+              office clip (source-media/videos/IMG_1178.MOV at 45s), in place
+              of the walking video. */}
+          <Image
+            src={deskCoffee}
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 1024px) 38vw, 70vw"
+            placeholder="blur"
+            className="object-cover object-[100%_50%]"
           />
         </div>
 
@@ -266,7 +269,7 @@ const BookingForm = () => {
               </Button>
               <p
                 aria-live="polite"
-                className={`mt-5 max-w-[440px] font-body text-[13px] font-light leading-relaxed ${status === "error" ? "text-deep" : "text-dark/80"}`}
+                className={`mt-5 max-w-[440px] font-body text-[13px] font-normal leading-relaxed ${status === "error" ? "font-medium text-black" : "text-black"}`}
               >
                 {NOTES[status]}
               </p>

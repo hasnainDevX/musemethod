@@ -110,7 +110,7 @@ export const drawStoryCard = async ({ plan, paperSrc, logoSrc }) => {
 
   ctx.fillStyle = DARK;
   ctx.font = `300 34px ${body}`;
-  ctx.fillText(`${plan.industry.name}  ·  ${plan.perWeek} posts a week`, W / 2, 706);
+  ctx.fillText(`${plan.industry.name}, ${plan.perWeek} posts a week`, W / 2, 706);
   hairline(ctx, W / 2, 752, 90);
 
   // The four weeks: a dot for every day, a full circle for every post

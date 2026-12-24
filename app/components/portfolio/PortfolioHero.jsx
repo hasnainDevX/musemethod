@@ -40,7 +40,7 @@ const photos = [
 
 const PortfolioHero = () => {
   return (
-    <section aria-labelledby="portfolio-heading" className="bg-white text-dark">
+    <section aria-labelledby="portfolio-heading" className="bg-white text-black">
       {/* The strip: two identical halves sliding left by one half (see
           @keyframes marquee); only the first half is read out */}
       <div className="overflow-hidden">

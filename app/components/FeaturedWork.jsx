@@ -50,7 +50,7 @@ const Card = ({ item, sizes, copy = false }) => (
         className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
       />
     </div>
-    <p className="mt-[28px] type-label text-dark-muted">{item.label}</p>
+    <p className="mt-[28px] type-label text-black">{item.label}</p>
     <h3 className="mt-[10px] type-h3">{item.title}</h3>
   </a>
 );
@@ -60,14 +60,14 @@ const FeaturedWork = () => {
     <section
       id="portfolio"
       aria-labelledby="work-heading"
-      className="relative scroll-mt-20 bg-white px-6 py-24 text-dark lg:px-[64px] lg:py-section"
+      className="relative scroll-mt-20 bg-white px-6 py-24 text-black lg:px-[64px] lg:py-section"
     >
       <Reveal>
         <h2
           id="work-heading"
           className="type-h2"
         >
-          Featured <em className="italic">Work</em>
+          Featured Work
         </h2>
       </Reveal>
 

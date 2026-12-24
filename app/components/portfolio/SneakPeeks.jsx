@@ -66,7 +66,7 @@ const SneakPeeks = () => {
   return (
     <section
       aria-labelledby="peeks-heading"
-      className="overflow-hidden bg-white px-6 section-y text-center text-dark"
+      className="overflow-hidden bg-white px-6 section-y text-center text-black"
     >
       <h2
         id="peeks-heading"
@@ -77,7 +77,7 @@ const SneakPeeks = () => {
 
       <div className="mx-auto mt-12 max-w-[981px] overflow-hidden [--gap:16px] md:[--gap:36px] lg:mt-16">
         <ul
-          className="flex gap-(--gap) transition-transform duration-700 ease-[cubic-bezier(0.2,0.6,0.2,1)] motion-reduce:transition-none"
+          className="flex gap-(--gap) transition-transform duration-700 ease-brand motion-reduce:transition-none"
           style={{ transform: `translateX(calc(${-shown} * (100% + var(--gap)) / ${perView}))` }}
         >
           {slides.map((slide, i) => {

@@ -25,7 +25,7 @@ const MeetAmija = () => {
   return (
     <section
       aria-labelledby="meet-amija-heading"
-      className="relative isolate overflow-hidden bg-deep px-6 section-y text-light lg:grid lg:grid-cols-[30vw_1fr] lg:items-start lg:px-0 xl:grid-cols-[30vw_1fr_15vw] xl:pr-[4.5vw]"
+      className="relative isolate overflow-hidden bg-deep px-6 section-y text-white lg:grid lg:grid-cols-[30vw_1fr] lg:items-start lg:px-0 xl:grid-cols-[30vw_1fr_15vw] xl:pr-[4.5vw]"
     >
       {/* Desktop: "Get to know me" drifting behind the photo (LNC Studio) */}
       <TextMarquee
@@ -70,11 +70,11 @@ const MeetAmija = () => {
         <h2 id="meet-amija-heading" className="type-h2">
           Hi, I&rsquo;m <em className="italic">Amija.</em>
         </h2>
-        <p className="mt-5 type-label text-light-muted">
-          Founder &middot; Social media strategist
+        <p className="mt-5 type-label text-white">
+          Founder and social media strategist
         </p>
 
-        <div className="mt-10 space-y-5 type-body text-light-muted">
+        <div className="mt-10 space-y-5 type-body text-white">
           <p>
             I don&rsquo;t believe your brand needs to post more. I believe it
             needs to post with intention.
@@ -88,7 +88,7 @@ const MeetAmija = () => {
 
         <ul className="mt-10 space-y-3">
           {points.map((point) => (
-            <li key={point} className="flex items-baseline gap-4 type-body font-normal text-light">
+            <li key={point} className="flex items-baseline gap-4 type-body font-normal text-white">
               <span aria-hidden="true" className="h-px w-8 shrink-0 translate-y-[-0.3em] bg-gold" />
               {point}
             </li>
@@ -97,7 +97,6 @@ const MeetAmija = () => {
 
         <Button href="/booking" tone="dark" className="mt-12">
           Let&apos;s write your brand&apos;s story
-          <span aria-hidden="true">→</span>
         </Button>
       </Reveal>
 

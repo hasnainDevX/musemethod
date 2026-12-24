@@ -17,13 +17,13 @@ const PlanSheet = ({ plan }) => {
   const end = addDays(plan.start, 27);
 
   return (
-    <div className="plan-sheet hidden bg-white font-body text-dark print:block">
+    <div className="plan-sheet hidden bg-white font-body text-black print:block">
       <header className="flex items-start justify-between border-b border-gold pb-5">
         <div>
-          <p className="text-[9px] font-medium uppercase tracking-[0.18em] text-dark-muted">Your content plan</p>
+          <p className="text-[9px] font-medium uppercase tracking-[0.18em] text-black">Your content plan</p>
           <h1 className="mt-2 font-display text-[26px] leading-tight">Your next four weeks</h1>
-          <p className="mt-2 text-[11px] font-light">
-            {plan.industry.name} · {plan.goal.name} · {plan.perWeek} posts a week ·{" "}
+          <p className="mt-2 text-[11px] font-normal">
+            {plan.industry.name}, {plan.goal.name.toLowerCase()}, {plan.perWeek} posts a week,{" "}
             {date.format(plan.start)} to {date.format(end)}
           </p>
         </div>
@@ -35,7 +35,7 @@ const PlanSheet = ({ plan }) => {
           <li key={stage.id} className="flex items-center gap-2 text-[10px]">
             <span className="size-2" style={{ background: stage.color }} />
             <span className="font-medium uppercase tracking-[0.14em]">{stage.name}</span>
-            <span className="font-light text-dark-muted">{plan.counts[stage.id]}</span>
+            <span className="font-normal text-black">{plan.counts[stage.id]}</span>
           </li>
         ))}
       </ul>
@@ -44,13 +44,13 @@ const PlanSheet = ({ plan }) => {
         <section key={week.week} className="mt-6 break-inside-avoid">
           <h2 className="flex items-baseline gap-3 font-display text-[15px]">
             Week {WEEK_WORDS[w]}
-            <span className="font-body text-[9px] font-medium uppercase tracking-[0.16em] text-dark-muted">
+            <span className="font-body text-[9px] font-medium uppercase tracking-[0.16em] text-black">
               {short.format(week.start)} to {short.format(addDays(week.start, 6))}
             </span>
           </h2>
           <table className="mt-2 w-full border-collapse text-left text-[10px] leading-[1.45]">
             <thead>
-              <tr className="border-b border-dark/30 text-[8px] font-medium uppercase tracking-[0.16em] text-dark-muted">
+              <tr className="border-b border-dark/30 text-[8px] font-medium uppercase tracking-[0.16em] text-black">
                 <th className="w-[13%] py-1.5 font-medium">Day</th>
                 <th className="w-[12%] py-1.5 font-medium">Format</th>
                 <th className="py-1.5 font-medium">Post</th>
@@ -67,7 +67,7 @@ const PlanSheet = ({ plan }) => {
                   <td className="py-2 pr-3">{post.format}</td>
                   <td className="py-2 pr-3">
                     <span className="font-display text-[12px]">{post.title}</span>
-                    <span className="block text-[10.5px] text-dark/80">{post.idea}</span>
+                    <span className="block text-[10.5px] text-black">{post.idea}</span>
                   </td>
                   <td className="py-2 pr-3">
                     <span className="flex items-center gap-1.5">
@@ -85,9 +85,9 @@ const PlanSheet = ({ plan }) => {
         </section>
       ))}
 
-      <footer className="mt-8 break-inside-avoid border-t border-gold pt-4 text-[10px] font-light leading-[1.6]">
+      <footer className="mt-8 break-inside-avoid border-t border-gold pt-4 text-[10px] font-normal leading-[1.6]">
         <p>
-          <span className="font-display text-[13px] italic">Rather I made these posts for you?</span> Book a free
+          <span className="font-display text-[13px]">Rather I made these posts for you?</span> Book a free
           discovery call at {typeof window !== "undefined" ? window.location.host : "musemethod"}/booking or message
           @musemethod.agency on Instagram.
         </p>

@@ -14,7 +14,7 @@ const AboutIntro = () => {
   return (
     <section
       aria-labelledby="about-intro-heading"
-      className="bg-white px-6 section-y text-center text-dark lg:px-0"
+      className="bg-white px-6 section-y text-center text-black lg:px-0"
     >
       <h1
         id="about-intro-heading"

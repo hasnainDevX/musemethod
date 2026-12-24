@@ -28,7 +28,7 @@ const Marquee = () => {
             aria-hidden={hidden || undefined}
             className="flex items-center whitespace-nowrap"
           >
-            <span className="border border-black bg-light px-8 py-1.5 font-display text-lg font-bold text-dark">
+            <span className="border border-black bg-white px-8 py-1.5 font-display text-lg font-bold text-black">
               {item}
             </span>
           </span>

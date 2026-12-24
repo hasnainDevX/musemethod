@@ -12,7 +12,7 @@ const WorkCta = () => {
   return (
     <section
       aria-labelledby="work-cta-heading"
-      className="relative isolate px-6 section-y text-center text-dark"
+      className="relative isolate px-6 section-y text-center text-black"
     >
       <Image
         src="/videos/amija-typing-closeup-poster.jpg"

@@ -28,7 +28,7 @@ const Half = ({ hidden }) => (
 
 const BookingStrip = () => {
   return (
-    <div className="overflow-hidden bg-deep py-4 text-light">
+    <div className="overflow-hidden bg-deep py-4 text-white">
       <div className="flex w-max animate-[marquee_70s_linear_infinite] type-label motion-reduce:animate-none">
         <Half />
         <Half hidden />

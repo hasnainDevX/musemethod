@@ -1,8 +1,6 @@
-import Image from "next/image";
 import Button from "./Button";
 import Reveal from "./Reveal";
 import GridLines from "./GridLines";
-import beadCutout from "../assets/cutouts/bead-bracelet.png";
 
 // Services on the homepage:
 //   1. Three tall photo cards, laid out like Brand & Bloom's service cards
@@ -45,19 +43,16 @@ const Services = () => {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative scroll-mt-20 border-t border-black bg-white text-dark"
+      className="relative scroll-mt-20 border-t border-black bg-white text-black"
     >
       {/* 1. Service cards (Brand & Bloom layout) */}
       <div className="border-t border-dark px-6 section-y lg:px-16">
         <Reveal className="text-center">
-          <p className="type-label">
-            Services
-          </p>
           <h2
             id="services-heading"
-            className="mt-4 type-h2"
+            className="type-h2"
           >
-            Ways to work <em className="italic">together</em>
+            Ways to work together
           </h2>
         </Reveal>
 
@@ -80,7 +75,7 @@ const Services = () => {
                 playsInline
                 preload="metadata"
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 size-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.2,0.6,0.2,1)] group-focus-within:scale-[1.06] group-hover:scale-[1.06] motion-reduce:transition-none"
+                className="absolute inset-0 -z-10 size-full object-cover transition-transform duration-[1400ms] ease-brand group-focus-within:scale-[1.06] group-hover:scale-[1.06] motion-reduce:transition-none"
               />
               {/* Flat wash as on the reference, plus a soft fade under the
                   text so it reads on any photo */}
@@ -109,31 +104,26 @@ const Services = () => {
         </ul>
       </div>
 
-      {/* 2. Custom packages band */}
-      <div className="relative isolate overflow-hidden border-t border-black bg-light px-6 py-24 text-center text-deep lg:py-36">
+      {/* 2. Custom packages band: a split. The heading on the left at
+          display size, the words and button beside it (bracelet removed,
+          24 Dec 2026). */}
+      <div className="relative isolate overflow-hidden border-t border-black bg-white px-6 section-y text-black lg:px-16">
         <GridLines />
-        {/* Cut-out bracelet bleeding off the right edge (desktop only) */}
-        <Image
-          src={beadCutout}
-          alt=""
-          sizes="17vw"
-          className="pointer-events-none absolute top-1/2 right-[-1vw] hidden w-[17vw] max-w-[300px] -translate-y-1/2 drop-shadow-[0_14px_18px_rgba(54,32,23,0.18)] lg:block"
-        />
-        <Reveal>
-          <h3 className="mx-auto max-w-[22rem] type-h3 lg:max-w-none">
-            Looking for something a little{" "}
-            <br className="hidden lg:block" />
-            <em className="italic">custom</em>?
+        <div className="relative mx-auto grid max-w-[1180px] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-x-24">
+          <h3 className="max-w-[12ch] type-display">
+            Looking for something a little custom?
           </h3>
-          <p className="mx-auto mt-6 max-w-[36rem] type-lead lg:mt-[2vw] lg:max-w-[46.6vw]">
-            I curate custom packages and monthly retainers for brands that
-            need something more tailored to their goals. Ask about them on
-            your free discovery call.
-          </p>
-          <Button href="/booking" className="mt-10">
-            Shape a package around you
-          </Button>
-        </Reveal>
+          <div>
+            <p className="type-body">
+              I curate custom packages and monthly retainers for brands that
+              need something more tailored to their goals. Ask about them on
+              your free discovery call.
+            </p>
+            <Button href="/booking" className="mt-10">
+              Shape a package around you
+            </Button>
+          </div>
+        </div>
       </div>
     </section>
   );

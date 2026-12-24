@@ -3,7 +3,6 @@ import ServicesHero from "../components/services/ServicesHero";
 import ServicesIndex from "../components/services/ServicesIndex";
 import WhatWeBring from "../components/services/WhatWeBring";
 import ServiceDetails from "../components/services/ServiceDetails";
-import ContentFunnel from "../components/services/ContentFunnel";
 import ContentStyles from "../components/services/ContentStyles";
 import SoundLikeYou from "../components/services/SoundLikeYou";
 import Testimonials from "../components/Testimonials";
@@ -32,7 +31,6 @@ export default function ServicesPage() {
         <ServicesIndex />
         <WhatWeBring />
         <ServiceDetails />
-        <ContentFunnel />
         <ContentStyles />
         <SoundLikeYou />
         <Testimonials />

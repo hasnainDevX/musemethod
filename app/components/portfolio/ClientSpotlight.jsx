@@ -61,7 +61,7 @@ const ClientSpotlight = () => {
   return (
     <section
       aria-labelledby="spotlight-heading"
-      className="relative z-10 isolate bg-white px-6 py-24 text-dark xl:h-[830px] xl:p-0"
+      className="relative z-10 isolate bg-white px-6 py-24 text-black xl:h-[830px] xl:p-0"
     >
       {/* Paper texture under a white wash (the wash sets how much shows) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">

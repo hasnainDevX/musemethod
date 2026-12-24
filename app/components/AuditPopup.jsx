@@ -175,7 +175,7 @@ const AuditPopup = () => {
         aria-labelledby="audit-heading"
         tabIndex={-1}
         onKeyDown={onKeyDown}
-        className={`relative flex max-h-[92svh] w-full flex-col overflow-y-auto bg-white text-dark outline-none transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] md:grid md:max-h-none md:max-w-[820px] md:grid-cols-[47fr_53fr] md:overflow-visible motion-reduce:transition-none ${
+        className={`relative flex max-h-[92svh] w-full flex-col overflow-y-auto bg-white text-black outline-none transition-transform duration-500 ease-brand md:grid md:max-h-none md:max-w-[820px] md:grid-cols-[47fr_53fr] md:overflow-visible motion-reduce:transition-none ${
           visible ? "translate-y-0" : "translate-y-full md:translate-y-3"
         }`}
       >
@@ -194,7 +194,7 @@ const AuditPopup = () => {
             type="button"
             aria-label="Close"
             onClick={close}
-            className="absolute right-3 top-3 grid size-10 cursor-pointer place-items-center text-dark transition-colors duration-300 hover:text-deep md:right-[14px] md:top-[14px] motion-reduce:transition-none"
+            className="absolute right-3 top-3 grid size-10 cursor-pointer place-items-center text-black transition-colors duration-300 hover:text-deep md:right-[14px] md:top-[14px] motion-reduce:transition-none"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="w-5 fill-none stroke-current">
               <path d="M5 5l14 14M19 5L5 19" strokeWidth="1.4" />
@@ -251,7 +251,7 @@ const AuditPopup = () => {
                   aria-invalid={Boolean(error)}
                   aria-describedby={error ? "audit-error" : undefined}
                   onChange={() => error && setError("")}
-                  className="block h-[48px] w-full rounded-none border border-dark/25 bg-white px-4 font-body text-[14px] font-light text-dark outline-none transition-colors duration-300 placeholder:text-dark-muted focus:border-deep motion-reduce:transition-none"
+                  className="block h-[48px] w-full rounded-none border border-dark/25 bg-white px-4 font-body text-[14px] font-normal text-black outline-none transition-colors duration-300 placeholder:text-black/60 focus:border-deep motion-reduce:transition-none"
                 />
                 {emailReady && (
                   <>
@@ -267,12 +267,12 @@ const AuditPopup = () => {
                       aria-invalid={Boolean(error)}
                       aria-describedby={error ? "audit-error" : undefined}
                       onChange={() => error && setError("")}
-                      className="mt-2 block h-[48px] w-full rounded-none border border-dark/25 bg-white px-4 font-body text-[14px] font-light text-dark outline-none transition-colors duration-300 placeholder:text-dark-muted focus:border-deep motion-reduce:transition-none"
+                      className="mt-2 block h-[48px] w-full rounded-none border border-dark/25 bg-white px-4 font-body text-[14px] font-normal text-black outline-none transition-colors duration-300 placeholder:text-black/60 focus:border-deep motion-reduce:transition-none"
                     />
                   </>
                 )}
                 {error && (
-                  <p id="audit-error" className="mt-2 text-left font-body text-[12px] text-deep">
+                  <p id="audit-error" className="mt-2 text-left font-body text-[12px] text-black">
                     {error}
                   </p>
                 )}
@@ -286,7 +286,7 @@ const AuditPopup = () => {
                 </Button>
               </form>
 
-              <p className="mt-4 font-body text-[11px] font-light text-dark-muted">
+              <p className="mt-4 font-body text-[11px] font-normal text-black">
                 I will only use this to send your audit.
               </p>
               <button

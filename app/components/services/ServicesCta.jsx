@@ -9,7 +9,7 @@ const ServicesCta = () => {
   return (
     <section
       aria-labelledby="services-cta-heading"
-      className="relative isolate border-t border-black px-6 section-y text-center text-dark"
+      className="relative isolate border-t border-black px-6 section-y text-center text-black"
     >
       <Image
         src="/videos/amija-workspace-walk-poster.jpg"

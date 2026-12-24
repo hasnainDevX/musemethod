@@ -1,7 +1,5 @@
-import Image from "next/image";
 import Reveal from "./Reveal";
 import RotatingWord from "./RotatingWord";
-import limestone from "../assets/textures/limestone.png";
 import Button from "./Button";
 
 // "Why it matters", modelled on septembersocialmedia.com (measured at 1366px):
@@ -9,8 +7,8 @@ import Button from "./Button";
 // - Bodoni Moda (type-h2 / type-h3): statement and lead; Montserrat body
 // - a typing word on its own line, then words only: the lead on the left,
 //   the detail with a bold phrase and the button on the right, a brush swash
-//   bleeding off the right edge, and two client quotes on cream cards sliding
-//   in from the sides. No photos: Amija appears further down, in "Hi, I'm
+//   bleeding off the right edge, and two client quotes side by side as
+//   pull quotes with a gold brush under the key phrase (24 Dec 2026). No photos: Amija appears further down, in "Hi, I'm
 //   Amija", so this section stays about the visitor's brand.
 // All copy is draft.
 
@@ -21,11 +19,15 @@ const words = ["remembered", "chosen", "trusted", "seen"];
 // different sentences, so no line repeats where two sections meet.
 const messages = [
   {
-    text: "I appreciated her creativity, fresh perspective, and the thought she put into developing my personal brand and content strategy.",
+    before: "I appreciated her creativity, ",
+    mark: "fresh perspective",
+    after: ", and the thought she put into developing my personal brand and content strategy.",
     name: "Mildred Estrada",
   },
   {
-    text: "She made the process feel effortless, and I couldn’t be happier with how everything turned out.",
+    before: "She made the process feel ",
+    mark: "effortless",
+    after: ", and I couldn’t be happier with how everything turned out.",
     name: "Niya’s Takeout",
   },
 ];
@@ -52,28 +54,14 @@ const Swash = ({ id, className }) => (
 
 const WhyItMatters = () => {
   return (
-    <section className="relative isolate overflow-hidden bg-white text-deep">
-      {/* Background: limestone texture under a cream overlay (the overlay's
-          opacity sets how much texture shows) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-      >
-        <Image
-          src={limestone}
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-white/70" />
-      </div>
+    <section className="relative isolate overflow-hidden bg-white text-black">
+      {/* Plain white ground (his ask, 24 Dec 2026; the limestone texture was removed) */}
       <div className="mx-auto max-w-[90rem] px-6 section-y sm:px-10 md:px-14 lg:px-20">
         {/* Statement with the typing word on its own line */}
         <Reveal>
           <h2 className="mx-auto max-w-[15em] text-center type-h2">
             A social media studio for beauty and lifestyle brands who want to be
-            <RotatingWord words={words} className="mt-2 block italic" />
+            <RotatingWord words={words} className="mt-2 block" />
           </h2>
         </Reveal>
 
@@ -88,11 +76,11 @@ const WhyItMatters = () => {
               id="swash-mobile"
               className="-mr-6 mb-8 ml-auto block h-6 w-[70%] text-gold sm:-mr-10 md:-mr-14 lg:hidden"
             />
-            <p className="type-h3 leading-[1.35]">
+            <p className="text-xl">
               Social media shouldn&rsquo;t feel like something your business
               relies on at the expense of your energy. Done well, it makes a{" "}
-              <em className="underline decoration-1 underline-offset-[0.2em]">
-                quiet, lasting difference.
+              <em className="not-italic underline decoration-1 underline-offset-[0.2em]">
+                lasting difference.
               </em>
             </p>
           </Reveal>
@@ -106,11 +94,11 @@ const WhyItMatters = () => {
               </p>
               <p>
                 Here,{" "}
-                <strong className="font-medium text-deep">
+                <strong className="font-medium text-black">
                   content is built with intention, rooted in strategy and
                   values,
                 </strong>{" "}
-                and grounded in a real understanding of your audience, so
+                and grounded in knowing your audience, so
                 showing up feels easier and true to your brand.
               </p>
             </div>
@@ -120,24 +108,30 @@ const WhyItMatters = () => {
           </Reveal>
         </div>
 
-        {/* Client messages, DM style, sliding in from each side */}
-        <div className="mt-20 grid gap-8 md:mt-28 md:grid-cols-2 md:gap-x-[8%] lg:px-[6%]">
+        {/* Client words: two pull quotes side by side, no cards, one black
+            hairline between them, the key phrase marked with the section's
+            gold brush stroke. Compact, so the section ends calmly. */}
+        <div className="mx-auto mt-20 grid max-w-[1100px] border-t border-black md:mt-24 md:grid-cols-2">
           {messages.map((message, i) => (
-            <Reveal
-              key={i}
-              delay={i * 120}
-              className={i === 0 ? "reveal-left" : "reveal-right"}
+            <figure
+              key={message.name}
+              className={`pt-12 md:pt-14 ${i === 0 ? "md:pr-14" : "mt-12 border-t border-black md:mt-0 md:border-t-0 md:border-l md:pl-14"}`}
             >
-              <figure className="relative flex h-full flex-col items-center justify-center border border-dark bg-light px-10 py-14 text-center sm:px-14 lg:py-16">
-                <span aria-hidden="true" className="pointer-events-none absolute inset-[10px] border border-gold/60" />
-                <blockquote className="relative type-quote text-dark">
-                  {message.text}
-                </blockquote>
-                <figcaption className="relative mt-6 type-label text-dark">
-                  {message.name}
-                </figcaption>
-              </figure>
-            </Reveal>
+              <blockquote className="font-display text-[21px] leading-[1.45] font-medium text-black lg:text-[23px]">
+                &ldquo;{message.before}
+                <span className="relative inline-block whitespace-nowrap">
+                  <Swash
+                    id={`swash-quote-${i}`}
+                    className="pointer-events-none absolute -bottom-[0.35em] left-[-4%] -z-10 h-[0.55em] w-[108%] text-gold/70"
+                  />
+                  {message.mark}
+                </span>
+                {message.after}&rdquo;
+              </blockquote>
+              <figcaption className="mt-6 type-label text-black">
+                {message.name}
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>

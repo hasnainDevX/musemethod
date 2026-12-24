@@ -47,7 +47,7 @@ const Faq = () => {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative isolate scroll-mt-20 overflow-hidden bg-deep px-6 section-y text-light"
+      className="relative isolate scroll-mt-20 overflow-hidden bg-deep px-6 section-y text-white"
     >
       <Reveal>
         <h2
@@ -55,7 +55,7 @@ const Faq = () => {
           className="text-center type-h2"
         >
           <span className="uppercase">Frequently asked</span>{" "}
-          <em className="italic">Questions</em>
+          Questions
         </h2>
       </Reveal>
 

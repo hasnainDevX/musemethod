@@ -14,7 +14,7 @@ import Parallax from "../Parallax";
 const PortfolioClosing = () => {
   return (
     <section aria-labelledby="closing-heading" className="bg-white px-4 py-16 lg:px-16 lg:py-24">
-      <div className="relative mx-auto flex h-[480px] max-w-[1260px] flex-col items-center justify-center overflow-hidden bg-dark px-6 text-center text-light lg:h-[620px] rounded-3xl isolate">
+      <div className="relative mx-auto flex h-[480px] max-w-[1260px] flex-col items-center justify-center overflow-hidden bg-dark px-6 text-center text-white lg:h-[620px] rounded-3xl isolate">
         <Parallax>
           <Image
             src={creatorKit}

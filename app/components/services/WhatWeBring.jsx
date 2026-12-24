@@ -18,7 +18,7 @@ const WhatWeBring = () => {
   return (
     <section
       aria-labelledby="bring-heading"
-      className="border-y border-black bg-light px-6 section-y text-center text-dark"
+      className="border-y border-black bg-white px-6 section-y text-center text-black"
     >
       <h2
         id="bring-heading"

@@ -326,7 +326,7 @@ const OnSet = () => {
   };
 
   return (
-    <section aria-labelledby="onset-heading" className="relative isolate overflow-hidden px-6 section-y text-light lg:px-[86px]">
+    <section aria-labelledby="onset-heading" className="relative isolate overflow-hidden px-6 section-y text-white lg:px-[86px]">
       {/* Dark brown with a linen weave pressed into it */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-dark">
         <Image src={weave} alt="" fill sizes="100vw" className="object-cover contrast-[2.2] mix-blend-multiply" />
@@ -335,12 +335,11 @@ const OnSet = () => {
       <div className="mx-auto max-w-[1180px]">
         <header className="grid gap-y-6 lg:grid-cols-2 lg:items-end lg:gap-x-16">
           <div>
-            <p className="type-label text-light">On set</p>
-            <h2 id="onset-heading" className="mt-5 type-h2">
-              Take the shot, <span className="italic text-gold">keep the print</span>
+            <h2 id="onset-heading" className="type-h2">
+              Take the shot, keep the print
             </h2>
           </div>
-          <p className="max-w-[470px] text-pretty type-body text-light/85">
+          <p className="max-w-[470px] text-pretty type-body text-white">
             Three set-ups from my product shoots. Frame anything you like and
             take the photo. Your print lands on the table, so pick it up and
             move it around.
@@ -408,7 +407,7 @@ const OnSet = () => {
           <div ref={tableRef} className="relative mt-[3px] h-[300px] bg-black/25 lg:h-[330px]">
             <div aria-hidden="true" className="pointer-events-none absolute inset-3 border border-gold/40" />
             {prints.length === 0 && (
-              <p className="absolute inset-0 grid place-items-center px-6 text-center type-tagline text-light/75">
+              <p className="absolute inset-0 grid place-items-center px-6 text-center type-tagline text-white">
                 Your prints land here
               </p>
             )}
@@ -435,7 +434,7 @@ const OnSet = () => {
                   ))}
                 </div>
                 <div className="pointer-events-none absolute inset-[3px] border border-gold/60" />
-                <p className="absolute inset-x-0 bottom-[9px] text-center font-display text-[13px] italic text-dark">
+                <p className="absolute inset-x-0 bottom-[9px] text-center font-display text-[13px] text-black">
                   {p.caption}
                 </p>
               </div>
@@ -444,7 +443,7 @@ const OnSet = () => {
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <p className="type-label text-light/80">
+          <p className="type-label text-white">
             <span className="pointer-coarse:hidden">Click to shoot, drag a print to toss it</span>
             <span className="hidden pointer-coarse:inline">Tap to shoot, drag a print to toss it</span>
           </p>
@@ -452,7 +451,7 @@ const OnSet = () => {
             <button
               type="button"
               onClick={clear}
-              className="cursor-pointer border-b border-gold pb-1 type-label text-light transition-colors duration-300 hover:text-gold motion-reduce:transition-none"
+              className="cursor-pointer border-b border-gold pb-1 type-label text-white transition-colors duration-300 hover:text-gold motion-reduce:transition-none"
             >
               Clear the table
             </button>

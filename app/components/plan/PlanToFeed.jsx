@@ -50,23 +50,22 @@ const PlanToFeed = () => {
   return (
     <section
       aria-labelledby="plan-feed-heading"
-      className="relative border-b border-black bg-white px-6 section-y text-dark lg:px-[86px]"
+      className="relative border-b border-black bg-white px-6 section-y text-black lg:px-[86px]"
     >
       <div className="mx-auto grid max-w-[1040px] items-center gap-16 lg:grid-cols-[1fr_440px] lg:gap-28">
         <Reveal>
-          <p className="type-label text-dark-muted">From plan to feed</p>
-          <h2 id="plan-feed-heading" className="mt-5 max-w-[460px] type-h2">
+          <h2 id="plan-feed-heading" className="max-w-[460px] type-h2">
             Every post starts with a job to do
           </h2>
           <p className="mt-12 max-w-[30rem] type-body">
-            This is a real plan I made for a skincare feed: nine content
+            This is a plan I made for a skincare feed: nine content
             pillars, from how to apply it to the story behind the product.
             Drag across to see the post each pillar became. Your four weeks
             above start the same way.
           </p>
           <Link
             href="/portfolio#feeds"
-            className="mt-10 inline-block border-b border-gold pb-1 type-label text-deep transition-colors duration-300 hover:border-deep motion-reduce:transition-none"
+            className="mt-10 inline-block border-b border-gold pb-1 type-label text-black transition-colors duration-300 hover:border-deep motion-reduce:transition-none"
           >
             See more of my feeds
           </Link>
@@ -112,7 +111,7 @@ const PlanToFeed = () => {
               aria-valuenow={shown}
               aria-valuetext={`${shown}% plan, ${100 - shown}% feed`}
               onKeyDown={onKey}
-              className="absolute top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[3px] border-gold bg-light text-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+              className="absolute top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[3px] border-gold bg-light text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
               style={{ left: `${split}%` }}
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" className="w-5 fill-none stroke-current">

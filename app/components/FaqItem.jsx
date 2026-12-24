@@ -13,7 +13,7 @@ const Plus = ({ open }) => (
     fill="none"
     stroke="currentColor"
     strokeWidth="1.5"
-    className={`size-[33px] shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.2,0.6,0.2,1)] motion-reduce:transition-none ${open ? "rotate-45" : ""}`}
+    className={`size-[33px] shrink-0 transition-transform duration-500 ease-brand motion-reduce:transition-none ${open ? "rotate-45" : ""}`}
   >
     <path d="M16.5 3v27M3 16.5h27" />
   </svg>
@@ -34,7 +34,7 @@ const FaqItem = ({ question, answer }) => {
           onClick={() => setOpen((o) => !o)}
           className="flex w-full cursor-pointer items-center justify-between gap-8 pt-9 pb-5 text-left transition-colors duration-300 hover:text-gold motion-reduce:transition-none"
         >
-          <span className="type-h3 max-md:text-[1.1875rem]">
+          <span className="type-h3 font-medium max-md:text-[1.1875rem]">
             {question}
           </span>
           <Plus open={open} />
@@ -45,11 +45,11 @@ const FaqItem = ({ question, answer }) => {
         role="region"
         aria-labelledby={`${id}-q`}
         inert={!open}
-        className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.2,0.6,0.2,1)] motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+        className={`grid transition-[grid-template-rows] duration-500 ease-brand motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
       >
         <div className="overflow-hidden">
           <p
-            className={`max-w-[38rem] pb-8 type-body text-light-muted transition-opacity duration-500 motion-reduce:transition-none ${open ? "opacity-100" : "opacity-0"}`}
+            className={`max-w-[38rem] pb-8 type-body text-white transition-opacity duration-500 motion-reduce:transition-none ${open ? "opacity-100" : "opacity-0"}`}
           >
             {answer}
           </p>

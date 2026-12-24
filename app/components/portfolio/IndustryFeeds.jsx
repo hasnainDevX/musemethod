@@ -37,7 +37,7 @@ const industries = [
     tag: ["Beauty", "& skincare"],
     name: "Skincare feed",
     about: "Skincare brand",
-    tone: ["#B48A6A", "#F2EDE0"],
+    tone: ["#B48A6A", "#FFFFFF"],
     aspect: "aspect-[347/437]",
     note: "For skincare, I plan pillars like application, objections and the story behind the product, then build each post to fit.",
     posts: feed("skincare", 9, SKINCARE_PILLARS),
@@ -46,7 +46,7 @@ const industries = [
     tag: ["Jewellery", "& leather"],
     name: "Jewellery feed",
     about: "Jewellery and leather goods",
-    tone: ["#3B2A22", "#F2EDE0"],
+    tone: ["#3B2A22", "#FFFFFF"],
     aspect: "aspect-[347/437]",
     note: "For jewellery, I let each piece lead, then show the craft, the packaging and the person wearing it.",
     posts: feed("jewellery", 9),
@@ -54,7 +54,7 @@ const industries = [
   {
     tag: ["Food", "& takeout"],
     name: "Niya’s Takeout",
-    about: "Takeout kitchen · Merrillville, IN",
+    about: "Takeout kitchen in Merrillville, IN",
     tone: ["#E0479E", "#111111"],
     aspect: "aspect-[354/475]",
     note: "For Niya’s Takeout, I built the feed around menu drops, flash sales and the kitchen behind every plate.",
@@ -151,9 +151,25 @@ const HangingTag = ({ lines, cord, phase, active, kick, onSelect }) => {
           aria-pressed={active}
           onClick={onSelect}
           className={`relative flex h-[128px] w-[74px] cursor-pointer flex-col items-center px-1 pt-[38px] text-center transition-colors duration-500 [clip-path:polygon(22%_0,78%_0,100%_9%,100%_100%,0_100%,0_9%)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:h-[164px] sm:w-[112px] sm:px-2 sm:pt-[50px] md:h-[210px] md:w-[150px] md:pt-[62px] motion-reduce:transition-none ${
-            active ? "bg-deep text-light" : "bg-white text-dark hover:bg-[#FBF9F4]"
+            active ? "bg-deep text-white" : "bg-white text-black hover:bg-[#FBF9F4]"
           }`}
         >
+          {/* Black hairline following the tag's cut corners. The stroke is 2px
+              and the clip-path hides its outer half, so 1px shows. */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-0 size-full"
+          >
+            <polygon
+              points="22,0 78,0 100,9 100,100 0,100 0,9"
+              fill="none"
+              stroke="#000"
+              strokeWidth="2"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
           {/* Gold eyelet; the hole shows the cream behind */}
           <span
             aria-hidden="true"
@@ -177,8 +193,9 @@ const HangingTag = ({ lines, cord, phase, active, kick, onSelect }) => {
 };
 
 const Arrow = ({ flip }) => (
-  <svg aria-hidden="true" viewBox="0 0 24 24" className={`w-5 fill-none stroke-current ${flip ? "rotate-180" : ""}`}>
-    <path d="M15 5l-7 7 7 7" strokeWidth="1.3" />
+  <svg aria-hidden="true" viewBox="0 0 24 24" className={`block size-6 fill-none stroke-current ${flip ? "rotate-180" : ""}`}>
+    {/* Centred on 12 so the chevron sits in the middle of its box */}
+    <path d="M15.5 5l-7 7 7 7" strokeWidth="2" strokeLinecap="square" />
   </svg>
 );
 
@@ -245,7 +262,7 @@ const IndustryFeeds = () => {
     <section
       id="feeds"
       aria-labelledby="feeds-heading"
-      className="relative scroll-mt-[var(--nav-h,0px)] overflow-hidden border-y border-black bg-white px-6 pb-28 text-dark md:pb-36 lg:pb-section"
+      className="relative scroll-mt-[var(--nav-h,0px)] overflow-hidden border-y border-black bg-white px-6 pb-28 text-black md:pb-36 lg:pb-section"
     >
       {/* The tags, hanging from the top edge */}
       <div className="mx-auto flex max-w-[760px] items-start justify-center gap-2 sm:gap-5 md:gap-8">
@@ -264,8 +281,7 @@ const IndustryFeeds = () => {
 
       <div className="mx-auto mt-20 grid max-w-[1040px] items-center gap-16 lg:mt-24 lg:grid-cols-[1fr_320px] lg:gap-28">
         <Reveal>
-          <p className="type-label text-dark-muted">Feeds by industry</p>
-          <h2 id="feeds-heading" className="mt-5 max-w-[460px] type-h2">
+          <h2 id="feeds-heading" className="max-w-[460px] type-h2">
             One method, a feed made for your world
           </h2>
           <p className="mt-12 max-w-[30rem] type-body">
@@ -276,7 +292,7 @@ const IndustryFeeds = () => {
 
           <div aria-live="polite" className="mt-12 border-t border-dark/20 pt-10">
             <p className="type-label">
-              0{current + 1} / 0{industries.length} &middot; {industry.tag.join(" ")}
+              {industry.tag.join(" ")}
             </p>
             <p className="mt-5 max-w-[30rem] type-tagline">{industry.note}</p>
           </div>
@@ -286,7 +302,7 @@ const IndustryFeeds = () => {
               type="button"
               aria-label="Previous industry"
               onClick={() => choose(current - 1)}
-              className="grid size-12 cursor-pointer place-items-center border border-dark/40 transition-colors duration-300 hover:border-deep hover:bg-deep hover:text-light motion-reduce:transition-none"
+              className="grid size-14 cursor-pointer place-items-center border border-black text-black transition-colors duration-300 hover:border-deep hover:bg-deep hover:text-white motion-reduce:transition-none"
             >
               <Arrow />
             </button>
@@ -294,7 +310,7 @@ const IndustryFeeds = () => {
               type="button"
               aria-label="Next industry"
               onClick={() => choose(current + 1)}
-              className="grid size-12 cursor-pointer place-items-center border border-dark/40 transition-colors duration-300 hover:border-deep hover:bg-deep hover:text-light motion-reduce:transition-none"
+              className="grid size-14 cursor-pointer place-items-center border border-black text-black transition-colors duration-300 hover:border-deep hover:bg-deep hover:text-white motion-reduce:transition-none"
             >
               <Arrow flip />
             </button>
@@ -329,7 +345,7 @@ const IndustryFeeds = () => {
                   </span>
                   <div>
                     <p className="text-[12px] font-semibold">{industry.about}</p>
-                    <p className="text-[11px] text-black/60">Feed by Muse Method</p>
+                    <p className="text-[11px] text-black">Feed by Muse Method</p>
                   </div>
                 </div>
                 <div aria-hidden="true" className="mt-4 grid grid-cols-2 gap-1.5 px-4 text-[11px] font-semibold">
@@ -348,7 +364,7 @@ const IndustryFeeds = () => {
                     return (
                       <li key={`${current}-${i}`} className={`relative ${industry.aspect} [perspective:700px]`}>
                         <div
-                          className="relative size-full transition-transform duration-700 ease-[cubic-bezier(0.3,0.7,0.2,1)] [transform-style:preserve-3d] motion-reduce:transition-none"
+                          className="relative size-full transition-transform duration-700 ease-brand [transform-style:preserve-3d] motion-reduce:transition-none"
                           style={{
                             transform: flipped ? "rotateY(180deg)" : "none",
                             transitionDelay: `${i * 80}ms`,
@@ -379,7 +395,7 @@ const IndustryFeeds = () => {
                     );
                   })}
                 </ul>
-                <p aria-hidden="true" className="py-6 text-center text-[10px] text-black/40">
+                <p aria-hidden="true" className="py-6 text-center text-[10px] text-black">
                   {industry.name}
                 </p>
               </div>
@@ -387,7 +403,7 @@ const IndustryFeeds = () => {
               {/* One post, opened like Instagram */}
               <div
                 aria-hidden={!post}
-                className={`absolute inset-x-0 bottom-0 top-[44px] z-10 overflow-y-auto bg-white [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-transform duration-500 ease-[cubic-bezier(0.3,0.7,0.2,1)] motion-reduce:transition-none ${
+                className={`absolute inset-x-0 bottom-0 top-[44px] z-10 overflow-y-auto bg-white [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-transform duration-500 ease-brand motion-reduce:transition-none ${
                   post ? "translate-x-0" : "pointer-events-none translate-x-full"
                 }`}
               >
@@ -451,8 +467,8 @@ const IndustryFeeds = () => {
                 disabled={value && !hasPlan}
                 aria-pressed={showPlan === value}
                 onClick={() => view(value)}
-                className={`cursor-pointer py-3 font-body text-[11px] font-medium uppercase tracking-wider transition-colors duration-300 disabled:cursor-default disabled:text-dark/35 motion-reduce:transition-none ${
-                  showPlan === value ? "bg-deep text-light" : "hover:bg-white disabled:hover:bg-transparent"
+                className={`cursor-pointer py-3 font-body text-[11px] font-medium uppercase tracking-wider transition-colors duration-300 disabled:cursor-default disabled:text-black/35 motion-reduce:transition-none ${
+                  showPlan === value ? "bg-deep text-white" : "hover:bg-white disabled:hover:bg-transparent"
                 }`}
               >
                 {label}
