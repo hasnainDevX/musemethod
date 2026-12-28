@@ -183,8 +183,9 @@ Also from his earlier references: space, strong typography, high-quality imagery
 - Home has no Featured Work section, and Home's second section (WhyItMatters) has no images.
 - The Portfolio page is called Work everywhere, at /work (28 Dec 2026). /portfolio redirects there.
 - The site must convert (28 Dec 2026). Each page runs: is this for me, what I get, proof, then an invitation, and ends on a booking button. The main button on every page reads "Book a free discovery call". A service's own button opens Inquire with that service chosen (`/booking?service=id`). The form asks for as little as possible: last name and "how did you hear" are optional.
+- Home's testimonials are oxblood with a linen texture: one quote at a time in the middle, a simple arrow on each side, and a thin gold olive branch in two opposite corners (28 Dec 2026). The "Meet the founder" marquee under them is dark brown. Home only; About and Services keep the white box over a photo.
 - "My philosophy" lives on About.
-- Home's "Looking for something a little custom?" band is oxblood with white text and faint white grid lines, like the FAQ (27 Dec 2026).
+- Home's "Looking for something a little custom?" band is oxblood with white text, like the FAQ (27 Dec 2026). Plain, no background lines (28 Dec 2026).
 - Interactive features he chose: the PlanToFeed drag on the Work page (moved from /plan, 28 Dec 2026), the real-size scrolling phone of Amija's feeds on Work, a "find your feed" quiz (not built). He turned down Instagram-story testimonials, the caption toggle and hover clips.
 - The announcement bar can be closed. The preloader shows on Home only, for 3 seconds.
 - Smooth scrolling was removed. The custom scrollbar stays.

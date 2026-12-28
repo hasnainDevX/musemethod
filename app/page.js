@@ -5,7 +5,7 @@ import WhyItMatters from "./components/WhyItMatters";
 import Services from "./components/Services";
 import Process from "./components/Process";
 import Intro from "./components/Intro";
-import Testimonials from "./components/Testimonials";
+import HomeTestimonials from "./components/HomeTestimonials";
 import ServicesMarquee from "./components/ServicesMarquee";
 import Faq from "./components/Faq";
 import ClosingCta from "./components/ClosingCta";
@@ -23,7 +23,7 @@ export const metadata = {
 // Home follows the questions a visitor asks in turn: is this for me (hero,
 // client types), what changes for my brand (WhyItMatters), what can you do
 // (Services), how does it work (Process), has it worked for brands like mine
-// (Testimonials), who will I work with (Intro, the one section about
+// (HomeTestimonials), who will I work with (Intro, the one section about
 // Amija), what else should I know (services strip, FAQ), then the closing
 // call to action. Her philosophy lives on the About page.
 
@@ -40,7 +40,7 @@ export default function Home() {
         <WhyItMatters />
         <Services />
         <Process />
-        <Testimonials />
+        <HomeTestimonials />
         <Intro />
         <ServicesMarquee />
         <Faq />

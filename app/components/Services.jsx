@@ -1,6 +1,5 @@
 import Button from "./Button";
 import Reveal from "./Reveal";
-import GridLines from "./GridLines";
 import LazyVideo from "./LazyVideo";
 
 // Services on the homepage:
@@ -104,7 +103,6 @@ const Services = () => {
           27 Dec 2026). The heading on the left at display size, the words
           and button beside it. */}
       <div className="relative isolate overflow-hidden border-t border-black bg-deep px-6 section-y text-white lg:px-16">
-        <GridLines />
         <div className="relative mx-auto grid max-w-[1180px] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-x-24">
           <h3 className="max-w-[12ch] type-display">
             Looking for something a little custom?
