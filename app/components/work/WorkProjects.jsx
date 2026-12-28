@@ -44,7 +44,7 @@ const projects = [
   },
 ];
 
-const PortfolioProjects = () => {
+const WorkProjects = () => {
   const [active, setActive] = useState(0);
   const items = useRef([]);
 
@@ -69,7 +69,7 @@ const PortfolioProjects = () => {
     >
       {/* Paper texture under a cream wash, as in the client spotlight */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <Image src={paper} alt="" fill sizes="100vw" className="object-cover" />
+        <Image src={paper} quality={50} alt="" fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-white/80" />
       </div>
 
@@ -149,4 +149,4 @@ const PortfolioProjects = () => {
   );
 };
 
-export default PortfolioProjects;
+export default WorkProjects;

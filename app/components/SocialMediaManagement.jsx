@@ -2,6 +2,7 @@ import Image from "next/image";
 import Button from "./Button";
 import Reveal from "./Reveal";
 import amberCutout from "../assets/cutouts/amber-bracelet-clip.png";
+import LazyVideo from "./LazyVideo";
 
 // "Meet: Social Media Management", laid out like Lunaria's services page
 // (measured at 1366px, scaled with the viewport): the headline (on the
@@ -37,16 +38,11 @@ const SocialMediaManagement = () => {
           className="pointer-events-none absolute top-[-9vw] right-0 hidden w-[11vw] rotate-[8deg] drop-shadow-[0_18px_22px_rgba(54,32,23,0.22)] lg:block"
         />
         <div className="relative aspect-[309/438] w-full max-w-[22rem] overflow-hidden bg-dark lg:w-[22.6vw] lg:max-w-none">
-          <video
+          <LazyVideo
             src="/videos/amija-logo-laptop.mp4"
             poster="/videos/amija-logo-laptop-poster.jpg"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label="Amija holding a laptop showing the Muse Method logo"
-            className="absolute inset-0 size-full object-cover"
+            label="Amija holding a laptop showing the Muse Method logo"
+            sizes="(min-width: 1024px) 23vw, 352px"
           />
         </div>
 
@@ -59,7 +55,7 @@ const SocialMediaManagement = () => {
             offers while you run the business. Packages start at $525 a
             month.
           </p>
-          <Button href="/booking" className="mt-8">
+          <Button href="/booking?service=management" className="mt-8">
             See where your brand could go
           </Button>
         </Reveal>

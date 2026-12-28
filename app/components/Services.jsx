@@ -1,6 +1,7 @@
 import Button from "./Button";
 import Reveal from "./Reveal";
 import GridLines from "./GridLines";
+import LazyVideo from "./LazyVideo";
 
 // Services on the homepage:
 //   1. Three tall photo cards, laid out like Brand & Bloom's service cards
@@ -66,16 +67,11 @@ const Services = () => {
             >
               {/* Muted looping clip from Amija's own footage (720px copies
                   made for the cards) */}
-              <video
+              <LazyVideo
                 src={card.video}
                 poster={card.poster}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-hidden="true"
-                className="absolute inset-0 -z-10 size-full object-cover transition-transform duration-[1400ms] ease-brand group-focus-within:scale-[1.06] group-hover:scale-[1.06] motion-reduce:transition-none"
+                sizes="(min-width: 1024px) 400px, 90vw"
+                className="-z-10 transition-transform duration-[1400ms] ease-brand group-focus-within:scale-[1.06] group-hover:scale-[1.06] motion-reduce:transition-none"
               />
               {/* Flat wash as on the reference, plus a soft fade under the
                   text so it reads on any photo */}
@@ -104,10 +100,10 @@ const Services = () => {
         </ul>
       </div>
 
-      {/* 2. Custom packages band: a split. The heading on the left at
-          display size, the words and button beside it (bracelet removed,
-          24 Dec 2026). */}
-      <div className="relative isolate overflow-hidden border-t border-black bg-white px-6 section-y text-black lg:px-16">
+      {/* 2. Custom packages band: a split on oxblood, like the FAQ (his ask,
+          27 Dec 2026). The heading on the left at display size, the words
+          and button beside it. */}
+      <div className="relative isolate overflow-hidden border-t border-black bg-deep px-6 section-y text-white lg:px-16">
         <GridLines />
         <div className="relative mx-auto grid max-w-[1180px] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-x-24">
           <h3 className="max-w-[12ch] type-display">
@@ -119,7 +115,7 @@ const Services = () => {
               need something more tailored to their goals. Ask about them on
               your free discovery call.
             </p>
-            <Button href="/booking" className="mt-10">
+            <Button href="/booking" tone="dark" className="mt-10">
               Shape a package around you
             </Button>
           </div>

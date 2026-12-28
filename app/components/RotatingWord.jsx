@@ -38,9 +38,18 @@ const RotatingWord = ({ words, className = "" }) => {
     <span className={className}>
       {/* Screen readers get one stable word, not the typing */}
       <span className="sr-only">{words[0]}</span>
-      <span aria-hidden="true">
-        {words[wordIndex].slice(0, length)}
-        <span className="ml-1 inline-block h-[0.9em] w-px translate-y-[0.12em] animate-caret bg-current align-baseline" />
+      <span aria-hidden="true" className="inline-grid items-baseline text-left">
+        {/* Every word, unseen and stacked, so the space always fits the
+            longest one and nothing around it moves while it types */}
+        {words.map((word) => (
+          <span key={word} className="invisible col-start-1 row-start-1 whitespace-nowrap pr-[0.12em]">
+            {word}
+          </span>
+        ))}
+        <span className="col-start-1 row-start-1 whitespace-nowrap">
+          {words[wordIndex].slice(0, length)}
+          <span className="ml-1 inline-block h-[0.9em] w-px translate-y-[0.12em] animate-caret bg-current align-baseline" />
+        </span>
       </span>
     </span>
   );

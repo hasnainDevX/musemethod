@@ -8,7 +8,6 @@ import Reveal from "../Reveal";
 import Parallax from "../Parallax";
 import ShareDialog from "./ShareDialog";
 import PlanSheet from "./PlanSheet";
-import PlanToFeed from "./PlanToFeed";
 import paper from "../../assets/textures/paper-fibre.jpeg";
 import weave from "../../assets/textures/canvas.png";
 import necklace from "../../assets/work/necklace-pouch.jpg";
@@ -16,6 +15,7 @@ import bracelet from "../../assets/work/leather-pouch-bracelet.jpg";
 import pouchMarble from "../../assets/work/leather-pouch-marble.jpg";
 import pouchSunlight from "../../assets/work/leather-pouch-sunlight.jpg";
 import { stock, unsplashLoader } from "../../lib/unsplash";
+import LazyVideo from "../LazyVideo";
 import {
   STAGES,
   INDUSTRIES,
@@ -30,7 +30,7 @@ import {
 } from "../../lib/contentPlan";
 
 // The free four-week content plan (/plan).
-// 1. Hero, one screen tall, like the portfolio's closing panel: a work photo
+// 1. Hero, one screen tall, like the Work page's closing panel: a work photo
 //    in a rounded panel under a black wash, the title in capitals and the
 //    choices as one sentence on it, each pick an italic word in a square
 //    gold box with a real <select> over it. Parallax in two layers as the
@@ -45,7 +45,7 @@ import {
 // 4. Two photos with a woven oxblood box over them (avispastudios), the
 //    call to book: content being shot.
 // The fashion weeks use Amija's own leather and jewellery shoot (the same
-// shoot as her jewellery feed on the portfolio). The other weeks and the
+// shoot as her jewellery feed on the Work page). The other weeks and the
 // closing photo are Unsplash stock (lib/unsplash.js), picked for the brand's
 // warm neutrals; the hero keeps Amija's necklace shot. The
 // one clip, by the closing photo, is from Pexels (free licence, no credit
@@ -106,7 +106,7 @@ const dayOnly = new Intl.DateTimeFormat("en-GB", { day: "numeric" });
 // Paper texture under a wash of the band's colour
 const Paper = ({ wash }) => (
   <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-    <Image src={paper} alt="" fill sizes="100vw" className="object-cover" />
+    <Image src={paper} quality={50} alt="" fill sizes="100vw" className="object-cover" />
     <div className={`absolute inset-0 ${wash}`} />
   </div>
 );
@@ -116,16 +116,11 @@ const Paper = ({ wash }) => (
 const Framed = ({ src, video, sizes, className = "relative", inset = "inset-3" }) => (
   <div className={`overflow-hidden ${className}`}>
     {video ? (
-      <video
+      <LazyVideo
         src={video.src}
         poster={video.poster}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-        className="absolute inset-0 size-full object-cover object-right"
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        className="object-right"
       />
     ) : (
       <Image
@@ -366,10 +361,7 @@ const ContentPlanner = () => {
         </div>
       </section>
 
-      {/* 3. A real plan and the feed it became */}
-      <PlanToFeed />
-
-      {/* 4. Two photos, a woven oxblood box over them */}
+      {/* 3. Two photos, a woven oxblood box over them */}
       <section aria-labelledby="plan-cta-heading" className="relative isolate bg-white px-6 section-y">
         <div className="relative mx-auto max-w-[1200px]">
           <div className="grid grid-cols-2 gap-3 sm:gap-5">
@@ -378,14 +370,14 @@ const ContentPlanner = () => {
           </div>
           <Reveal className="relative isolate mx-auto -mt-24 w-[calc(100%-16px)] max-w-[600px] px-5 py-16 text-center text-white sm:px-16 md:-mt-40 lg:absolute lg:left-1/2 lg:top-1/2 lg:mt-0 lg:w-full lg:-translate-x-1/2 lg:-translate-y-1/2 lg:px-20 lg:py-[88px]">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-deep">
-              <Image src={weave} alt="" fill sizes="600px" className="object-cover contrast-[2.2] mix-blend-multiply" />
+              <Image src={weave} quality={50} alt="" fill sizes="600px" className="object-cover contrast-[2.2] mix-blend-multiply" />
             </div>
             <div aria-hidden="true" className="pointer-events-none absolute inset-3 border border-gold/60" />
             <h2 id="plan-cta-heading" className="type-h2">
               Would you rather I made them for you?
             </h2>
-            <Button href="/booking" tone="dark" className="mt-10">
-              Book a discovery call
+            <Button href="/booking?service=management" tone="dark" className="max-sm:px-6 mt-10">
+              Book a free discovery call
             </Button>
           </Reveal>
         </div>

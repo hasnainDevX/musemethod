@@ -2,6 +2,7 @@ import Image from "next/image";
 import Button from "./Button";
 import Reveal from "./Reveal";
 import portrait from "../assets/team/amija-laptop.jpg";
+import LazyVideo from "./LazyVideo";
 
 // About, built from three references:
 //   - Lunaria: the oxblood marquee band across the top, the bold closing line
@@ -24,15 +25,10 @@ const strips = [
 
 const FilmFrame = ({ name }) => (
   <div className="relative aspect-[118/124] overflow-hidden bg-dark">
-    <video
+    <LazyVideo
       src={`/videos/film-${name}.mp4`}
       poster={`/videos/film-${name}.jpg`}
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      className="absolute inset-0 size-full object-cover"
+      sizes="150px"
     />
   </div>
 );

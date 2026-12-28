@@ -90,7 +90,7 @@ const ContentFunnel = () => {
     >
       {/* Oxblood with a linen weave pressed into it, like "Take the shot" */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-deep">
-        <Image src={weave} alt="" fill sizes="100vw" className="object-cover contrast-[2.2] mix-blend-multiply" />
+        <Image src={weave} quality={50} alt="" fill sizes="100vw" className="object-cover contrast-[2.2] mix-blend-multiply" />
       </div>
       {/* Phones: heading, funnel, then the stage, so a tap shows its text
           right below. Desktop: heading over the stage, funnel beside them. */}

@@ -1,4 +1,5 @@
 import Button from "./Button";
+import LazyVideo from "./LazyVideo";
 
 // Closing call to action, laid out like Maegency's (measured at 1366px): a
 // 554px full-bleed band with a darkened background (a behind-the-scenes clip
@@ -27,15 +28,10 @@ const ClosingCta = () => {
       className="relative isolate flex scroll-mt-20 flex-col items-center overflow-hidden py-32 text-white md:py-44"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <video
+        <LazyVideo
           src="/videos/bts-courtyard-shoot.mp4"
           poster="/videos/bts-courtyard-shoot-poster.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          className="absolute inset-0 size-full object-cover"
+          sizes="100vw"
         />
         <div className="absolute inset-0 bg-black/55" />
       </div>
@@ -55,7 +51,7 @@ const ClosingCta = () => {
       </div>
 
       <Button href="/booking" tone="dark" className="mt-16 h-[52px] w-[300px]">
-        Start your story with me
+        Book a free discovery call
       </Button>
     </section>
   );

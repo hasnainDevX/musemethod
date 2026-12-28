@@ -7,4 +7,4 @@ const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || (vercel ? `https://${vercel}` : "https://musemethod.vercel.app");
 
-export const PAGES = ["/", "/about", "/services", "/portfolio", "/plan", "/booking", "/privacy"];
+export const PAGES = ["/", "/about", "/services", "/work", "/plan", "/booking", "/privacy"];

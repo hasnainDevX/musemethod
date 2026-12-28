@@ -1,4 +1,5 @@
 import Button from "./Button";
+import LazyVideo from "./LazyVideo";
 
 const steps = [
   {
@@ -38,16 +39,10 @@ const Process = () => {
       <div className="sticky top-[var(--nav-h,0px)] h-[calc(100svh_-_var(--nav-h,0px))] overflow-hidden bg-dark">
         {/* Amija in the studio, in place of the paper texture, under a
             black wash, so the giant words and cream cards stand out */}
-        <video
+        <LazyVideo
           src="/videos/process-amija-workspace-walk.mp4"
           poster="/videos/process-amija-workspace-walk.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          className="absolute inset-0 size-full object-cover"
+          sizes="100vw"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-black/55" />
 

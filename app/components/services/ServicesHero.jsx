@@ -1,6 +1,7 @@
 import Button from "../Button";
 import RotatingWord from "../RotatingWord";
 import SiteNav from "../SiteNav";
+import LazyVideo from "../LazyVideo";
 
 // Services page hero, laid out like The Frosted Touch's services landing
 // (measured at 1366x768): full-screen photo, a centred two-line white
@@ -13,16 +14,12 @@ const ServicesHero = () => {
       aria-labelledby="services-page-heading"
       className="relative isolate flex h-[calc(100svh-var(--announce,36px))] min-h-[600px] w-full flex-col overflow-hidden bg-dark text-white"
     >
-      <video
+      <LazyVideo
         src="/videos/amija-logo-laptop.mp4"
         poster="/videos/amija-logo-laptop-poster.jpg"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 size-full object-cover"
+        sizes="100vw"
+        eager
+        className="-z-10"
       />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/45" />
 
@@ -44,7 +41,7 @@ const ServicesHero = () => {
           business.
         </p>
         <Button href="/booking" tone="dark" className="mt-8 min-w-[200px]">
-          Tell me where you&apos;re headed
+          Book a free discovery call
         </Button>
       </div>
     </section>

@@ -14,10 +14,12 @@ import Footer from "../components/Footer";
 // about split), the homepage's process section, "My philosophy" (Soul
 // Coast Creative's band; moved here from the homepage), client love and
 // the "From scroll to sale" funnel (moved here from Services, 24 Dec 2026).
-// The Process sits between the two oxblood sections so they don't merge.
+// Order since 28 Dec 2026: who I am, how I work, why it works (funnel),
+// client words, then the philosophy with the call to book, so the page ends
+// on an invitation. A photo section sits between each pair of oxblood ones.
 
 export const metadata = {
-  title: "About | Muse Method",
+  title: "About Amija Wento, Social Media Strategist | Muse Method",
   description:
     "I'm Amija Wento, the strategist behind Muse Method: social media management and content for beauty, fashion and lifestyle brands.",
   alternates: { canonical: "/about" },
@@ -33,9 +35,9 @@ export default function AboutPage() {
         <AboutIntro />
         <MeetAmija />
         <Process />
-        <Philosophy />
-        <Testimonials />
         <ContentFunnel />
+        <Testimonials />
+        <Philosophy />
       </main>
       <Footer />
     </>

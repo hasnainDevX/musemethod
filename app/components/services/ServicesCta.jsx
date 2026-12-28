@@ -29,8 +29,8 @@ const ServicesCta = () => {
           Start with a free discovery call, and I will help you find the
           package that fits your brand.
         </p>
-        <Button href="/booking" className="mt-10 min-w-[200px]">
-          Begin your brand&apos;s story
+        <Button href="/booking" className="max-sm:px-6 mt-10 min-w-[200px]">
+          Book a free discovery call
         </Button>
       </div>
     </section>

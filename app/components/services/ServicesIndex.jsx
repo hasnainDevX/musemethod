@@ -80,11 +80,11 @@ const ServicesIndex = () => {
   return (
     <section
       aria-labelledby="services-index-heading"
-      className="relative isolate overflow-hidden bg-white px-6 section-y text-black"
+      className="relative isolate overflow-hidden border-b border-black bg-white px-6 section-y text-black"
     >
       {/* Warm paper texture behind everything */}
       <Image
-        src={paper}
+        src={paper} quality={50}
         alt=""
         fill
         sizes="100vw"

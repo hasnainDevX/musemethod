@@ -12,7 +12,7 @@ export const metadata = {
 
 // The privacy policy, in Amija's voice like the rest of the site: what the
 // inquiry form and the feed audit pop-up collect, who handles it (EmailJS,
-// Vercel, Elfsight's Instagram feed on Portfolio and Inquire, Unsplash photos
+// Vercel, Elfsight's Instagram feed on Work and Inquire, Unsplash photos
 // on the free plan), the one thing kept in the visitor's browser (when the
 // audit pop-up last showed), and how to ask for a copy or deletion. One
 // reading column on cream paper. Plain-language draft: Amija should read it
@@ -52,7 +52,7 @@ const sections = [
     list: [
       "EmailJS delivers what you send through the forms to my email inbox.",
       "Vercel hosts the site and keeps standard server logs, such as the pages visited and the address they were visited from.",
-      "Elfsight shows my Instagram feed on the Portfolio and Inquire pages. It loads from Elfsight's servers and may set its own cookies.",
+      "Elfsight shows my Instagram feed on the Work and Inquire pages. It loads from Elfsight's servers and may set its own cookies.",
       "Some photos on the free plan page load from Unsplash.",
     ],
   },

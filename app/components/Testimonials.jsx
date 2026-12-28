@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Button from "./Button";
 
 const testimonials = [
@@ -98,9 +99,17 @@ const Testimonials = () => {
           </button>
         </div>
 
-        <Button href="/booking" className="mt-6">
-          Start your own story
+        <Button href="/booking" className="max-sm:px-6 mt-6">
+          Book a free discovery call
         </Button>
+        <p className="mt-8">
+          <Link
+            href="/work"
+            className="inline-block border-b border-gold pb-1 type-label text-black transition-colors duration-300 hover:border-deep motion-reduce:transition-none"
+          >
+            See the work
+          </Link>
+        </p>
       </div>
     </section>
   );

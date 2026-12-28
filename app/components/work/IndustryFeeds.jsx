@@ -19,7 +19,7 @@ import Reveal from "../Reveal";
 // skincare and ThriftyGirl pillar plans with their feeds, the jewellery feed
 // from her UGC shoot for Slide Jewelry, and Niya's Takeout's grid. Amija
 // confirmed on 23 Dec 2026: the skincare (and haircare) content is sample
-// work for her UGC portfolio, not a client; the jewellery and leather pouch
+// work for her UGC work, not a client; the jewellery and leather pouch
 // content was free UGC she made for Slide Jewelry. Each
 // mockup is cut into its posts in public/feeds (the plan and post tiles
 // line up one to one). No follower numbers or captions: only what she made.
@@ -39,7 +39,7 @@ const industries = [
   {
     tag: ["Beauty", "& skincare"],
     name: "Skincare feed",
-    about: "Sample feed from my UGC portfolio",
+    about: "Sample feed from my UGC work",
     tone: ["#B48A6A", "#FFFFFF"],
     aspect: "aspect-[347/437]",
     note: "For skincare, I plan pillars like application, objections and the story behind the product, then build each post to fit.",

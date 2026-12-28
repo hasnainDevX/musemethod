@@ -9,6 +9,7 @@ import Testimonials from "../components/Testimonials";
 import SocialMediaManagement from "../components/SocialMediaManagement";
 import ServicesCta from "../components/services/ServicesCta";
 import Footer from "../components/Footer";
+import { ServicesJsonLd } from "../components/JsonLd";
 
 // Services page: The Frosted Touch's hero, offer rows and closing call to
 // action, with Just Psalm Agency's package index, "what we bring" list,
@@ -16,23 +17,24 @@ import Footer from "../components/Footer";
 // and the "Meet: Social Media Management" band.
 
 export const metadata = {
-  title: "Services | Muse Method",
+  title: "Instagram Management, Content and Strategy Services | Muse Method",
   description:
-    "Social media management, done-for-you content, content shoots, strategy and audits for beauty, fashion and lifestyle brands.",
+    "Instagram management from $525 a month, plus done-for-you content, shoots, UGC, strategy and audits for beauty, fashion and lifestyle brands.",
   alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {
   return (
     <>
+      <ServicesJsonLd />
       <main className="flex min-h-screen flex-col">
         <AnnouncementBar />
         <ServicesHero />
         <ServicesIndex />
-        <WhatWeBring />
         <ServiceDetails />
         <ContentStyles />
         <SoundLikeYou />
+        <WhatWeBring />
         <Testimonials />
         <SocialMediaManagement />
         <ServicesCta />

@@ -18,7 +18,7 @@ import logoMark from "../assets/brand/logo-mark.png";
 // Two looks, same links on every page:
 // - "overlay" (default): cream links over a hero photo or video. Once it
 //   scrolls out of view, the white bar below slides down from the top and
-//   stays pinned, so every page keeps the nav in reach, as Portfolio does.
+//   stays pinned, so every page keeps the nav in reach, as Work does.
 // - "bar": for pages with no hero photo, a solid white bar that stays at the
 //   top as you scroll, like The Frosted Touch's (measured at 1366px): 57px
 //   tall, a thin rule under it, a 1200px row, and the last link as a
@@ -31,7 +31,7 @@ const LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Portfolio", href: "/portfolio" },
+  { label: "Work", href: "/work" },
   { label: "Free plan", href: "/plan" },
   { label: "Inquire", href: "/booking" },
 ];
@@ -148,7 +148,7 @@ const SiteNav = ({ variant = "overlay", className = "", floating = false, shown 
             <Image
               src={logoMark}
               alt="Muse Method"
-              priority
+              preload
               className="h-10 w-auto md:h-[38px]"
             />
           ) : (
@@ -157,7 +157,7 @@ const SiteNav = ({ variant = "overlay", className = "", floating = false, shown 
               alt="Muse Method"
               width={100}
               height={100}
-              priority
+              preload
               className="h-20 w-20 object-contain"
             />
           )}

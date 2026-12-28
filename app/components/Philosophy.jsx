@@ -65,8 +65,8 @@ const Philosophy = () => {
             </Reveal>
           ))}
           <Reveal delay={300} className="mt-14 md:mt-16">
-            <Button href="/services" tone="dark">
-              Grow with intention
+            <Button href="/booking" tone="dark">
+              Book a free discovery call
             </Button>
           </Reveal>
         </div>

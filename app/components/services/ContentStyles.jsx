@@ -4,6 +4,7 @@ import Reveal from "../Reveal";
 import brewBox from "../../assets/work/brew-box-iced-coffee.jpg";
 import amber from "../../assets/work/amber-flatlay.jpg";
 import bodyLotion from "../../assets/work/body-lotion-flower.jpg";
+import LazyVideo from "../LazyVideo";
 
 // Content styles, laid out like Just Psalm Agency's "Different ways to tell a
 // good story" (measured at 1366px, in a 1102px frame): a 88px hairline-serif
@@ -16,16 +17,11 @@ import bodyLotion from "../../assets/work/body-lotion-flower.jpg";
 
 const Clip = ({ src, poster, label, className = "" }) => (
   <div className={`relative aspect-[257/412] overflow-hidden bg-dark ${className}`}>
-    <video
+    <LazyVideo
       src={src}
       poster={poster}
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      aria-label={label}
-      className="absolute inset-0 size-full object-cover"
+      label={label}
+      sizes="(min-width: 1024px) 257px, 320px"
     />
   </div>
 );

@@ -13,7 +13,7 @@ import pinkTube from "../../assets/work/pink-tube-claw-clip.jpg";
 import sunglasses from "../../assets/work/sunscreen-sunglasses.jpg";
 import swimwear from "../../assets/work/sunscreen-swimwear.jpg";
 
-// Portfolio opening, laid out like Willow & White Studio's home page
+// Work page opening, laid out like Willow & White Studio's home page
 // (measured at 1366px): straight under the nav, a full-width strip of
 // 256x387 photos with 5px corners, 12px apart, drifting left in an endless
 // loop (theirs moves ~71px a second; 14 photos x 268px in 53s matches it).
@@ -38,9 +38,9 @@ const photos = [
   { src: pouchBracelet, alt: "A leather pouch and a beaded bracelet on a white stone block" },
 ];
 
-const PortfolioHero = () => {
+const WorkHero = () => {
   return (
-    <section aria-labelledby="portfolio-heading" className="bg-white text-black">
+    <section aria-labelledby="work-heading" className="bg-white text-black">
       {/* The strip: two identical halves sliding left by one half (see
           @keyframes marquee); only the first half is read out */}
       <div className="overflow-hidden">
@@ -59,7 +59,7 @@ const PortfolioHero = () => {
                   src={photo.src}
                   alt={half > 0 ? "" : photo.alt}
                   fill
-                  priority={half === 0 && i < 6}
+                  preload={half === 0 && i < 6}
                   sizes="(min-width: 1024px) 256px, 180px"
                   className="object-cover"
                 />
@@ -72,7 +72,7 @@ const PortfolioHero = () => {
       <div className="mx-auto grid max-w-[1200px] gap-10 px-6 pt-14 pb-24 md:px-10 lg:grid-cols-2 lg:gap-x-16 lg:pt-20 lg:pb-section">
         <div className="max-w-[545px]">
           <h1
-            id="portfolio-heading"
+            id="work-heading"
             className="type-h2"
           >
             Selected work, from strategy to shoot day.
@@ -90,7 +90,7 @@ const PortfolioHero = () => {
             stories I&apos;ve helped tell.
           </p>
           <Button href="/booking" className="mt-8">
-            Let&apos;s make yours next
+            Book a free discovery call
           </Button>
         </div>
       </div>
@@ -98,4 +98,4 @@ const PortfolioHero = () => {
   );
 };
 
-export default PortfolioHero;
+export default WorkHero;

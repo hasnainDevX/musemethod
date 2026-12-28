@@ -11,9 +11,10 @@ import Faq from "./components/Faq";
 import ClosingCta from "./components/ClosingCta";
 import Footer from "./components/Footer";
 import Preloader from "./components/Preloader";
+import { FaqJsonLd } from "./components/JsonLd";
 
 export const metadata = {
-  title: "Muse Method | Social Media Management for Beauty, Fashion and Lifestyle Brands",
+  title: "Social Media Management for Beauty and Fashion Brands | Muse Method",
   description:
     "I'm Amija Wento. I plan, create and run Instagram for beauty, fashion and lifestyle brands, so your feed looks like your brand and brings in clients.",
   alternates: { canonical: "/" },
@@ -29,6 +30,7 @@ export const metadata = {
 export default function Home() {
   return (
     <>
+      <FaqJsonLd />
       <Preloader />
       {/* --nav-h: the pinned bar's height, so the process scene holds below it */}
       <main className="flex min-h-screen flex-col [--nav-h:64px] md:[--nav-h:57px]">

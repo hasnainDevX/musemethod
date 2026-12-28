@@ -139,7 +139,7 @@ const ServiceDetails = () => {
                   </ul>
                 </div>
               )}
-              <Button href="/booking" className="mt-12 min-w-[200px]">
+              <Button href={`/booking?service=${offer.id}`} className="mt-12 min-w-[200px]">
                 {offer.cta}
               </Button>
             </div>

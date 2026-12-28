@@ -99,6 +99,16 @@ Site: Muse Method Agency, social media management by Amija Wento for beauty, fas
 - Use as few videos as possible. Keep them small (re-encode with ffmpeg, no audio).
 - The Inquire page has no video: the picture beside the form is a still of Amija at her sunlit desk with a coffee (app/assets/team/amija-desk-coffee.jpg, from source-media/videos/IMG_1178.MOV at 45s).
 
+## 8b. Speed, search and AI agents (27 Dec 2026)
+
+- Every looping clip goes through `app/components/LazyVideo.jsx` (loads near the screen, pauses off it; `eager` only for a page's opening clip). Never a bare `<video autoPlay>`. Clips are 24fps, 540 to 900px wide; aim for under 1MB, 1.8MB at most.
+- A changed clip needs a new file name: browsers keep `/videos` and `/feeds` for 30 days.
+- Paper and linen textures use `quality={50}`.
+- Facts and prices for Google and AI assistants live in `app/lib/business.js` (structured data and `/llms.txt`). A price change goes there, in ServiceDetails.jsx, SocialMediaManagement.jsx and `app/lib/faqs.js`.
+- Forms keep their `toolname` and `tooldescription` (WebMCP), without `toolautosubmit`: the visitor always presses send.
+- The audit pop-up opens after 5 seconds and the visitor's first scroll, tap or key.
+- Typing words keep space for their longest word, so nothing jumps.
+
 ## 9. What reads as "AI slop" to him (never do these)
 
 - Tiny over-tracked capitals, identical gaps everywhere, a giant word about 3x the other lines.
@@ -171,8 +181,11 @@ Also from his earlier references: space, strong typography, high-quality imagery
 ## 12. Decisions already made
 
 - Home has no Featured Work section, and Home's second section (WhyItMatters) has no images.
+- The Portfolio page is called Work everywhere, at /work (28 Dec 2026). /portfolio redirects there.
+- The site must convert (28 Dec 2026). Each page runs: is this for me, what I get, proof, then an invitation, and ends on a booking button. The main button on every page reads "Book a free discovery call". A service's own button opens Inquire with that service chosen (`/booking?service=id`). The form asks for as little as possible: last name and "how did you hear" are optional.
 - "My philosophy" lives on About.
-- Interactive features he chose: the PlanToFeed drag on /plan, the real-size scrolling phone of Amija's feeds on Portfolio, a "find your feed" quiz (not built). He turned down Instagram-story testimonials, the caption toggle and hover clips.
+- Home's "Looking for something a little custom?" band is oxblood with white text and faint white grid lines, like the FAQ (27 Dec 2026).
+- Interactive features he chose: the PlanToFeed drag on the Work page (moved from /plan, 28 Dec 2026), the real-size scrolling phone of Amija's feeds on Work, a "find your feed" quiz (not built). He turned down Instagram-story testimonials, the caption toggle and hover clips.
 - The announcement bar can be closed. The preloader shows on Home only, for 3 seconds.
 - Smooth scrolling was removed. The custom scrollbar stays.
 

@@ -6,7 +6,7 @@ import laptop from "../../assets/team/amija-laptop.jpg";
 
 // "Hi, I'm Amija", from Aligned Operations Co.'s "Hi, I'm Ell": a photo
 // on the left, the words, a second photo on the right. Spaced like the
-// portfolio's client spotlight, the calmest section on the site: a 460px
+// Work page's client spotlight, the calmest section on the site: a 460px
 // column with one heading, small photos that float well clear of the words
 // (150px+ at 1366px), the left one level with the title and the right one
 // low, so the eye runs corner to corner. On desktop "Get to know me"

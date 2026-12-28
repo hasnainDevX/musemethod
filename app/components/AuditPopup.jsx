@@ -14,7 +14,8 @@ import logoMark from "../assets/brand/logo-mark.png";
 // headline, one short line, one field, a full-width button, a small privacy
 // line and an underlined "No thanks", with a plain X in the top corner. On
 // phones it becomes a sheet that rises from the bottom, photo on top. It
-// opens 5 seconds after arrival, as theirs does, never on the booking page,
+// opens 5 seconds after arrival, as theirs does, once the visitor has
+// scrolled, tapped or typed, never on the booking page,
 // and stays away for 30 days once closed (for good once sent).
 // Sending goes through EmailJS (lib/sendEmail.js), which also asks for an
 // email address so the audit has somewhere to go. Until the keys are set,
@@ -64,15 +65,34 @@ const AuditPopup = () => {
   const returnFocus = useRef(null);
   const handled = useRef(false);
 
-  // Open once, a few seconds in, unless closed recently or on /booking
+  // Open once, a few seconds in and after the visitor has scrolled, tapped
+  // or typed, unless closed recently or on /booking. Waiting for that first
+  // move keeps the pop-up out of the page's loading time (Google counts
+  // whatever large picture appears before it).
   useEffect(() => {
     if (handled.current || pathname === "/booking" || suppressed()) return;
-    const timer = setTimeout(() => {
+    const moves = ["scroll", "pointerdown", "keydown"];
+    let waited = false;
+    let moved = false;
+    const open = () => {
+      if (!waited || !moved || handled.current) return;
       handled.current = true;
       returnFocus.current = document.activeElement;
       setMounted(true);
+    };
+    const onMove = () => {
+      moved = true;
+      open();
+    };
+    const timer = setTimeout(() => {
+      waited = true;
+      open();
     }, DELAY);
-    return () => clearTimeout(timer);
+    moves.forEach((name) => window.addEventListener(name, onMove, { once: true, passive: true }));
+    return () => {
+      clearTimeout(timer);
+      moves.forEach((name) => window.removeEventListener(name, onMove));
+    };
   }, [pathname]);
 
   // Fade and rise in on the frame after mounting; lock the page behind
@@ -238,7 +258,13 @@ const AuditPopup = () => {
                 then send you three changes to make it work harder.
               </p>
 
-              <form noValidate onSubmit={onSubmit} className="mt-6 w-full max-w-[330px] md:mt-7">
+              <form
+                noValidate
+                onSubmit={onSubmit}
+                toolname="request_feed_audit"
+                tooldescription="Ask Muse Method for a free Instagram feed audit, sent by email."
+                className="mt-6 w-full max-w-[330px] md:mt-7"
+              >
                 <label htmlFor="audit-handle" className="sr-only">
                   Your Instagram handle
                 </label>

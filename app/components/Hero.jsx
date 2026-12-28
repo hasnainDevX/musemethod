@@ -1,6 +1,7 @@
 import React from "react";
 import Button from "./Button";
 import SiteNav from "./SiteNav";
+import LazyVideo from "./LazyVideo";
 
 const Hero = () => {
   return (
@@ -8,15 +9,12 @@ const Hero = () => {
       {/* Fixed background video (behind-the-scenes shoot), pinned to the
           viewport so it doesn't scroll */}
       <div aria-hidden="true" className="fixed inset-0 -z-10 bg-dark">
-        <video
+        <LazyVideo
           src="/videos/bts-archway-shoot-bg.mp4"
           poster="/videos/bts-archway-shoot-poster.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          className="absolute inset-0 size-full object-cover object-center"
+          sizes="100vw"
+          eager
+          className="object-center"
         />
         <div className="absolute inset-0 bg-black/40" />
       </div>
@@ -41,7 +39,7 @@ const Hero = () => {
           </p>
 
           <Button href="/booking" tone="dark" className="mt-8">
-            Tell me your brand&apos;s story
+            Book a free discovery call
           </Button>
         </div>
 

@@ -7,7 +7,8 @@ import Reveal from "../Reveal";
 import planGrid from "../../assets/clients/skincare-plan.jpg";
 import feedGrid from "../../assets/clients/skincare-feed.jpg";
 
-// From plan to feed, on /plan between the month and the call to book: a real
+// From plan to feed, on the Work page between the client projects and the
+// feeds (moved from /plan, 28 Dec 2026): a real
 // skincare plan of Amija's (nine content pillars) laid over the feed it
 // became, with a gold handle to drag between the two. Her two mockups line up
 // tile for tile (her Drive, 18 Dec 2026), so wherever the line sits, each
@@ -50,7 +51,7 @@ const PlanToFeed = () => {
   return (
     <section
       aria-labelledby="plan-feed-heading"
-      className="relative border-b border-black bg-white px-6 section-y text-black lg:px-[86px]"
+      className="relative bg-white px-6 section-y text-black lg:px-[86px]"
     >
       <div className="mx-auto grid max-w-[1040px] items-center gap-16 lg:grid-cols-[1fr_440px] lg:gap-28">
         <Reveal>
@@ -60,14 +61,13 @@ const PlanToFeed = () => {
           <p className="mt-12 max-w-[30rem] type-body">
             This is a plan I made for a skincare feed: nine content
             pillars, from how to apply it to the story behind the product.
-            Drag across to see the post each pillar became. Your four weeks
-            above start the same way.
+            Drag across to see the post each pillar became.
           </p>
           <Link
-            href="/portfolio#feeds"
+            href="/plan"
             className="mt-10 inline-block border-b border-gold pb-1 type-label text-black transition-colors duration-300 hover:border-deep motion-reduce:transition-none"
           >
-            See more of my feeds
+            Make your own free plan
           </Link>
         </Reveal>
 

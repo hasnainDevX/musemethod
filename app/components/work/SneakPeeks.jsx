@@ -9,6 +9,7 @@ import pinkTube from "../../assets/work/pink-tube-claw-clip.jpg";
 import lotion from "../../assets/work/body-lotion-flower.jpg";
 import swimwear from "../../assets/work/sunscreen-swimwear.jpg";
 import shampoo from "../../assets/work/palo-santo-shampoo.jpg";
+import LazyVideo from "../LazyVideo";
 
 // "Content Shoot Sneak Peeks", laid out like The Frosted Touch's (measured at
 // 1366px): a centred 40px title, three 303x413 frames 36px apart, then a
@@ -89,16 +90,11 @@ const SneakPeeks = () => {
                 className="relative aspect-[303/413] w-full shrink-0 overflow-hidden bg-light md:w-[calc((100%-2*var(--gap))/3)]"
               >
                 {slide.video ? (
-                  <video
+                  <LazyVideo
                     src={slide.video}
                     poster={slide.poster}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    aria-label={slide.alt}
-                    className="absolute inset-0 size-full object-cover"
+                    label={slide.alt}
+                    sizes="(min-width: 768px) 303px, 90vw"
                   />
                 ) : (
                   <Image

@@ -1,6 +1,7 @@
 import { Montserrat, Bodoni_Moda } from "next/font/google";
 import "./globals.css"
 import AuditPopup from "./components/AuditPopup";
+import { BusinessJsonLd } from "./components/JsonLd";
 import { SITE_URL } from "./lib/site";
 
 // Shared by every page. Each page sets its own title and description; the
@@ -33,10 +34,10 @@ const bodoniModa = Bodoni_Moda({
   variable: "--font-bodoni-moda",
 });
 
+// Upright only: no body text is italic (DESIGN-RULES.md), so that file is
+// not sent.
 const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
   variable: "--font-montserrat",
 });
 
@@ -44,6 +45,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${bodoniModa.variable} ${montserrat.variable}`}>
       <body>
+        <BusinessJsonLd />
         {children}
         <AuditPopup />
       </body>

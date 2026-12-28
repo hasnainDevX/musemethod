@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Button from "../Button";
 import TextMarquee from "../TextMarquee";
@@ -23,6 +23,16 @@ import deskCoffee from "../../assets/team/amija-desk-coffee.jpg";
 // written out and addressed to Muse Method.
 
 const EMAIL = "musemethod.manager@gmail.com";
+
+// A service's own button links here as /booking?service=<id> (the ids in
+// ServiceDetails.jsx), and the form opens with that service chosen
+const SERVICE_IDS = {
+  management: "Social Media Management",
+  content: "Done-For-You Content",
+  shoots: "Content Shoots + UGC",
+  strategy: "Content + Brand Strategy",
+  audits: "Audits + Consulting Calls",
+};
 
 const SERVICES = [
   "Social Media Management",
@@ -81,6 +91,12 @@ const NOTES = {
 const BookingForm = () => {
   // idle, sending, sent (through EmailJS), mailto (email app) or error
   const [status, setStatus] = useState("idle");
+  const formRef = useRef(null);
+
+  useEffect(() => {
+    const chosen = SERVICE_IDS[new URLSearchParams(window.location.search).get("service")];
+    if (chosen) formRef.current.elements.service.value = chosen;
+  }, []);
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -93,13 +109,14 @@ const BookingForm = () => {
     const get = (key) => String(data.get(key) || "").trim();
     // Optional answers left blank are dropped (null), not sent as empty lines
     const optional = (key, title) => (get(key) ? `${title}: ${get(key)}` : null);
+    const name = [get("firstName"), get("lastName")].filter(Boolean).join(" ");
     const lines = [
-      `Name: ${get("firstName")} ${get("lastName")}`,
+      `Name: ${name}`,
       `Email: ${get("email")}`,
       optional("instagram", "Instagram"),
       `Brand: ${get("brand")}`,
       `Interested in: ${get("service")}`,
-      `Heard about Muse Method from: ${get("heard")}`,
+      optional("heard", "Heard about Muse Method from"),
       "",
       "About the brand:",
       get("message") || "-",
@@ -117,7 +134,7 @@ const BookingForm = () => {
       await sendEmail({
         subject,
         form: "Discovery call",
-        from_name: `${get("firstName")} ${get("lastName")}`,
+        from_name: name,
         reply_to: get("email"),
         message,
       });
@@ -135,7 +152,7 @@ const BookingForm = () => {
       className="relative isolate scroll-mt-20 overflow-hidden text-black"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <Image src={paper} alt="" fill sizes="100vw" className="object-cover" />
+        <Image src={paper} quality={50} alt="" fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-white/80" />
       </div>
 
@@ -162,7 +179,7 @@ const BookingForm = () => {
             src={deskCoffee}
             alt=""
             fill
-            priority
+            preload
             sizes="(min-width: 1024px) 38vw, 70vw"
             placeholder="blur"
             className="object-cover object-[100%_50%]"
@@ -175,7 +192,17 @@ const BookingForm = () => {
             book your free discovery call.
           </p>
 
-          <form noValidate onSubmit={onSubmit} className="mt-12 max-w-[480px] space-y-8">
+          {/* toolname and tooldescription describe the form to AI agents in
+              the browser (WebMCP). An agent can fill it in; there is no
+              toolautosubmit, so the visitor always presses send. */}
+          <form
+            ref={formRef}
+            noValidate
+            onSubmit={onSubmit}
+            toolname="request_discovery_call"
+            tooldescription="Ask Amija Wento of Muse Method for a free discovery call about social media management, content or strategy. She replies by email."
+            className="mt-12 max-w-[480px] space-y-8"
+          >
             <fieldset>
               <legend className={label}>Name</legend>
               <div className="mt-4 grid gap-x-6 gap-y-7 sm:grid-cols-2">
@@ -189,9 +216,8 @@ const BookingForm = () => {
                 <div>
                   <label htmlFor="lastName" className={subLabel}>
                     Last name
-                    <Required />
                   </label>
-                  <input id="lastName" name="lastName" type="text" autoComplete="family-name" required className={field} />
+                  <input id="lastName" name="lastName" type="text" autoComplete="family-name" className={field} />
                 </div>
               </div>
             </fieldset>
@@ -216,7 +242,7 @@ const BookingForm = () => {
                 <label htmlFor="instagram" className={label}>
                   Instagram
                 </label>
-                <input id="instagram" name="instagram" type="text" placeholder="@yourbrand" className={field} />
+                <input id="instagram" name="instagram" type="text" placeholder="@yourbrand" toolparamdescription="The brand's Instagram handle, optional" className={field} />
               </div>
             </div>
 
@@ -235,9 +261,8 @@ const BookingForm = () => {
             <div>
               <label htmlFor="heard" className={label}>
                 How did you hear about me?
-                <Required />
               </label>
-              <Select id="heard" name="heard" required placeholder="Select an option">
+              <Select id="heard" name="heard" placeholder="Select an option">
                 <option>Instagram</option>
                 <option>A friend or client</option>
                 <option>Google</option>
@@ -253,6 +278,7 @@ const BookingForm = () => {
                 id="message"
                 name="message"
                 rows={3}
+                toolparamdescription="What the brand sells, who it is for and where they would like the feed to go, optional"
                 placeholder="What you sell, who it's for, and where you'd like your feed to go"
                 className={`${field} resize-y`}
               />
@@ -265,7 +291,7 @@ const BookingForm = () => {
                 disabled={status === "sending"}
                 className="h-[54px] min-w-[240px] disabled:cursor-wait disabled:opacity-70"
               >
-                {status === "sending" ? "Sending…" : "Send me your brand’s story"}
+                {status === "sending" ? "Sending…" : "Request my free call"}
               </Button>
               <p
                 aria-live="polite"

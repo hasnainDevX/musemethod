@@ -2,6 +2,7 @@ import Image from "next/image";
 import Button from "../Button";
 import Reveal from "../Reveal";
 import portrait from "../../assets/team/amija-portrait.jpg";
+import LazyVideo from "../LazyVideo";
 
 // About page opening, laid out like Occasions by Nicole's "The Planner Behind
 // the EXPERIENCE" (measured at 1366px): on an off-white band, an 85px
@@ -31,22 +32,18 @@ const AboutIntro = () => {
             src="/videos/amija-typing-closeup-poster.jpg"
             alt="Amija's hands on her laptop keyboard"
             fill
-            priority
+            preload
             sizes="(min-width: 1024px) 356px, 33vw"
             className="object-cover"
           />
         </div>
         <div className="relative aspect-[356/469] overflow-hidden bg-dark">
-          <video
+          <LazyVideo
             src="/videos/card-amija-logo-laptop.mp4"
             poster="/videos/amija-logo-laptop-poster.jpg"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label="Amija holding a laptop showing the Muse Method logo"
-            className="absolute inset-0 size-full object-cover"
+            label="Amija holding a laptop showing the Muse Method logo"
+            sizes="(min-width: 1024px) 356px, 33vw"
+            eager
           />
         </div>
         <div className="relative aspect-[356/469] overflow-hidden bg-dark">
@@ -54,7 +51,7 @@ const AboutIntro = () => {
             src={portrait}
             alt="Amija Wento, founder of Muse Method"
             fill
-            priority
+            preload
             sizes="(min-width: 1024px) 356px, 33vw"
             className="object-cover object-top"
           />
@@ -67,7 +64,7 @@ const AboutIntro = () => {
           your brand
         </p>
         <Button href="/booking" tone="fill" className="mt-8 min-w-[162px]">
-          Begin your story with me
+          Book a free discovery call
         </Button>
       </Reveal>
     </section>

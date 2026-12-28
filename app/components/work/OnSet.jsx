@@ -329,7 +329,7 @@ const OnSet = () => {
     <section aria-labelledby="onset-heading" className="relative isolate overflow-hidden px-6 section-y text-white lg:px-[86px]">
       {/* Dark brown with a linen weave pressed into it */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-dark">
-        <Image src={weave} alt="" fill sizes="100vw" className="object-cover contrast-[2.2] mix-blend-multiply" />
+        <Image src={weave} quality={50} alt="" fill sizes="100vw" className="object-cover contrast-[2.2] mix-blend-multiply" />
       </div>
 
       <div className="mx-auto max-w-[1180px]">

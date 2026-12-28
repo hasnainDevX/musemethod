@@ -65,7 +65,7 @@ const ClientSpotlight = () => {
     >
       {/* Paper texture under a white wash (the wash sets how much shows) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <Image src={paper} alt="" fill sizes="100vw" className="object-cover" />
+        <Image src={paper} quality={50} alt="" fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-white/70" />
       </div>
 

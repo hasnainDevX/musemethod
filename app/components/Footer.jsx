@@ -25,7 +25,7 @@ const tiles = [amber, brewBox, creatorKit, necklace, lotion, swimwear, leather, 
 const nav = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Work", href: "/portfolio" },
+  { label: "Work", href: "/work" },
   { label: "Services", href: "/services" },
   { label: "FAQ", href: "/#faq" },
   { label: "Free plan", href: "/plan" },
