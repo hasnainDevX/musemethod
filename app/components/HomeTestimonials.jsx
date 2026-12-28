@@ -45,7 +45,7 @@ const HomeTestimonials = () => {
         alt=""
         fill
         sizes="100vw"
-        className="pointer-events-none -z-20 object-cover mix-blend-overlay [filter:grayscale(1)_brightness(0.67)_contrast(3.5)]"
+        className="pointer-events-none -z-20 object-cover opacity-35 mix-blend-overlay [filter:grayscale(1)_brightness(0.67)_contrast(3.5)]"
       />
 
       {/* A gold olive branch rising from one corner and another hanging from

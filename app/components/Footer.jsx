@@ -67,6 +67,13 @@ const icons = [
   },
 ];
 
+// The upright between the credit line's parts, desktop only
+const Bar = () => (
+  <span aria-hidden="true" className="hidden px-3 lg:inline">
+    |
+  </span>
+);
+
 const Footer = () => {
   return (
     <footer className="bg-deep text-white">
@@ -132,17 +139,26 @@ const Footer = () => {
         Muse Method
       </p>
 
-      <div className="mt-[5px] flex min-h-[41px] items-center justify-center bg-white px-4 text-center font-body text-[11px] font-medium uppercase leading-[16px] tracking-[0.12em] text-black">
-        <p>
-          All rights reserved. Muse Method Agency &copy; {YEAR} &nbsp;|&nbsp;{" "}
-          <Link href="/privacy" className="underline-offset-2 transition-colors duration-300 hover:text-deep hover:underline motion-reduce:transition-none">
+      {/* One line on desktop; on phones and tablets each part has its own
+          line, with room to tap the links */}
+      <div className="mt-[5px] bg-white px-6 py-9 text-center font-body text-[11px] font-medium uppercase leading-[18px] tracking-[0.1em] text-black lg:flex lg:min-h-[41px] lg:items-center lg:justify-center lg:py-0 lg:tracking-[0.12em]">
+        <div className="flex flex-col items-center gap-2 lg:flex-row lg:gap-0">
+          <p>
+            <span className="block lg:inline">All rights reserved.</span>{" "}
+            <span className="block lg:inline">Muse Method Agency &copy; {YEAR}</span>
+          </p>
+          <Bar />
+          <Link href="/privacy" className="py-2 underline-offset-2 transition-colors duration-300 hover:text-deep hover:underline motion-reduce:transition-none lg:py-0">
             Privacy policy
-          </Link>{" "}
-          &nbsp;|&nbsp; Website designed by{" "}
-          <a href="https://hasnainwebstudio.com" target="_blank" rel="noopener" className="underline-offset-2 transition-colors duration-300 hover:text-deep hover:underline motion-reduce:transition-none">
-            Hasnain Webstudio
-          </a>
-        </p>
+          </Link>
+          <Bar />
+          <p>
+            Website designed by{" "}
+            <a href="https://hasnainwebstudio.com" target="_blank" rel="noopener" className="inline-block underline-offset-2 transition-colors duration-300 hover:text-deep hover:underline motion-reduce:transition-none">
+              Hasnain Webstudio
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
