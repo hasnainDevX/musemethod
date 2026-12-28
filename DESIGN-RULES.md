@@ -76,7 +76,7 @@ Site: Muse Method Agency, social media management by Amija Wento for beauty, fas
 - The one frame: a thin hairline inset (gold on cream, cream on photos). No scalloped, stamp or film frames.
 - Exception: an ornate gold baroque mirror frame (from nccreate.site) can hold one spotlight photo, one per page at most. It needs a real frame cut-out, never AI.
 - One shared Button (`app/components/Button.jsx`): solid oxblood with white caps, dark brown on hover. `tone="dark"` adds a cream border on dark photos and oxblood bands. Never cream-at-rest buttons.
-- Footer credit reads "Website designed by Hasnain Webstudio", linked to hasnainwebstudio.com.
+- Footer credit reads "Website designed by Hasnain Webstudio", linked to hasnainwebstudio.com. The credit line sits on the footer's own oxblood in white text, never on a separate white strip (28 Dec 2026).
 - Text links: type-label with a gold underline.
 - Bullets: a short gold hairline, never icons or arrows.
 - Nav: sticky, white bar with a solid black bottom border, no shadow. Links black, 13px, medium weight (500), never thin (24 Dec 2026).

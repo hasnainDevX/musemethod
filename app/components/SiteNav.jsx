@@ -164,7 +164,7 @@ const SiteNav = ({ variant = "overlay", className = "", floating = false, shown 
         </Link>
 
         <div
-          className={`hidden items-center gap-12 font-body text-[13px] font-medium uppercase tracking-[0.12em] md:flex ${bar ? "text-black" : "text-white"}`}
+          className={`hidden items-center gap-7 whitespace-nowrap lg:gap-12 font-body text-[13px] font-medium uppercase tracking-[0.12em] md:flex ${bar ? "text-black" : "text-white"}`}
         >
           {LINKS.map((link) => (
             <Link

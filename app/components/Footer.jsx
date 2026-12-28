@@ -12,7 +12,7 @@ import shampoo from "../assets/work/palo-santo-shampoo.jpg";
 
 // Footer, laid out like Soul Coast Creative's (measured at 1366px): a strip of
 // 216px feed tiles, then on oxblood a two-column mono nav, centred icons and a
-// small contact block, a giant faded wordmark and a thin cream credit bar.
+// small contact block, a giant wordmark and the credit line on the same red.
 
 const INSTAGRAM = "https://www.instagram.com/musemethod.agency/";
 const EMAIL = "musemethod.manager@gmail.com";
@@ -95,8 +95,8 @@ const Footer = () => {
         ))}
       </div>
 
-      <div className="mx-auto grid max-w-[1200px] items-start gap-y-10 px-6 pt-16 text-center md:grid-cols-3 md:px-[48px] md:pt-20 md:text-left">
-        <nav aria-label="Footer" className="mx-auto grid grid-flow-col grid-rows-3 gap-x-[30px] gap-y-[7px] md:mx-0 md:w-max">
+      <div className="mx-auto grid max-w-[1200px] items-start gap-y-10 px-6 pt-16 text-center lg:grid-cols-3 lg:px-[48px] lg:pt-20 lg:text-left">
+        <nav aria-label="Footer" className="mx-auto grid grid-flow-col grid-rows-3 gap-x-[30px] gap-y-[7px] lg:mx-0 lg:w-max">
           {nav.map((item) => (
             <Link
               key={item.label}
@@ -108,7 +108,7 @@ const Footer = () => {
           ))}
         </nav>
 
-        <ul className="flex justify-center gap-[22px] md:mt-[19px]">
+        <ul className="flex justify-center gap-[22px] lg:mt-[19px]">
           {icons.map((icon) => (
             <li key={icon.label}>
               <a
@@ -123,7 +123,7 @@ const Footer = () => {
           ))}
         </ul>
 
-        <address className="mx-auto w-[230px] text-center font-body text-[11px] font-normal not-italic leading-[18px] text-white md:mt-[13px] md:mr-[15px]">
+        <address className="mx-auto w-[230px] text-center font-body text-[11px] font-normal not-italic leading-[18px] text-white lg:mt-[13px] lg:mr-[15px]">
           Muse Method Agency
           <br />
           <a href={`mailto:${EMAIL}`} className="transition-colors duration-300 hover:text-gold motion-reduce:transition-none">{EMAIL}</a>
@@ -141,20 +141,20 @@ const Footer = () => {
 
       {/* One line on desktop; on phones and tablets each part has its own
           line, with room to tap the links */}
-      <div className="mt-[5px] bg-white px-6 py-9 text-center font-body text-[11px] font-medium uppercase leading-[18px] tracking-[0.1em] text-black lg:flex lg:min-h-[41px] lg:items-center lg:justify-center lg:py-0 lg:tracking-[0.12em]">
+      <div className="px-6 pt-8 pb-10 text-center font-body text-[11px] font-medium uppercase leading-[18px] tracking-[0.1em] text-white lg:flex lg:items-center lg:justify-center lg:pt-7 lg:pb-8 lg:tracking-[0.12em]">
         <div className="flex flex-col items-center gap-2 lg:flex-row lg:gap-0">
           <p>
             <span className="block lg:inline">All rights reserved.</span>{" "}
             <span className="block lg:inline">Muse Method Agency &copy; {YEAR}</span>
           </p>
           <Bar />
-          <Link href="/privacy" className="py-2 underline-offset-2 transition-colors duration-300 hover:text-deep hover:underline motion-reduce:transition-none lg:py-0">
+          <Link href="/privacy" className="py-2 underline-offset-2 transition-colors duration-300 hover:text-gold hover:underline motion-reduce:transition-none lg:py-0">
             Privacy policy
           </Link>
           <Bar />
           <p>
             Website designed by{" "}
-            <a href="https://hasnainwebstudio.com" target="_blank" rel="noopener" className="inline-block underline-offset-2 transition-colors duration-300 hover:text-deep hover:underline motion-reduce:transition-none">
+            <a href="https://hasnainwebstudio.com" target="_blank" rel="noopener" className="inline-block underline-offset-2 transition-colors duration-300 hover:text-gold hover:underline motion-reduce:transition-none">
               Hasnain Webstudio
             </a>
           </p>
