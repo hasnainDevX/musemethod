@@ -97,7 +97,7 @@ Site: Muse Method Agency, social media management by Amija Wento for beauty, fas
 - Stock only where her photos would pose as fake client work: Unsplash (free licence, never Unsplash+) or Pexels. No Pinterest.
 - Never stand big typography or numbers in for missing images. Ask for images instead.
 - Use as few videos as possible. Keep them small (re-encode with ffmpeg, no audio).
-- The Inquire page has no video: the picture beside the form is a still of Amija at her sunlit desk with a coffee (app/assets/team/amija-desk-coffee.jpg, from source-media/videos/IMG_1178.MOV at 45s).
+- The Inquire page has no video: the picture beside the form is her professional photo, smiling with her laptop (app/assets/team/amija-laptop.jpg). Amija asked for a professional photo or the logo there, not the desk still (29 Dec 2026).
 
 ## 8b. Speed, search and AI agents (27 Dec 2026)
 

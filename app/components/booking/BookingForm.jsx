@@ -6,7 +6,7 @@ import Button from "../Button";
 import TextMarquee from "../TextMarquee";
 import { emailReady, sendEmail } from "../../lib/sendEmail";
 import paper from "../../assets/textures/paper-fibre.jpeg";
-import deskCoffee from "../../assets/team/amija-desk-coffee.jpg";
+import laptop from "../../assets/team/amija-laptop.jpg";
 
 // The inquiry page, laid out like LNC Studio's contact page (measured at
 // 1366px): one calm section with a tall picture set in from the left edge
@@ -172,17 +172,16 @@ const BookingForm = () => {
           aria-hidden="true"
           className="relative z-10 ml-[10%] mr-[22%] mt-14 aspect-[4/5] overflow-hidden bg-dark sm:ml-[12%] sm:mr-[36%] lg:ml-[11.6vw] lg:mr-0 lg:mt-[104px] lg:aspect-auto lg:min-h-[760px]"
         >
-          {/* A still of Amija at her sunlit desk with a coffee, from her
-              office clip (source-media/videos/IMG_1178.MOV at 45s), in place
-              of the walking video. */}
+          {/* Amija's professional photo, smiling with her laptop (her ask,
+              29 Dec 2026), in place of the still from her office clip. */}
           <Image
-            src={deskCoffee}
+            src={laptop}
             alt=""
             fill
             preload
             sizes="(min-width: 1024px) 38vw, 70vw"
             placeholder="blur"
-            className="object-cover object-[100%_50%]"
+            className="object-cover object-[50%_0%]"
           />
         </div>
 
