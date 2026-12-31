@@ -128,25 +128,22 @@ const Intro = () => {
 
           <div className="mt-10 space-y-6 type-body text-black">
             <p>
-              I started Muse Method with one mission: to help small businesses
-              like yours elevate their social media presence, in a way that
-              genuinely benefits the business.
+              I started Muse Method to help small businesses like yours
+              elevate their social media and genuinely benefit from it.
             </p>
             <p>
               Social media is how people remember your brand, become
-              interested in what you offer and decide to buy. So your
-              platforms have to{" "}
-              <Underlined>communicate what your brand offers</Underlined>, to
-              the people you want to reach.
+              interested and decide to buy, so it has to{" "}
+              <Underlined>communicate what you offer</Underlined> to the
+              right people.
             </p>
             <p>
-              With my creative team, I plan, create and manage your social
-              presence, so your brand shows up consistently and looks the way
-              it should.
+              With my creative team, I plan, create and manage it all, so your
+              brand looks right and shows up consistently.
             </p>
             <p className="font-semibold text-black">
-              No matter how big or small your business is, it deserves a social
-              media presence that feels like you.
+              Big or small, your business deserves a social media presence that
+              feels like you.
             </p>
           </div>
 
