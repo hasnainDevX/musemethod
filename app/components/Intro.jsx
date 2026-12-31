@@ -135,10 +135,7 @@ const Intro = () => {
               Social media is how people remember your brand, become
               interested and decide to buy, so it has to{" "}
               <Underlined>communicate what you offer</Underlined> to the
-              right people.
-            </p>
-            <p>
-              With my creative team, I plan, create and manage it all, so your
+              right people. With my creative team, I plan, create and manage it all, so your
               brand looks right and shows up consistently.
             </p>
             <p className="font-semibold text-black">
