@@ -10,8 +10,9 @@ const Hero = () => {
           viewport so it doesn't scroll */}
       <div aria-hidden="true" className="fixed inset-0 -z-10 bg-dark">
         <LazyVideo
-          src="/videos/bts-archway-shoot-bg.mp4"
-          poster="/videos/bts-archway-shoot-poster.jpg"
+          src="/videos/hero-archway-tall.mp4"
+          wideSrc="/videos/hero-archway-wide.mp4"
+          poster="/videos/hero-archway-poster.jpg"
           sizes="100vw"
           eager
           className="object-center"

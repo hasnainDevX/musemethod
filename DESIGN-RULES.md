@@ -101,9 +101,9 @@ Site: Muse Method Agency, social media management by Amija Wento for beauty, fas
 
 ## 8b. Speed, search and AI agents (27 Dec 2026)
 
-- Every looping clip goes through `app/components/LazyVideo.jsx` (loads near the screen, pauses off it; `eager` only for a page's opening clip). Never a bare `<video autoPlay>`. Clips are 24fps, 540 to 900px wide; aim for under 1MB, 1.8MB at most.
+- Every looping clip goes through `app/components/LazyVideo.jsx` (loads near the screen, pauses off it; `eager` only for a page's opening clip). Never a bare `<video autoPlay>`. Clips are 24fps, 540 to 900px wide; aim for under 1MB, 1.8MB at most. The one exception is Home's hero, which must look perfect (31 Dec 2026): made straight from the 4K original, 1920x1280 for wide screens (`wideSrc`) and 1080x1920 for phones, at 30fps. Never shrink it for speed.
 - A changed clip needs a new file name: browsers keep `/videos` and `/feeds` for 30 days.
-- Paper and linen textures use `quality={50}`.
+- Paper and linen textures use `quality={50}` (75 on Home's testimonials, where the contrast is raised and 50 shows blocks).
 - Facts and prices for Google and AI assistants live in `app/lib/business.js` (structured data and `/llms.txt`). A price change goes there, in ServiceDetails.jsx, SocialMediaManagement.jsx and `app/lib/faqs.js`.
 - Forms keep their `toolname` and `tooldescription` (WebMCP), without `toolautosubmit`: the visitor always presses send.
 - The audit pop-up opens after 5 seconds and the visitor's first scroll, tap or key.
@@ -183,7 +183,7 @@ Also from his earlier references: space, strong typography, high-quality imagery
 - Home has no Featured Work section, and Home's second section (WhyItMatters) has no images.
 - The Portfolio page is called Work everywhere, at /work (28 Dec 2026). /portfolio redirects there.
 - The site must convert (28 Dec 2026). Each page runs: is this for me, what I get, proof, then an invitation, and ends on a booking button. The main button on every page reads "Book a free discovery call". A service's own button opens Inquire with that service chosen (`/booking?service=id`). The form asks for as little as possible: last name and "how did you hear" are optional.
-- Home's testimonials are oxblood with a very faint linen texture (35%, "not very visible"): one quote at a time in the middle, a simple arrow on each side, and a thin gold olive branch in two opposite corners (28 Dec 2026). The "Meet the founder" marquee under them is dark brown. Home only; About and Services keep the white box over a photo.
+- Home's testimonials are oxblood with a soft handmade paper texture (texture2.png, 31 Dec 2026, in place of the linen; keep it subtle, no grid lines or dark specks): one quote at a time in the middle, a simple arrow on each side, and a thin gold olive branch in two opposite corners (28 Dec 2026). The "Meet the founder" marquee under them is dark brown. Home only; About and Services keep the white box over a photo.
 - "My philosophy" lives on About.
 - Home's "Looking for something a little custom?" band is oxblood with white text, like the FAQ (27 Dec 2026). Plain, no background lines (28 Dec 2026).
 - Interactive features he chose: the PlanToFeed drag on the Work page (moved from /plan, 28 Dec 2026), the real-size scrolling phone of Amija's feeds on Work, a "find your feed" quiz (not built). He turned down Instagram-story testimonials, the caption toggle and hover clips.

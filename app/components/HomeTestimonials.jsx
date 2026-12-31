@@ -4,13 +4,13 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Branch } from "./Ornaments";
-import weave from "../assets/textures/canvas.png";
+import paper from "../assets/textures/texture2.png";
 import { testimonials } from "../lib/testimonials";
 
-// Client words on Home only (his ask, 28 Dec 2026): oxblood with a linen
-// weave showing through, one quote at a time in the middle and a simple
-// arrow on each side. The linen photo is pale, so it is brought to mid grey
-// first: overlaid like that, the weave shows and the red stays the brand's.
+// Client words on Home only (his ask, 28 Dec 2026): oxblood with
+// handmade paper showing through (31 Dec 2026, was linen), one quote at a time in the middle and a simple
+// arrow on each side. The paper photo is pale, so it is brought to mid grey
+// first: overlaid like that, the fibres show and the red stays the brand's.
 // About and Services keep the white box over a photo (Testimonials.jsx).
 
 const ARROW =
@@ -40,12 +40,12 @@ const HomeTestimonials = () => {
       className="relative isolate overflow-hidden bg-deep px-3 section-y text-center text-white sm:px-6 lg:px-16"
     >
       <Image
-        src={weave}
-        quality={50}
+        src={paper}
+        quality={75}
         alt=""
         fill
         sizes="100vw"
-        className="pointer-events-none -z-20 object-cover opacity-35 mix-blend-overlay [filter:grayscale(1)_brightness(0.67)_contrast(3.5)]"
+        className="pointer-events-none -z-20 object-cover opacity-60 mix-blend-overlay [filter:grayscale(1)_brightness(0.52)_contrast(6)]"
       />
 
       {/* A gold olive branch rising from one corner and another hanging from
